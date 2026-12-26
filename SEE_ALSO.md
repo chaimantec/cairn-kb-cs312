@@ -1,0 +1,18 @@
+# See also — related knowledge bases
+
+Other Cairn knowledge bases that bear on CS312. Each entry gives the repo URL to pass as `kb` to `kb_read` /
+`kb_list`, and says what it is good for. This file is the only place the chat learns that they exist.
+
+- **CS336 — Language Modeling from Scratch** (Stanford, Percy Liang and Tatsunori Hashimoto, Spring 2026).
+  KB: `https://github.com/chaimantec/cairn-kb-cs336` — pass this as `kb` to `kb_read` / `kb_list`.
+  Shares an instructor, and is the assignment-heavy course Hashimoto mentions in Lecture 1. It explains the
+  parts CS312 takes as given: transformer architecture choices, pre-norm, RMS norm and RoPE, and scaling laws and
+  learning-rate scaling. All 18 of its lectures are covered. Start at
+  [INDEX](https://raw.githubusercontent.com/chaimantec/cairn-kb-cs336/main/INDEX.md).
+- **MIT 6.7960 — Deep Learning** (Phillip Isola, Sara Beery and Jeremy Bernstein, Fall 2024).
+  KB: `https://github.com/chaimantec/cairn-kb-mit-6-7960` — pass this as `kb` to `kb_read` / `kb_list`.
+  A more theoretical treatment of the same questions, including a lecture on scaling rules for optimization and
+  a topic page on normalization layers. All 24 of its lectures are covered. Start at
+  [INDEX](https://raw.githubusercontent.com/chaimantec/cairn-kb-mit-6-7960/main/INDEX.md).
+
+Results in those courses come from other models and settings, so do not mix their numbers with CS312's.

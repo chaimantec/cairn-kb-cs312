@@ -1,0 +1,79 @@
+# Course logistics — CS312, Fall 2026
+
+How the course was run, from Lecture 1 (≈14:47–33:17 and its logistics slides) and the
+[course website](https://deep-learning-alchemy.github.io/). Enrolled students should treat the website as
+authoritative. Slide numbers are PDF pages.
+
+## Staff
+
+The instructors are Tatsunori Hashimoto and Suhas Kotha; the course assistants are Kaiyue Wen and Tristan
+Thrush (Lecture 1, slide 2, and the website). This is the first offering.
+
+## Grading
+
+| Part | Share | Notes |
+| --- | --- | --- |
+| Quizzes | 85% | seven, 40 minutes each; the website allows "2 drops out of 7 quizzes" |
+| Tutorials | 15% | graded fail, low pass or high pass; the website permits two absences |
+| Assignments | 0% | but the only source of partial credit on quizzes |
+
+Hashimoto says grades will be curved (≈31:45). The website says attendance at quizzes and tutorials is mandatory.
+
+## Assignments
+
+There are seven, and the staff expect roughly 15 hours of work a week (≈16:18). The website lists the topics as:
+
+1. Basics: hyperparameter tuning and scaling
+2. Optimization 1: hyperparameter invariants
+3. Optimization 2: loss landscapes
+4. Architecture 1: stability across depth/time
+5. Architecture 2: extending model capacity
+6. Generalization: data-efficient algorithms
+7. Exotic
+
+Slide 14 of Lecture 1 lists the two architecture units in the opposite order; the website's schedule follows the order above.
+Links to every handout and code release are in [sources](../sources.md).
+
+**Why 0% of the grade?** In an earlier assignment-heavy course, CS336, Hashimoto saw heavy use of Claude Code, and
+students who did the work themselves were in effect penalized (≈17:05). Grading assignments at zero removes that
+incentive and allows a permissive policy: use AI however you like, because "Claude Code is not taking the
+quiz, you are" (≈17:51).
+
+**Why do them, then?** They are the main signal of what will be on a quiz, they are what you cite for partial
+credit, and tutorials discuss them (Lecture 1, slide 15, ≈17:51–18:37).
+
+**The bonus question.** Each assignment invites you to write your own prediction problem. There are bonus points if
+yours is selected for a quiz, and more if it tricks many classmates (≈19:26).
+
+## Quizzes
+
+- They come about every week and a half, on paper, at the start of a lecture slot. The staff then go through
+  the answers and the phenomena behind them (≈20:13, ≈33:17).
+- Every question comes with a code diff that fully specifies the run, so it has one objective answer (≈20:13–20:58).
+- **Partial credit:** citing a relevant experiment from your own assignment can recover up to 75% of the points.
+  You cannot bring the assignment with you, so you have to remember what you ran (≈20:58).
+- **Difficulty:** easy questions test runs you should already know, medium ones need some extrapolation, and on hard
+  ones the staff mainly expect partial credit (Lecture 1, slide 18, ≈21:44).
+- LLMs help with mechanical parts of grading. Regrades are done by hand (≈20:58).
+
+To prepare, run a broad range of experiments, understand them well enough to cite, and come to tutorials (≈22:30).
+
+## Tutorials
+
+Thirty-minute discussions between four students and one staff member, starting in week three. They cover the
+last assignment and quiz. Running code without understanding it earns a fail; a high pass needs some
+generalization beyond the assignment (Lecture 1, slide 21, ≈25:34–27:07).
+
+## Compute
+
+Modal sponsored the compute. Credits are for coursework only: runs are monitored, and research use is referred to
+OCS as an honor code violation (Lecture 1, slide 22, ≈27:07–27:53). For people following along at home, the website
+suggests a single H100 on Modal for the d8 runs.
+
+## Who it is for
+
+The advantages listed are hands-on experiments, recent empirical findings, small tutorials, and a feeling of mastery over one very small
+model. The disadvantages are that the course is new and experimental, exams are many and long, some questions will feel unfair,
+and basics such as backpropagation are not taught (Lecture 1, slide 24, ≈30:12–32:31). There are no enforced
+prerequisites. The website recommends familiarity with deep learning, college calculus, linear algebra and
+probability.

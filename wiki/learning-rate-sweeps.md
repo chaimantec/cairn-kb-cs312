@@ -1,0 +1,74 @@
+# Learning-rate sweeps
+
+The learning rate sets the size of each optimization step, and sweeping it is the course's first and most
+used experiment. This page covers what a sweep looks like on the
+[d8 model](d8-model-organism.md), how to choose the grid, and why comparing methods at a single learning rate
+misleads. Source: [Lecture 1](01-intro-deep-learning-by-prediction.md); slide numbers are PDF pages.
+
+## The reference sweep
+
+The default model was trained at six peak learning rates. Validation loss was plotted over training, and the
+final loss was plotted against the learning rate (Lecture 1, slide 49, ≈48:42).
+
+![Slide 49 — Example runs](../raw/images/01-intro-deep-learning-by-prediction/slide-49.jpg)
+
+*Slide 49 — the default model at six learning rates: loss during training (left) and final loss (right), best at 3e-3. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_01.pdf)*
+
+| Peak learning rate | 1e-4 | 3e-4 | 1e-3 | 3e-3 | 1e-2 | 3e-2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Final validation loss | 3.483 | 3.148 | 2.977 | **2.928** | 2.951 | 3.027 |
+
+The curve is a lopsided U. Being 30 times too low costs about 0.55 in loss, while being 10 times too high costs
+about 0.10. The default of 3e-3 is the best of the six. Sweeps shown later in the lecture differ slightly (for example 2.9267 at 3e-3
+and 2.9611 at 1e-2 on slide 62), so treat the third decimal as specific to the run.
+
+Kotha presents this as the simplest way to study a black box. You need not know how the internals work; you
+turn one external knob and record the loss, and that is a first layer of understanding (≈49:27–50:13).
+
+## Choosing the grid, and knowing when to stop
+
+Asked how to tell when enough learning rates have been tried, Kotha gives a rule of thumb from experience:
+points spaced about **3x apart** give a reasonable curve (≈59:22). Runs are limited, so the real question is
+which experiment is most informative. With 30 runs left and an optimum already visible, more points on the
+same curve teach little, even though a surprise between points cannot be ruled out (≈1:00:08).
+
+## Tune every method, not just the baseline
+
+Comparing methods at the baseline's best learning rate can give the wrong answer. In the sample assignment,
+the transformer without prenorm diverged at 0.003 and looked like a total failure. In the quiz, where each
+variant had its own sweep, it reached 3.0766 at 0.001, only 0.15 behind the baseline (Lecture 1, slides 60–61, ≈1:05:33).
+
+![Slide 60 — Answer to question 1](../raw/images/01-intro-deep-learning-by-prediction/slide-60.jpg)
+
+*Slide 60 — answer to question 1: each variant at its own best learning rate, where no prenorm (red) now trains. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_01.pdf)*
+
+![Slide 61 — Commentary on question 1](../raw/images/01-intro-deep-learning-by-prediction/slide-61.jpg)
+
+*Slide 61 — final loss against learning rate per variant; no prenorm (red) has points only at the two lowest rates. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_01.pdf)*
+
+The sample report states the principle: "A learning rate that works for the reference need not work for an
+ablation", and each method should get "the same search budget" (Lecture 1, slide 52). The full comparison is on
+[component ablations](component-ablations.md).
+
+![Slide 52 — Example report part (a)](../raw/images/01-intro-deep-learning-by-prediction/slide-52.jpg)
+
+*Slide 52 — a sample report page with plots, observation, interpretation and limitations. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_01.pdf)*
+
+A second reason to use more than one rate is to see whether a conclusion is robust. In the
+[residual-connection](residual-connections.md) experiments, the ranking of two noise levels flips between
+0.003 and 0.03 (≈57:48).
+
+## Does the best learning rate transfer?
+
+The number does not. That 3e-3 gives 2.93 is specific to this model. What transfers is the procedure: sweep an
+8-layer, a 12-layer and a 24-layer model, plot the best learning rate against depth, and look for a pattern.
+Kotha says that for pre-training validation loss many such relationships are clean, and defers the details to
+Assignment 2 (≈50:13–51:00). The other half of the answer is that knowing which hyperparameters are sensitive,
+and how they scale, is a way of working that carries over to other domains (≈51:45).
+
+Lecture 2 of the course is on hyperparameter tuning and scaling laws; it is not yet in this knowledge base.
+
+## Related pages
+
+[The d8 model organism](d8-model-organism.md) · [Component ablations](component-ablations.md) ·
+[Prediction as understanding](prediction-as-understanding.md)

@@ -1,0 +1,62 @@
+{
+  "kbVersion": 1,
+  "course": {
+    "code": "CS312",
+    "title": "Deep Learning Alchemy",
+    "instructor": "Tatsunori Hashimoto and Suhas Kotha",
+    "term": "Fall 2026",
+    "catalogId": "85d3c407-8b6c-4a2d-a2be-86f801993aff",
+    "courseUrl": "https://deep-learning-alchemy.github.io/"
+  },
+  "coverage": {
+    "lecturesCovered": 1,
+    "lecturesTotal": 18,
+    "transcripts": 1,
+    "wikiLecturePages": 1,
+    "wikiTopicPages": 7,
+    "byLecture": {
+      "1": "Deep Learning by Prediction: Intro: transcript, slides, wiki page, 22 images"
+    },
+    "note": "lecturesTotal is the 18 recordings in the Cairn catalog on 2026-12-26: 12 lectures and 6 quiz reviews. Only Lecture 1 is covered."
+  },
+  "materials": {
+    "primary": "slides",
+    "slideDecks": {
+      "available": 12,
+      "transcribed": 1,
+      "note": "Lecture 1's deck, 64 pages. The site has 12 lecture decks; it also has LLMs 101 slides, quizzes, answer slides and assignments, which are linked in sources.md and not transcribed."
+    },
+    "method": "page-images",
+    "figuresAudited": true,
+    "figureAudit": {
+      "decksAudited": 1,
+      "decksTotal": 1,
+      "unaudited": [],
+      "note": "Counts are over transcribed decks. Lecture 1 was transcribed by Claude Sonnet 5.6; seventeen figure and table slides were checked by Claude Opus 5.6 against 1400px renders, with no corrections needed."
+    },
+    "images": {
+      "lecturesWithImages": 1,
+      "files": 22,
+      "byLecture": {
+        "1": 22
+      },
+      "format": "1400px whole-slide renders (JPEG, PNG where smaller)",
+      "discovery": "inline in wiki/ and raw/slides/; no index file",
+      "note": "Only Lecture 1 has images: 22 of its 64 slides. Slides whose text, code or tables are transcribed exactly are not rendered."
+    }
+  },
+  "provenance": {
+    "builtBy": [
+      "claude-opus-5-6",
+      "claude-sonnet-5-6"
+    ],
+    "caveats": [
+      "Covers 1 of 18 recordings: only the introductory lecture. Topic pages reflect Lecture 1 alone and will change as later lectures are added.",
+      "The deck prints no slide numbers; slide N means PDF page N.",
+      "The captions carry no speaker labels, so some answers to student questions are attributed only to 'the instructors'.",
+      "Chart values that are not printed on a slide were read by eye and are approximate."
+    ]
+  },
+  "entryPoint": "INDEX.md",
+  "updated": "2026-12-26"
+}

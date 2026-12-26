@@ -1,0 +1,105 @@
+# How this knowledge base is organized
+
+This repo is the knowledge base for **Stanford CS312 — Deep Learning Alchemy (Fall 2026)**. It is read
+by Cairn's in-extension AI chat, which starts at `INDEX.md`, fetches files over
+raw.githubusercontent.com and follows relative markdown links.
+
+The chat never reads this file. It is for whoever builds the KB, and Claude Code
+loads it into every step of every build agent, so keep it to the rules every
+lecture's build follows. The per-lecture record (licence notices, audit findings,
+printed slips, which slides were rendered and why) goes in
+[`BUILD_LOG.md`](BUILD_LOG.md); anything the chat needs goes in `INDEX.md`.
+
+## Layout
+
+| Path                | Contents                                                      |
+| ------------------- | ------------------------------------------------------------- |
+| `INDEX.md`          | Entry point. Course summary + annotated table of contents.    |
+| `wiki/`             | Durable pages: one per lecture, plus cross-lecture topics.    |
+| `raw/slides/`       | Full text of every slide, headed `## Slide N`.                |
+| `raw/transcripts/`  | Copy-edited transcripts with `[MM:SS]` paragraph marks.       |
+| `raw/transcripts/original/` | Verbatim captions. **Gitignored**, local reference only. |
+| `raw/pdfs/`         | Downloaded decks. **Gitignored**; cite the canonical URL.     |
+| `raw/images/`       | Rendered figure slides, if any. Linked from the pages using them. |
+| `sources.md`        | Every course document by session, with canonical URLs (maintained by hand). |
+| `LICENSE`, `LICENSE.md` | Licence terms; layers of authorship and image attribution. |
+| `kb.json`           | Machine-readable coverage and provenance.                     |
+| `TODO.md`           | Open work only. Finished runs move to `BUILD_LOG.md`.       |
+| `BUILD_LOG.md`      | Finished runs, one section each. Not needed to answer questions. |
+
+## Conventions
+
+- **INDEX.md is the front door.** The chat reads it first on every conversation.
+  Every wiki page must appear there with a one-line description of what it holds.
+  An unindexed page is effectively invisible.
+- **Relative links only** (`[gradient descent](gradient-descent.md)`,
+  including images). Absolute GitHub URLs break when the repo is renamed or forked.
+  Decks link to their canonical course-site URL, never to `raw/pdfs/`.
+- **Cite everything.** Claims trace back to a transcript timestamp or a slide.
+- **Never invent course content.** If the transcript is unclear at some point,
+  say so on the page. Do not fill the gap from outside knowledge — the chat
+  presents these pages as authoritative material from this course.
+- **Prose over fragments.** The chat quotes these pages to learners; bullet
+  fragments quote badly.
+- **Math in LaTeX**: `$...$` inline, `$$...$$` displayed. Renders both in
+  Cairn's chat and on github.com. Never inside a code fence — that shows the
+  source instead of the formula. Define each symbol on first use, and follow the
+  course's own notation rather than a tidier one, since the learner is comparing
+  the page against the lecturer's board.
+- **Transcripts keep notation as spoken.** Reconstructing it in LaTeX belongs in `wiki/`.
+- **No bare dollar amounts** in any file: a dollar sign opens a math span. Write "0.50 dollars".
+- **No `<` or `>` in inline math** (`\lt`, `\gt`), and a space after an underscore that follows `}` or `)`.
+- **Never rank lectures against each other**, and use names, not gendered pronouns, for staff.
+- **Mark what a number depends on.** Losses here are specific to one run and one learning-rate
+  grid, and the same configuration can appear with slightly different values on different slides.
+  Quote the slide the number came from.
+
+## Course materials
+
+- The site is one page plus one page per quiz; everything it links to is on the same host, so the
+  crawler downloads it. `sources.md` is a table kept by hand from the schedule: update "In this KB"
+  when a session lands.
+- The catalog numbers 18 recordings, counting quiz reviews, so **catalog position is not the
+  lecture number** after position 2 (position 4 is Lecture 3). Name files by catalog position and
+  put the course's own lecture number in the title.
+- Quiz recordings pair with the quiz PDF and the answer-slides PDF, not with a lecture deck.
+
+## Transcripts
+
+- Lecture 1's captions arrived punctuated, with `[INAUDIBLE]` tags and no speaker labels. For such
+  captions, make the edit as a script of replacements anchored to a timestamp, each required to match
+  exactly once, instead of retyping the lecture.
+- Two instructors share a lecture. Add a speaker name only where the words make the speaker clear, and
+  `*[Instructor]*` where they do not. Mark students with `*[Student question]*`.
+- Check with `kb-checkers/check_transcript.py`; adjudicate every number it lists.
+
+## Slides
+
+- `slide_number_map.py` finds no printed numbers in Lecture 1's deck, and none is visible on its pages:
+  slide N = PDF page N. Check this for each new deck.
+- Render all pages once at 1400px and have the Sonnet transcriber read those PNGs, cropping charts and
+  code from the PDF at higher zoom. The Opus parent then checks the chart and table pages against the
+  same renders.
+- Record a printed slip under its slide, and write the corrected form in `wiki/`, saying so.
+
+## Images
+
+- One image per rendered slide at `raw/images/NN-<slug>/slide-N.jpg` (or `.png`), 1400px wide, placed by
+  `embed_slide_images.py`: under `## Slide N` in the slide file, and after the first block citing slide N in
+  a wiki page. Then replace its default captions with ones saying what to look at.
+- Do not render text, code, equations or tables that the slide file reproduces exactly, staff
+  photographs, QR codes, or the intermediate steps of an incremental build.
+- Slide ranges ("slides 14–24") count as citations and pull in an image. Avoid them in coverage notes.
+- The script cannot tell lectures apart. On a topic page citing more than one lecture, place images by hand.
+
+| Lecture | Images | Notes |
+| --- | --- | --- |
+| 1 Intro | 22 of 64 pages | the motivation figures, the black-box diagram, the pipeline and pre-training diagrams, the default architecture, optimization and data slides, and every result chart |
+
+## Rebuilding
+
+Built and updated by the `cairn-kb` skill. To add newly released lectures,
+append entries to `TODO.md` and re-run the skill — it only does unchecked work.
+When a run is committed and pushed, move its `TODO.md` section verbatim to
+`BUILD_LOG.md`, so `TODO.md` keeps only open work. Add here only a lesson
+that applies to every lecture, stated in general form.
