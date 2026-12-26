@@ -17,7 +17,7 @@ every build follows, and each lesson in general form, are in
 
 | Lecture | Runs |
 | --- | --- |
-| 1 Deep Learning by Prediction: Intro | Run 1 (2026-12-26) |
+| 1 Deep Learning by Prediction: Intro | Run 1 (2026-12-26), recheck of run 1 (2026-12-27) |
 | 2 Hyperparameter Tuning, Scaling Laws & Debugging | Run 2 (2026-12-26) |
 | 3 The Noisy Quadratic Model, Momentum & Weight Decay (catalog position 4) | Run 2 (2026-12-26) |
 
@@ -106,3 +106,19 @@ rendered). Lecture 3 is catalog position 4, so its files are `04-…`.
 - **Quotes.** 394 citations match. Four quotations do not, and are not meant to: three are rhetorical phrases, and one is from the course website.
 - **A mistake to avoid.** A caption-replacing regex run over the slide files overwrote 12 bold first lines of slide text. They were restored
   from the transcribers' logs, each with one unambiguous original. The rule is now in `AGENTS.md`.
+
+## Recheck of run 1 — lecture 1 (2026-12-27)
+
+Same method as the recheck of run 2 planned in `TODO.md`: slide text against image, then the wiki pages.
+
+- [x] **Figure slides never audited in run 1:** 3, 4, 7, 11, 12, 32, 42, 52. No errors
+- [x] **The 17 slides audited in run 1**, small charts at 4200px. Two corrections. Slide 5's x axis is logarithmic, not evenly spaced.
+      Slide 49: at step 1k, 1e-3 is about 3.55 (was 3.6) and 1e-2 about 3.6 (was 3.65); starting values of 3e-3 and 1e-2 adjusted by 0.02 and 0.05
+- [x] **The other 39 slides** (text, code, builds), against renders and the PDF's text layer. No errors
+- [x] **Published images:** all 22 show the right page
+- [x] **Wiki:** every number taken from a Lecture 1 slide, and the claims cited to its transcript, on the lecture page and the seven topic pages built from it.
+      Two wordings fixed: `residual-connections.md` said the loss without residuals stays near 6.87, but it is about 8.3 at 0.01 (slide 61);
+      the lecture page called slide 46's two-minimum curve a bowl
+- [x] **Audit claims** corrected in the slide file's header, `kb.json` and run 1's record
+- [x] `verify_kb.py`, `slide_number_map.py --verify`, `check_quotes.py`, `check_links.py`
+- [x] Commit, push, move this section to `BUILD_LOG.md`

@@ -5,22 +5,6 @@ only unchecked work. Tick a box the moment its artifact is written, and commit
 this file with it. When a run is committed and pushed, move its section verbatim
 to [`BUILD_LOG.md`](BUILD_LOG.md): nothing ticked stays here.
 
-## Recheck of run 1 — lecture 1 (2026-12-27)
-
-Same method as the recheck of run 2 below: slide text against image, then the wiki pages.
-
-- [x] **Figure slides never audited in run 1:** 3, 4, 7, 11, 12, 32, 42, 52. No errors
-- [x] **The 17 slides audited in run 1**, small charts at 4200px. Two corrections. Slide 5's x axis is logarithmic, not evenly spaced.
-      Slide 49: at step 1k, 1e-3 is about 3.55 (was 3.6) and 1e-2 about 3.6 (was 3.65); starting values of 3e-3 and 1e-2 adjusted by 0.02 and 0.05
-- [x] **The other 39 slides** (text, code, builds), against renders and the PDF's text layer. No errors
-- [x] **Published images:** all 22 show the right page
-- [x] **Wiki:** every number taken from a Lecture 1 slide, and the claims cited to its transcript, on the lecture page and the seven topic pages built from it.
-      Two wordings fixed: `residual-connections.md` said the loss without residuals stays near 6.87, but it is about 8.3 at 0.01 (slide 61);
-      the lecture page called slide 46's two-minimum curve a bowl
-- [x] **Audit claims** corrected in the slide file's header, `kb.json` and run 1's record
-- [x] `verify_kb.py`, `slide_number_map.py --verify`, `check_quotes.py`, `check_links.py`
-- [ ] Commit, push, move this section to `BUILD_LOG.md`
-
 ## Recheck of run 2 — lectures 2 and 3 (requested 2026-12-26, not started)
 
 Why: the session that built run 2 was compacted once, partway through. The wiki pages were written afterwards from freshly
