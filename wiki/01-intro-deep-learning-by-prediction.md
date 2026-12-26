@@ -206,7 +206,7 @@ separately; and residual connections and normalization, which keep training stab
 
 **Optimization.** Gradient descent moves the parameters a step against the gradient of the loss, with the
 learning rate $\alpha$ setting the step size. Each gradient is estimated from 64 sequences, and the actual optimizer is
-AdamW. The learning rate rises quickly and then decays linearly (slide 46, ≈46:22–47:09). The bowl drawn
+AdamW. The learning rate rises quickly and then decays linearly (slide 46, ≈46:22–47:09). The loss curve drawn
 on that slide carries its own warning: "do not trust schematic!"
 
 ![Slide 46 — Default optimization](../raw/images/01-intro-deep-learning-by-prediction/slide-46.jpg)

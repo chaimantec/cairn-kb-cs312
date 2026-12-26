@@ -4,7 +4,7 @@ lecture: 1
 slides: 64
 source_pdf: https://deep-learning-alchemy.github.io/assets/slides/lecture_01.pdf
 numbering: "the deck prints no slide numbers; slide N = PDF page N (1-64)"
-figure_audit: "Transcribed by Claude Sonnet 5.6. Seventeen figure and table slides (5, 6, 10, 13, 20, 35, 43, 45, 46, 47, 49, 51, 54, 60, 61, 62, 63) were checked by Claude Opus 5.6 against 1400px renders; all agreed on series, colours, labels and printed values. Values not printed on a chart are read by eye and approximate."
+figure_audit: "Transcribed by Claude Sonnet 5.6. All 64 slides were compared with page renders by Claude Opus 5.6 on 2026-12-27, the small charts at higher zoom. Series, colours, labels and printed values agree. Corrected then: the x axis of slide 5, which is logarithmic and was described as evenly spaced, and four values read by eye on slide 49. Values not printed on a chart are read by eye and approximate."
 images: "22 slides are rendered and shown under their headings (3-7, 11-13, 20, 32, 35, 42, 45-47, 49, 51, 52, 54, 60, 61, 63). Not rendered: title, section and text-only slides; slide 2, staff photographs; slides 26-31 and 38-41, incremental builds of 32 and 42; slides 59 and 64, QR codes; slide 22, a logo; and slides 10, 16, 18, 43, 50, 56, 57, 58 and 62, whose text, code, tables and equations are transcribed exactly below."
 ---
 
@@ -93,7 +93,7 @@ The red and teal curves cross just to the right of the dotted line.
 
 Even this might be false if we properly tune the hyperparameters. Our theories of deep learning still requires empirical know-how, and we are still unsure when our cute mental models lead us astray
 
-**Chart** titled "Regularized parameter scaling". x axis "Parameter count" with evenly spaced ticks 150M, 300M, 600M, 1.4B; y axis "Loss", linear, ticks 3.45 to 3.85 in steps of 0.05. Two data series (values read from the chart, approximate):
+**Chart** titled "Regularized parameter scaling". x axis "Parameter count", log scale (ticks 150M, 300M, 600M, 1.4B); y axis "Loss", linear, ticks 3.45 to 3.85 in steps of 0.05. Two data series (values read from the chart, approximate):
 
 | Series | 150M | 300M | 600M | 1.4B |
 | ------ | ---- | ---- | ---- | ---- |
@@ -762,9 +762,9 @@ Here is a default model trained for six different learning rates
 
 - Dark purple, "1e-04": starts near 6.2, falls slowly and smoothly; highest at the end, 3.48.
 - Purple, "3e-04": starts near 5.65, about 3.9 at step 1k, ends at 3.15.
-- Violet-blue, "1e-03": starts near 5.2, about 3.6 at step 1k, ends at 2.98.
-- Periwinkle, "3e-03": starts near 5.05, about 3.5 at step 1k; lowest throughout and at the end, 2.93.
-- Light-medium blue, "1e-02": starts near 5.35, about 3.65 at step 1k, drops faster near the end to 2.95.
+- Violet-blue, "1e-03": starts near 5.2, about 3.55 at step 1k, ends at 2.98.
+- Periwinkle, "3e-03": starts near 5.07, about 3.5 at step 1k; lowest throughout and at the end, 2.93.
+- Light-medium blue, "1e-02": starts near 5.3, about 3.6 at step 1k, drops faster near the end to 2.95.
 - Light blue, "3e-02": starts near 6.15, about 3.9 at step 1k, has a small spike near step 7k and then drops steeply to 3.03.
 
 **Right chart,** titled "Final Loss": x axis "Learning rate" (log), y axis "Final validation loss", linear (2.9 to 3.5). One series of points joined by a grey line, coloured by a "Learning rate" colour bar (1e-04 purple to 3e-02 light blue); a red ring marks "best: 3e-03". Printed values:

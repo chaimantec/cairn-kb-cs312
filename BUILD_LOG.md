@@ -45,7 +45,8 @@ the sibling repos' `LICENSE` (MITNC-1.0) added. Exemplar: `cs224r`.
 - **Deck.** `lecture_01.pdf`, 64 pages, exported from Google Slides. No printed slide numbers, so slide N = PDF page N;
   `slide_number_map.py --verify` passes. No licence notice on the deck or the site.
 - **Transcription.** Claude Sonnet 5.6 from 1400px page renders. Claude Opus 5.6 checked slides 5, 6, 10, 13, 20, 35, 43,
-  45, 46, 47, 49, 51, 54, 60, 61, 62 and 63 against the same renders, and found no errors.
+  45, 46, 47, 49, 51, 54, 60, 61, 62 and 63 against the same renders, and found no errors. A recheck of all 64 slides on 2026-12-27
+  found two that this check had missed, on slides 5 and 49; see "Recheck of run 1".
 - **Transcript.** The captions arrived punctuated, so the edit was a script of anchored replacements. 89 of 89 timestamps
   match, every paragraph's word ratio is within 0.72-1.10, and every number difference was adjudicated: one lost ("2 wonderful
   advisors" spelled out), the rest from "101" restorations, editor's notes, "3 times 10" and "CS336".

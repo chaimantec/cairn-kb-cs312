@@ -13,8 +13,8 @@ $x_{\ell+1} = x_\ell + a_\ell + m_\ell$ (Lecture 1, slide 58).
 
 ## Removing it
 
-Without the skip additions the [d8 model](d8-model-organism.md) does not learn. Its loss stays near 6.87,
-against 2.93 for the baseline, and no learning rate tried rescues it (Lecture 1, slide 61, ≈1:06:20). The comparison
+Without the skip additions the [d8 model](d8-model-organism.md) does not learn. Its final loss is about 6.87,
+against 2.93 for the baseline, at four of the five learning rates tried, and about 8.3 at the fifth, 0.01 (Lecture 1, slide 61, ≈1:06:20). The comparison
 with other components is on [component ablations](component-ablations.md).
 
 ![Slide 61 — Commentary on question 1](../raw/images/01-intro-deep-learning-by-prediction/slide-61.jpg)
