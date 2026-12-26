@@ -19,7 +19,7 @@ This is the course's Lecture 3 and the fourth recording in the catalog, since a 
 slide numbers, so "slide N" means PDF page N. Timestamps (≈M:SS) point into the video and the
 [transcript](../raw/transcripts/04-noisy-quadratic-model-momentum-weight-decay.md). Eleven slides are
 animations of which the PDF shows only the first frame; the images here show the finished
-animation from the PowerPoint file.
+animation from the PowerPoint file (for slide 12, which loops, a frame from partway through).
 
 ## Contents
 
@@ -186,10 +186,10 @@ minimum. At high $\beta$ it is *underdamped*: it overshoots and oscillates. Slid
 
 ![Slide 23 — Damping, momentum, and convergence rates](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-23.jpg)
 
-*Slide 23 — momentum (orange) is fastest at the damping transition; SGD at the matching rate (blue) keeps improving until it hits its limit. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
+*Slide 23 — momentum (orange) is fastest at the damping transition; SGD at the matching rate (blue) overtakes it soon after, then collapses as it nears its limit, 2/h. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 - **Overdamped, momentum is just SGD with a larger learning rate.** A sum of gradients decaying by $\beta$ multiplies a steady push by $1/(1-\beta)$, so
-  the *effective learning rate* is $\alpha/(1-\beta)$. SGD run at that rate follows nearly the same path.
+  the *effective learning rate* is $\alpha/(1-\beta)$. At small $\beta$, SGD run at that rate follows nearly the same path; close to the transition, momentum pulls ahead.
 - **Convergence is fastest exactly at the transition** between the two regimes.
 - **Underdamped, momentum gets slower**, because oscillating wastes time.
 - **SGD's rate has a ceiling, $2/h$, and momentum's effective rate can go beyond it.** That is where the real gain lies (≈35:45, ≈37:16).
@@ -203,7 +203,8 @@ the lecture's two-coordinate example, SGD at the effective rate matches momentum
 
 > **A heading to read with care.** Slide 22 says "Rate limiting by high curvature directions", and Hashimoto says something similar at
 > ≈33:25 before calling the overdamped direction the slowest. The slide's own plots, slide 24 and the explanation at
-> ≈39:38 all show the *flat* direction limiting progress, while high curvature sets the ceiling on the learning rate.
+> ≈39:38 all show the *flat* direction limiting progress, while high curvature sets the ceiling on the learning rate. The answer at ≈38:04 has the same
+> slip: as $\beta$ is lowered, it is the flat direction that becomes overdamped first, not the high-curvature one.
 
 Put together with noise, this gives the prediction (slide 25, ≈40:26–41:11). **With small batches**, noise already forces a small learning
 rate, so a method for reaching larger ones is no help. **With large batches**, noise is low, SGD is pinned
@@ -217,7 +218,7 @@ settings when training a 1.3B model (slide 27, ≈43:32–44:17). One way to see
 
 ![Slide 26 — Empirical support for the large-batch-momentum view](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-26.jpg)
 
-*Slide 26 — steps to target against batch size: the optimizers agree at small batches and fan out at large ones. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
+*Slide 26 — steps to target against batch size: SGD, momentum and Adam nearly agree at small batches and fan out at large ones; K-FAC (red) is ahead throughout on CIFAR-10. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 ![Slide 27 — Other papers on momentum and batch size](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-27.jpg)
 
@@ -228,11 +229,11 @@ settings when training a 1.3B model (slide 27, ≈43:32–44:17). One way to see
 The same argument runs again (slide 28, ≈45:48–48:09). Precondition with $P = H^p$, a power of the true curvature matrix $H$: $p = 0$ does nothing and
 $p = 1$ is ideal. Stronger preconditioning speeds up the decaying term. It also stretches the flat directions along with
 their noise, which raises the steady state. So with small batches, preconditioning cannot be turned up, and with
-large ones it pays off. The measured curves agree: Adam and K-FAC pull away from SGD only at larger batch
-sizes (slide 29, ≈48:09–48:57). See [momentum and preconditioning](momentum-and-preconditioning.md).
+large ones it pays off. The measured curves agree for Adam, which pulls away from SGD only at larger batch
+sizes (slide 29, ≈48:09–48:57). K-FAC, a stronger preconditioner, is ahead even at the smallest batches on CIFAR-10, and Hashimoto asks the class to ignore it for the moment (≈42:45). See [momentum and preconditioning](momentum-and-preconditioning.md).
 
-(At ≈46:34 Hashimoto says the preconditioner would "blow up the skinny dimension" of the bowl, and the noise with it. By the formula on slide 28, noise in coordinate $i$ is multiplied by
-$h_i^{-p}$, so it is the low-curvature directions whose noise grows.)
+(At ≈46:34 Hashimoto says that preconditioning would "blow up the skinny dimension", and the noise with it. By the formula on slide 28, noise in coordinate $i$ is multiplied by
+$h_i^{-p}$, so the dimension meant must be one where $H$ is small: a low-curvature direction, which is a wide axis of the bowl and not a narrow one.)
 
 ## Where the quadratic picture ends
 
@@ -256,7 +257,7 @@ Two questions follow: why, and who cares?
 
 ![Slide 33 — Part 2: Norms, weight decay, hyperball](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-33.jpg)
 
-*Slide 33 — the total parameter norm in four of the course's runs: some keep growing, others level off. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
+*Slide 33 — the total parameter norm in four of the course's runs: green grows throughout, blue levels off, and purple turns down. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 **Why.** Layer norm rescales its input to a fixed size, so multiplying a weight matrix $A$ in
 $\text{Loss}(\text{Norm}(Ax))$ by a constant changes nothing (slide 34, ≈56:37). The loss is *scale-invariant* in $A$. If the size
@@ -281,7 +282,7 @@ with a small one, meet at
 
 $$r^\ast = \left( \frac{\eta G^2}{2 \lambda} \right)^{1/4}$$
 
-where $\eta$ is the learning rate, $\lambda$ the weight decay and $G$ the size of the gradient. A third run without decay just keeps
+where $\eta$ is the learning rate, $\lambda$ the weight decay and $G$ the size of the gradient (the slide does not define it further). A third run without decay just keeps
 growing. A real transformer is not fully scale-invariant, the output layer being the main exception, but its normalized
 parts behave this way.
 
@@ -317,15 +318,15 @@ of gradient to weight stays constant (slide 39, ≈1:05:11–1:05:58).
 
 The evidence goes back to 2017 (slide 40, ≈1:06:44–1:08:17). The most direct is an experiment by D'Angelo and others. They record the effective
 learning rate of a run *with* weight decay, then replay it in a run with *none*. The loss curves
-coincide, so in that setting the effective learning rate accounts for what the decay did.
+nearly coincide, so in that setting the effective learning rate accounts for what the decay did.
 Weight decay has other effects too, which the lecture leaves for later.
 
 ![Slide 40 — Evidence for this view](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-40.jpg)
 
 *Slide 40 — three pieces of evidence; on the right, runs without decay that copy the effective learning rate also copy the loss. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
-*(Slide 40's heading says that weight decay "improves loss in one pass SGD". On its chart the run without decay has the lowest loss for most of training, and all three
-settings finish close together, between about 3.28 and 3.30.)*
+*(Slide 40's heading says that weight decay "improves loss in one pass SGD". On its chart the run without decay has the lowest loss until about iteration 36,000. The decayed runs
+come out ahead only near the end, and by little: all three settings finish between about 3.28 and 3.30.)*
 
 The mechanism, formulas and caveats are on
 [weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md).
@@ -357,7 +358,7 @@ versions of Muon and AdamW. It is one of several related ideas found at about th
 
 ![Slide 46 — Hyperparameter transfer](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-46.jpg)
 
-*Slide 46 — the best learning rate (stars) at depths from 4 to 512: it wanders for AdamW and MuonW, and stays nearly put for AdamH and MuonH. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
+*Slide 46 — the best learning rate (stars) at depths from 4 to 512: it wanders for AdamW, drops fourfold for MuonW after 8 layers, and stays nearly put for AdamH and MuonH. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 ![Slide 47 — Some corroborating evidence](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-47.jpg)
 

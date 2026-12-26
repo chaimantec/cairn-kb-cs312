@@ -17,15 +17,15 @@ With $\beta = 0.9$ that is ten times $\alpha$. How good the match is depends on 
 
 *Lecture 3, slide 22 — overdamped and underdamped paths, and distance to the minimum over time in a steep and a flat direction. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
-- **Overdamped** (small $\beta$): the path slides into the minimum, and it nearly coincides with SGD at the effective rate.
+- **Overdamped** (small $\beta$): the path slides into the minimum. At small $\beta$ it nearly coincides with SGD at the effective rate; nearer the boundary it is faster.
 - **Underdamped** (large $\beta$): the path overshoots and oscillates, and convergence gets *slower* as $\beta$ rises further.
 - **At the boundary** convergence is fastest.
 
 ![Lecture 3, slide 23 — Damping, momentum, and convergence rates](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-23.jpg)
 
-*Lecture 3, slide 23 — momentum (orange) is fastest at the damping transition; SGD at the matching rate (blue) keeps improving until it hits its limit. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
+*Lecture 3, slide 23 — momentum (orange) is fastest at the damping transition; SGD at the matching rate (blue) overtakes it soon after, then collapses as it nears its limit, 2/h. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
-On this single coordinate, SGD at the effective rate overtakes momentum once momentum is well into the underdamped range (Lecture 3, slide 23, ≈34:12–35:45). So what is momentum for? SGD has a
+On this single coordinate, SGD at the effective rate overtakes momentum soon after momentum becomes underdamped: the transition is at $\beta \approx 0.74$ and the two rates cross at about 0.80 (read off the animation; Lecture 3, slide 23, ≈34:12–35:45). So what is momentum for? SGD has a
 ceiling: it diverges when its rate passes $2/h$. Momentum's *effective* rate can pass that value without diverging. Where SGD is
 pinned against its ceiling, momentum wins (≈35:45–38:04).
 
@@ -63,7 +63,7 @@ A less formal way to say it: when gradients are mostly noise, no clever processi
 
 ![Lecture 3, slide 26 — Empirical support for the large-batch-momentum view](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-26.jpg)
 
-*Lecture 3, slide 26 — steps to target against batch size: the optimizers agree at small batches and fan out at large ones. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
+*Lecture 3, slide 26 — steps to target against batch size: SGD, momentum and Adam nearly agree at small batches and fan out at large ones; K-FAC (red) is ahead throughout on CIFAR-10. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 **Zhang et al.** counted the steps needed to reach a target loss at each batch size. On a transformer language model, SGD and heavy ball need the same number of steps at batches of
 $2^4$ and $2^5$. By $2^{13}$, SGD needs about $2^{17.1}$ and heavy ball about $2^{15}$ (read off the chart). On CIFAR-10, SGD, heavy ball and both Adam variants start together and

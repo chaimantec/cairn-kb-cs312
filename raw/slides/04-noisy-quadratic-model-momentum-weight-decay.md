@@ -5,8 +5,8 @@ slides: 50
 source_pdf: https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf
 source_pptx: https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pptx
 numbering: "the deck prints no slide numbers; slide N = PDF page N (1-50)"
-figure_audit: "Transcribed by Claude Sonnet 5.6. Twenty-four slides (10, 12, 17, 18, 20-24, 26-29, 36-43, 45-47) were checked by Claude Opus 5.6 against page renders; all agreed on series, colours, labels, equations and printed values. Values not printed on a chart are read by eye and approximate."
-animations: "Slides 5-8, 12, 19, 20, 23, 24, 36 and 38 hold animations. The PDF shows only their first frame; the paragraphs headed 'Full animation', and the images of these slides, use the finished animation from the course's .pptx."
+figure_audit: "Transcribed by Claude Sonnet 5.6. All 50 slides were compared with page renders by Claude Opus 5.6 on 2026-12-27, dense charts at higher zoom and the eleven animations with frames of the GIFs in the .pptx. Printed text, equations and tables had no errors; the descriptions of slides 3, 12, 19, 23, 30, 36, 38, 40, 41 and 44 were corrected. Values not printed on a chart are read by eye and approximate."
+animations: "Slides 5-8, 12, 19, 20, 23, 24, 36 and 38 hold animations. The PDF shows only their first frame; the paragraphs headed 'Full animation', and the images of these slides, use the finished animation from the course's .pptx. Slide 12's animation loops without settling, so its image is a frame from partway through."
 images: "30 slides are rendered and shown under their headings (3, 5-8, 12, 13, 17, 19, 20, 22-24, 26, 27, 30, 31, 33-40, 42, 45-48). Not rendered: title, logistics and text-only slides (1, 2, 9, 11, 14, 25, 32, 49, 50); slides 15 and 29, which repeat the figures of 5, 13 and 26; and slides 4, 10, 16, 18, 21, 28, 41, 43 and 44, whose text, equations and algorithm are transcribed exactly below."
 ---
 
@@ -74,7 +74,7 @@ A general purpose, robust improvements in optimizers would be *incredibly* valua
 - Green dashed, "Depth-10 RHNs, SGD Trend": from about 1.62 at $2^{18.4}$ to 0.93 at $2^{27}$. Annotated $\varepsilon(m) = 5.37\ m^{-0.094}$.
 - Red dashed, "Depth-10 RHNs, Adam Trend": from about 1.57 at $2^{18.4}$ to 0.875 at $2^{27}$. Annotated $\varepsilon(m) = 5.25\ m^{-0.095}$.
 
-**Right chart.** x axis "PFLOP/s-days", log scale, ticks $10^{-2}$, $10^{-1}$, $10^{0}$, $10^{1}$; y axis "LM loss (seqlen=8K)", ticks 2.2 to 4.0 in steps of 0.2. The legend names two dashed trend lines. Behind them are several thin noisy run curves in blue, red and faded grey, each falling steeply from the top of the chart and flattening toward its trend line; they start at 4.0 between about $8 \times 10^{-3}$ and $10^{-1}$ and end between loss 2.7 and 2.35. Values read by eye, approximate:
+**Right chart.** x axis "PFLOP/s-days", log scale, ticks $10^{-2}$, $10^{-1}$, $10^{0}$, $10^{1}$; y axis "LM loss (seqlen=8K)", also log scale, ticks 2.2 to 4.0 in steps of 0.2. The legend names two dashed trend lines. Behind them are several thin noisy run curves in blue, red and faded grey, each falling steeply from the top of the chart and flattening toward its trend line; they start at 4.0 between about $8 \times 10^{-3}$ and $10^{-1}$ and end between loss 2.7 and 2.35. Values read by eye, approximate:
 
 - Blue dashed, "Muon": about 3.29 at $5 \times 10^{-3}$, 3.18 at $10^{-2}$, 2.83 at $10^{-1}$, 2.51 at $10^{0}$, 2.23 at $10^{1}$.
 - Red dashed, "AdamW": about 3.48 at $5 \times 10^{-3}$, 3.35 at $10^{-2}$, 2.96 at $10^{-1}$, 2.61 at $10^{0}$, 2.30 at $10^{1}$.
@@ -251,7 +251,7 @@ Well known that original proof was wrong (with explicit, non-convergent examples
 
 **Figure:** three side-by-side panels labelled "SGD" (dark blue), "Nesterov" (teal) and "Adam" (orange). Each shows the same U-shaped convex curve with a "+" at its bottom and one dot, in the panel's colour, on the right arm of the curve. No trajectories are drawn and there are no axis labels or ticks.
 
-**Full animation** (from the deck's .pptx; the PDF holds only the first frame), midway through: the SGD and Nesterov dots rest at the bottom of the curve, while the Adam dot is still displaced to one side of the bottom and keeps moving.
+**Full animation** (from the deck's .pptx; the PDF holds only the first frame), midway through: the SGD and Nesterov dots rest at the bottom of the curve, while the Adam dot is still displaced from it, now on one side and now on the other. The animation then starts again.
 
 But we also don’t care! (we never converge our LLMs anyway)
 
@@ -384,7 +384,7 @@ $$E\big[\ell\big(\theta_i(t)\big)\big] = (1 - \alpha h_i)^{2t} E\big[\ell\big(\t
 
 **Figure:** the first frame of an animation. Upper part: three concentric elliptical contours with a "+" at the centre and one blue starting dot at upper left. Lower part: an empty plot with y axis "loss", log scale, ticks $10^{-3}$, $10^{-2}$, $10^{-1}$, $10^{0}$, and x axis "step", ticks 0 to 4000 in steps of 500. It holds only two horizontal dashed blue reference lines, at about $2.5 \times 10^{-2}$ (darker) and $2.5 \times 10^{-3}$ (lighter), read by eye; no data curve is drawn.
 
-**Full animation** (from the deck's .pptx; the PDF holds only the first frame), at the last frame: the blue particles have collected in a cloud around the minimum, stretched along the steep direction and not at rest. In the loss plot, "steep" (dark blue) falls from about 1 to its steady state of about $2.5 \times 10^{-2}$ by about step 400 and stays there. "flat" (light blue) falls in a nearly straight line on the log scale, crosses the steep curve near step 1850, and is approaching its own lower steady state of about $2.5 \times 10^{-3}$ at step 4000. The dashed lines are the two steady states.
+**Full animation** (from the deck's .pptx; the PDF holds only the first frame), at the last frame: the blue particles have collected in a cloud just to the left of the minimum, stretched along the steep direction and not at rest. In the loss plot, "steep" (dark blue) falls from about 1 to its steady state of about $2.5 \times 10^{-2}$ by about step 350 and stays there. "flat" (light blue) falls in a nearly straight line on the log scale, crosses the steep curve near step 1850, and is approaching its own lower steady state of about $2.5 \times 10^{-3}$ at step 4000. The dashed lines are the two steady states.
 
 ## Slide 20 — Batch size vs learning rate dynamics
 
@@ -452,7 +452,7 @@ How does over vs underdamped affect convergence relative to plain SGD?
 - Left panel: $\theta$ (ticks −1, 0, 1) against "step" (0 to 150 in steps of 25), linear. The orange and blue curves coincide, decaying from 1 at step 0 to about 0.37 at step 50, 0.13 at step 100 and 0.05 at step 150 (read by eye).
 - Right panel: y "convergence rate", log scale, ticks $10^{-2}$, $10^{-1}$, $10^{0}$; x is β, ticks "β = 0", "0.9", "0.99". The region left of about β = 0.75 is labelled "overdamped"; the shaded region to the right is labelled "underdamped". One orange dot sits at β = 0 at about $2 \times 10^{-2}$. Dashed reference lines: one rising from that dot, labelled "αh/(1−β)"; one falling across the shaded region, labelled "1−√β"; and a vertical one at about β = 0.99, labelled at the top "α/(1−β) = 2/h".
 
-**Full animation** (from the deck's .pptx; the PDF holds only the first frame), as β grows. At β = 0.74, the damping transition, momentum's convergence rate peaks at about 0.14, above the SGD curve at about 0.08. At β = 0.94, $\theta$ under momentum oscillates, with a first undershoot to about −0.5, and its rate has fallen to about 0.03 along the 1−√β line, while SGD at the matching learning rate converges within about 10 steps, at a rate of about 0.35. At the last frame, β = 0.995, momentum oscillates with little decay (rate about $2.5 \times 10^{-3}$). The SGD curve rises along αh/(1−β) to a peak of about 1 near β = 0.98, then falls vertically at β = 0.99, where α/(1−β) = 2/h, and diverges beyond it.
+**Full animation** (from the deck's .pptx; the PDF holds only the first frame), as β grows. At β = 0.74, the damping transition, momentum's convergence rate peaks at about 0.14, above the SGD curve at about 0.08. At β = 0.94, $\theta$ under momentum oscillates, with a first undershoot to about −0.5, and its rate has fallen to about 0.03 along the 1−√β line, while SGD at the matching learning rate converges within about 10 steps, at a rate of about 0.33. The two rates cross in between, at about β = 0.80, where both are about 0.1. At the last frame, β = 0.995, momentum oscillates with little decay (rate about $2.5 \times 10^{-3}$). The SGD curve rises along αh/(1−β) to a peak of about 1 near β = 0.98, then falls ever more steeply to nothing at β = 0.99, where α/(1−β) = 2/h, and diverges beyond it.
 
 - Momentum has *fastest* convergence at the damping transition point
 - In the overdamped case, there exists a LR that matches momentum’s convergence rate
@@ -573,10 +573,10 @@ Recent extensions on using NQM style methods for scaling laws (li et al)
 
 **Figure** with four panels. Shared legend: dots "LLM (Ground Truth)", lines "Model Prediction", blue "Train", red "Holdout". y axis "Loss" is log scale; all values are read by eye.
 
-- "(a) Chinchilla IsoFLOP (Model Size)": x "Model Size (N)", log, ticks $10^5$, $10^7$, $10^9$; y ticks $2 \times 10^0$, $3 \times 10^0$, $4 \times 10^0$. Blue dots and fitted U-shaped curves for four compute levels (labelled "59 PF" at the largest) follow each other closely. Red holdout dots (labelled "60500 PF") have minima near loss 2.0, but the red predicted curves are flat and lie well above them, at about 2.3 to 2.5.
+- "(a) Chinchilla IsoFLOP (Model Size)": x "Model Size (N)", log, ticks $10^5$, $10^7$, $10^9$; y ticks $2 \times 10^0$, $3 \times 10^0$, $4 \times 10^0$. Blue dots and fitted U-shaped curves for four compute levels (labelled "59 PF" at the largest) follow each other closely. Red holdout dots (labelled "60500 PF") fall in three groups, the lowest with its minimum near loss 2.0. The three red predicted curves are much shallower and lie above nearly all the dots, at about 2.3 to 2.5.
 - "(b) NQS IsoFLOP (Model Size)": same axes. The blue curves fit reasonably (less tightly at the smallest compute), and the red U-shaped curves pass close to the red holdout dots, reaching about 2.0.
-- "(c) Chinchilla IsoFLOP (Batch Size)": x "Batch Size (B)", log, ticks $10^2$, $10^4$, $10^6$; y ticks $3 \times 10^0$ to $6 \times 10^0$. Dots rise with batch size, but every prediction is a horizontal line (blue at about 3.85, 3.3, 3.0 and 2.8, the last labelled "59 PF"; red at about 2.7 and 2.65, labelled "950 PF").
-- "(d) NQS IsoFLOP (Batch Size)": same axes. The predicted curves rise with batch size and follow the dots, blue ("59 PF") closely and red ("950 PF") somewhat above the holdout dots.
+- "(c) Chinchilla IsoFLOP (Batch Size)": x "Batch Size (B)", log, ticks $10^2$, $10^4$, $10^6$; y ticks $3 \times 10^0$ to $6 \times 10^0$. Dots rise with batch size, but every prediction is a horizontal line (blue at about 3.85, 3.3, 3.0 and 2.8, the last labelled "59 PF"; red at about 2.74 and 2.68, labelled "950 PF").
+- "(d) NQS IsoFLOP (Batch Size)": same axes. The predicted curves rise with batch size and follow the dots, blue ("59 PF") closely except at the smallest batches of the lowest compute level, where the prediction is too low, and red ("950 PF") somewhat above the holdout dots.
 
 ## Slide 31 — Limits of convex, quadratics
 
@@ -673,7 +673,7 @@ We can see this in a simple, 2D norm invariant loss
 
 $$r^\ast = \left( \frac{\eta G^2}{2\lambda} \right)^{1/4}$$
 
-**Full animation** (from the deck's .pptx; the PDF holds only the first frame), at the last frame: the light and dark blue dots, now labelled "WD", have both reached the dashed equilibrium circle and jitter along it near the vertical ray. The orange dot, labelled "no WD", jitters around the same direction at about twice that radius. In the norm plot, dark blue falls from 2 and light blue rises from about 0.25, and both reach about 1 by about step 1300 and stay there. Orange rises from about 0.25, passes 1 near step 250, and is at about 2.0 and still rising at step 4000.
+**Full animation** (from the deck's .pptx; the PDF holds only the first frame), at the last frame: the light and dark blue dots have both reached the dashed equilibrium circle and jitter along it near the vertical ray. The orange dot jitters around the same direction at about twice that radius. In the norm plot, the two blue curves are labelled "WD" and the orange one "no WD". Light blue rises from about 0.25 and reaches 1 by about step 800; dark blue falls from 2 and gets there by about step 1300; both stay there. Orange rises from about 0.25, passes 1 near step 250, and is at about 2.0 and still rising at step 4000.
 
 ## Slide 37 — Do we care if the norm drifts?
 
@@ -702,11 +702,11 @@ How does the ‘effective’ learning rate change in our toy example?
 **Figure** (first frame of an animation):
 
 - Left: the ray diagram of slide 36 with a much smaller dashed circle, a dark blue dot at upper left and a light blue dot just outside the circle at lower right.
-- Right: three stacked plots against "step" (ticks 0, 2000, 4000). "lr": a grey schedule curve that warms up linearly to a peak at about step 450 and then decays smoothly to zero at 4000. "effective lr": a dashed curve that rises concavely to a peak at about step 450 and decays to zero. $\lVert w \rVert$ (ticks 0, 1): a dashed curve that rises to 1 at about step 450, stays high, and drops to 0 at step 4000; a black dot at step 0 sits at about 0.22. It is labelled
+- Right: three stacked plots against "step" (ticks 0, 2000, 4000). "lr": a grey schedule curve that warms up linearly to a peak at about step 400 and then decays smoothly to zero at 4000. "effective lr": a dashed curve that rises concavely to a peak at about step 400 and decays to zero. $\lVert w \rVert$ (ticks 0, 1): a dashed curve that rises to 1 at about step 400, stays high, and drops to 0 at step 4000; a black dot at step 0 sits at about 0.22. It is labelled
 
 $$r^\ast(t) = \left( \frac{\eta_t G^2}{2\lambda} \right)^{1/4}$$
 
-**Full animation** (from the deck's .pptx; the PDF holds only the first frame), at the last frame: the light and dark blue dots lie next to each other on the vertical ray. In the norm plot, dark blue falls from about 1.6 and light blue rises from about 0.3; they meet the dashed equilibrium at about 1 near step 1000, then lag above it as it drops, ending at about 0.8 while the target goes to 0. In the "effective lr" plot, light blue spikes to about twice the dashed target early on and dark blue starts below it; both then run slightly below the dashed target until the end.
+**Full animation** (from the deck's .pptx; the PDF holds only the first frame), at the last frame: the light and dark blue dots lie next to each other, one on each side of the vertical ray. In the norm plot, dark blue falls from about 1.6 and light blue rises from about 0.3; they meet the dashed equilibrium at about 1 near step 1000, then lag above it as it drops, ending at about 0.8 while the target goes to 0. In the "effective lr" plot, light blue spikes to about twice the dashed target early on and dark blue starts below it; both then run slightly below the dashed target until the end.
 
 ## Slide 39 — Revisiting weight decay
 
@@ -727,7 +727,7 @@ $$r^\ast(t) = \left( \frac{\eta_t G^2}{2\lambda} \right)^{1/4}$$
 
 ![Slide 40 — Evidence for this view](../images/04-noisy-quadratic-model-momentum-weight-decay/slide-40.jpg)
 
-**Left:** heading "LR and WD jointly control norm", credit "van Laarhoven 2017". A heatmap captioned "(b) ADAM": x "regularization (λ)", log, $10^{-5}$ to $10^{0}$; y "learning rate (η)", log, $10^{-4}$ to $10^{0}$; colour bar log scale from $10^{-1}$ (black) to $10^{2}$ (white). The plotted quantity is not named on the slide (the heading indicates the norm). Values are high (pale) at small λ and lowest (near black) at large λ with small η.
+**Left:** heading "LR and WD jointly control norm", credit "van Laarhoven 2017". A heatmap captioned "(b) ADAM": x "regularization (λ)", log, $10^{-5}$ to $10^{0}$; y "learning rate (η)", log, $10^{-4}$ to $10^{0}$; colour bar log scale from $10^{-1}$ (black) to $10^{2}$ (white). The plotted quantity is not named on the slide (the heading indicates the norm). Values are high (pale) at small λ with large η, and lowest (near black) at the largest λ with η up to about $10^{-2}$. The top row, the largest η, is pale at every λ.
 
 **Middle:** heading "WD manipulates effective LR", credit "Guodong et al 2019". y "effective lr", log, $10^{-7}$ to $10^{-3}$; x "epoch", 0 to 200. Two series, each with step drops at epochs 60, 120 and 180 (read by eye):
 
@@ -736,12 +736,12 @@ $$r^\ast(t) = \left( \frac{\eta_t G^2}{2\lambda} \right)^{1/4}$$
 
 **Right:** heading "WD improves loss in one pass SGD", credit "D’Angelo et al 2024". y "Training loss", linear, 3.3 to 3.7; x "Iteration", 10000 to 50000. Seven series in the legend: solid $\lambda_{WD} = 0.0$ (red), $0.1$ (green), $0.3$ (blue); dotted " $\lambda_{WD} = 0.0$, ELR of $\lambda_{WD} = 0.1$, bf16" (green) and "… of $\lambda_{WD} = 0.3$, bf16" (blue); dashed "… of $\lambda_{WD} = 0.1$, fp32" (green) and "… of $\lambda_{WD} = 0.3$, fp32" (blue). Read by eye:
 
-- Red solid: about 3.66 at 10000, 3.47 at 20000, 3.39 at 30000, 3.32 at 40000, 3.30 at 50000.
-- Green solid and green dashed: together, about 3.67 at 10000, 3.50 at 20000, 3.40 at 30000, 3.32 at 40000, 3.28 to 3.29 at 50000.
-- Blue solid and blue dashed: together, about 3.70 at 10000, 3.59 at 20000, 3.46 at 30000, 3.35 at 40000, 3.29 at 50000.
+- Red solid: about 3.64 at 10000, 3.47 at 20000, 3.39 at 30000, 3.32 at 40000, 3.30 at 50000.
+- Green solid and green dashed: close together, about 3.64 at 10000, 3.50 at 20000, 3.40 at 30000, 3.32 at 40000, 3.28 to 3.29 at 50000.
+- Blue solid and blue dashed: close together, about 3.69 at 10000, 3.57 at 20000, 3.46 at 30000, 3.35 at 40000, 3.29 at 50000.
 - Green dotted and blue dotted (bf16): follow the others and then shoot vertically off the chart, blue near iteration 18000 and green near 31000.
 
-For most of the range the λ = 0.0 run has the lowest loss; the three settings end close together at 50000.
+The λ = 0.0 run has the lowest loss until about iteration 36000. From about 40000 the λ = 0.1 run is lowest, and from about 46000 the λ = 0.0 run is the highest of the three, by about 0.01 to 0.02.
 
 N.b. Weight decay has other impacts, like regularizing the jacobian norm
 
@@ -755,7 +755,7 @@ Counteracting the implicit LR effect:
 
 - Exponentially increasing LR schedule (Li and Arora, 2020)
 - Use weight decay (up next!)
-- Explicitly normalize each $\mathbf{w}_ j$ to unit norm (highlighted in yellow)
+- Explicitly normalize each $\mathbf{w}_ j$ to unit norm (this item and its two sub-items are highlighted in yellow)
   - Then the effective LR is just $\alpha$
   - This is not common practice, but I expect it could eliminate a lot of experimental confounds
 
@@ -805,7 +805,7 @@ Four headings, each over a paper title block:
 
 - **Reparametrization**: "Weight Normalization: A Simple Reparameterization to Accelerate Training of Deep Neural Networks", Tim Salimans and Diederik P. Kingma (OpenAI; tim@openai.com, dpkingma@openai.com).
 - **Columnwise weight norm / Activation norm**: "nGPT: Normalized Transformer with Representation Learning on the Hypersphere", Ilya Loshchilov, Cheng-Ping Hsieh, Simeng Sun & Boris Ginsburg (NVIDIA; {iloshchilov,chsieh,simengs,bginsburg}@nvidia.com).
-- **Gradient descent on a Stiefel manifold (vs spherical)**: "Modular Manifolds", Jeremy Bernstein, Sep 26, 2025, with a graphic of three spheres drawn in small marks (green, dark blue, light blue).
+- **Gradient descent on a Stiefel manifold (vs spherical)**: "Modular Manifolds", Jeremy Bernstein, Sep 26, 2025, with a graphic of three cubes, seen corner-on and drawn in small digits (green, dark blue, light blue).
 - **Ball projection (like hyperball)**: "Controlled LLM Training on Spectral Sphere", Tian Xie, Haoming Luo, Haoyu Tang, Yiwen Hu, Jason Klein Liu, Qingnan Ren, Yang Wang, Wayne Xin Zhao, Rui Yan, Bing Su, Chong Luo, Baining Guo (Microsoft Research Asia, Renmin University, Wuhan University, IQuest Research). "Project Page: Spectral-Sphere-Optimizer".
 
 ## Slide 45 — How does it work?

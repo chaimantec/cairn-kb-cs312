@@ -86,8 +86,9 @@ rendered). Lecture 3 is catalog position 4, so its files are `04-…`.
 - **Decks.** `lecture_02.pdf`, 57 pages; `lecture_03.pdf`, 50 pages, and its `.pptx`. No printed slide numbers in either, so slide N = PDF page N;
   `slide_number_map.py --verify` passes for both. No licence notice on either deck.
 - **Transcription.** Claude Sonnet 5.6 from 1400px page renders. Claude Opus 5.6 checked 27 slides of Lecture 2 and 24 of Lecture 3, and
-  found no errors. Most of the Lecture 2 check was made from notes after a compaction. A recheck of all 57 of its slides on 2026-12-27 corrected 13
-  descriptions; see "Recheck of run 2, lecture 2". Lecture 3's recheck is open in `TODO.md`.
+  found no errors. Part of that check, including most of Lecture 2, was made from notes after a compaction. A recheck of all 57 of its slides on 2026-12-27 corrected 13
+  descriptions; see "Recheck of run 2, lecture 2". A recheck of all 50
+  slides of Lecture 3 the same day corrected 10; see "Recheck of run 2, lecture 3".
 - **Hidden figures.** Eleven slides of Lecture 3 are animations whose PDF export holds only the first frame. The finished frames come from GIFs in the `.pptx`,
   overlaid on the PDF page before rendering; slide 12's GIF is cropped in the deck and was cropped the same way. Slide 9 of Lecture 2 has two white rectangles over
   its heatmap; they were removed from a copy of the PDF, and the full 10 by 6 grid was transcribed.
@@ -101,7 +102,7 @@ rendered). Lecture 3 is catalog position 4, so its files are `04-…`.
   parenthesis; 49 "suprising". The wiki pages give corrected formulas and say so.
 - **Talk and slide disagree.** Lecture 2: slide 28 captions both charts as translation, where Hashimoto says speech and language modeling; on slide 52 the
   growing parameter norm is the QK-norm run's, not the failing one's. Lecture 3: slide 22's heading blames high curvature where its plots show the flat direction is slow; slide
-  40's heading says weight decay improves loss, which its chart shows only marginally at the very end. Slides 35 and 37 give different
+  40's heading says weight decay improves loss, which its chart shows only marginally at the very end. (The recheck of 2026-12-27 added slide 47.) Slides 35 and 37 give different
   effective-learning-rate formulas. Each is noted on the wiki page concerned, except the caption mismatch, which is noted in the transcript.
 - **Images.** 38 for Lecture 2 and 30 for Lecture 3. Each slide file's `images:` header says why the others were not rendered.
 - **Quotes.** 394 citations match. Four quotations do not, and are not meant to: three are rhetorical phrases, and one is from the course website.
@@ -149,5 +150,36 @@ The Lecture 2 half of the recheck requested on 2026-12-26; the Lecture 3 half st
       slide 28 (both charts are captioned as translation)
 - [x] **Audit claims** corrected in the slide file's header, `kb.json` and run 2's record
 - [x] Slide 31's Chinchilla formula moved out of the numbered list, so that it displays on its own line on github.com
+- [x] `verify_kb.py`, `slide_number_map.py --verify`, `check_quotes.py`, `check_links.py`
+- [x] Commit, push, move this section to `BUILD_LOG.md`
+
+## Recheck of run 2, lecture 3 (requested 2026-12-26, done 2026-12-27)
+
+The Lecture 3 half of the recheck. Slide text against image, dense charts cropped from 4200px renders, animations against the frames of the GIFs in
+`lecture_03.pptx`, then the wiki pages and the transcript.
+
+- [x] **"Full animation" paragraphs:** slides 5, 6, 7, 8, 12, 19, 20, 23, 24, 36, 38. Five corrected (12, 19, 23, 36, 38), and the file header, which called slide 12's image a finished frame
+      (that animation loops, and the image is a frame from partway through)
+- [x] **Composite images:** all eleven looked at, and their position measured against the `.pptx` geometry. Every one is within about a pixel, except that slide 12 cannot be
+      compared with its last frame (it has restarted by then) and was judged by eye. All 30 images show the right page
+- [x] **Other figure slides never audited:** 3, 13, 30, 31, 33, 34, 35, 48. Two corrected: slide 3's right chart has a logarithmic y axis; slide 30's panels (a), (c) and (d)
+- [x] **Figure and table slides audited in run 2:** 17, 22, 26, 27, 37, 39, 40, 42, 45, 46, 47. One corrected (40: values at iterations 10,000 and 20,000, where the curves cross, and the heatmap's top row)
+- [x] **The other 20 slides** (text, equations, repeated figures). Two corrected: 41 (extent of the highlight) and 44 (the graphic shows cubes, not spheres). Printed text and equations had no errors
+- [x] **Wiki numbers read off charts.** The tables from slides 26, 27, 45 and 46 stand. Changed:
+      - Slide 23: SGD overtakes momentum soon after the damping transition (rates cross at beta of about 0.80, transition at 0.74), not "well into" the underdamped range. Its rate peaks at 1/h and
+        collapses towards 2/h, where the caption said it keeps improving up to the limit
+      - Slide 40: the run without decay is lowest until about iteration 36,000 and highest after about 46,000; the full-precision copies agree within about 0.03, not exactly; the effective rate recovers
+        after the first two drops, not all three
+      - Captions of slides 23, 26, 33 and 46. The slide 26 caption said all optimizers agree at small batches, and the lecture page that K-FAC pulls away only
+        at larger ones; on CIFAR-10 K-FAC is ahead throughout
+      - `hyperball.md`: slide 45's norm is that of the value projections, not of all weights
+- [x] **Notes that contradict the lecturer:**
+      - Slide 22: confirmed by slides 22 and 24 and the talk at 39:38. The answer at 38:04 makes the same slip, now noted
+      - Slide 28: **the note was too strong.** It had added "of the bowl" to the quotation. "Skinny" can as well describe H, and then the talk agrees with the formula. Reworded
+      - Slides 35 and 37: both formulas are as printed. The explanation is now marked as ours. Checked by balancing growth against decay: a gradient that shrinks as 1/r gives the fourth
+        root, a step of fixed size gives the square root
+      - Slide 40: the heading holds, marginally, at the end of the chart. The notes now say so
+      - New, slide 47 (1:15:11): the curves pointed to as "on the sphere" are the EPFL group's own variants by the legend. Noted on `hyperball.md`
+- [x] **Audit claims** corrected in the slide file's header, `kb.json` and run 2's record
 - [x] `verify_kb.py`, `slide_number_map.py --verify`, `check_quotes.py`, `check_links.py`
 - [x] Commit, push, move this section to `BUILD_LOG.md`

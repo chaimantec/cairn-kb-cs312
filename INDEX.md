@@ -33,7 +33,7 @@ generalization, and a final unit in a different setting. The course website is
 Lectures 1, 2 and 3 have images: 22 of 64 slides, 38 of 57 and 30 of 50. Each is shown under its `## Slide N` heading in the
 slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md), [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md),
 [3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md)), and in wiki passages that cite it. No other lecture has any.
-In Lecture 3, eleven images show the finished frame of an animation, where the course's PDF shows only the first frame.
+In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame.
 
 - Use an image path you have actually read in a file. Never construct one from the pattern, and never assume a
   slide has an image because a neighbouring one does.

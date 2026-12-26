@@ -48,12 +48,12 @@ Only the internal matrices, in the attention and MLP blocks (Lecture 3, slide 42
 | 520M | 3.21 | 3.215 | 3.235 | 3.245 |
 | 1.2B | 3.015 | 3.04 | 3.03 | 3.055 |
 
-The gaps are small. Hashimoto calls them "probably statistically significant" but gives no error bars. In an 8B run, MuonH's weight norm stays at about 32 while AdamW's climbs past 200, and
+The gaps are small. Hashimoto calls them "probably statistically significant" but gives no error bars. In an 8B run, the norm of MuonH's value projections stays at about 32 while that of AdamW's climbs past 200, and
 MuonH's loss is higher than AdamW's until about step 26,000 and lower after that.
 
 ![Lecture 3, slide 46 — Hyperparameter transfer](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-46.jpg)
 
-*Lecture 3, slide 46 — the best learning rate (stars) at depths from 4 to 512: it wanders for AdamW and MuonW, and stays nearly put for AdamH and MuonH. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
+*Lecture 3, slide 46 — the best learning rate (stars) at depths from 4 to 512: it wanders for AdamW, drops fourfold for MuonW after 8 layers, and stays nearly put for AdamH and MuonH. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 **Hyperparameter transfer.** Without the constraint, the norm drifts differently at each model size, so the best learning rate moves. With it, the best rate changes by about 1.4x between 4 and 512 layers, against
 2–4x for the originals (Lecture 3, slide 46, ≈1:13:39–1:14:26). It is "still not perfect", and students test it on the course's own model in an assignment.
@@ -63,7 +63,8 @@ MuonH's loss is higher than AdamW's until about step 26,000 and lower after that
 *Lecture 3, slide 47 — EPFL's replication: optimizers on the sphere against their originals (left), compute savings (middle) and width transfer (right). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 **Replication.** Hägele and others at EPFL found that putting Adam or Muon on the sphere lowers the best loss in their sweep, by a clear margin for Adam and a very small one for Muon. Their own variant, which also
-learns the magnitudes, does better still (Lecture 3, slide 47, ≈1:14:26–1:15:11).
+learns the magnitudes, does better still (Lecture 3, slide 47, ≈1:14:26–1:15:11). When Hashimoto points to the dark red and dark blue curves as Muon and Adam
+"on the sphere", those are the group's own variant by the chart's legend (MuonMD and AdamMD); the plain sphere versions are the orange and mid-blue ones.
 
 ## Relatives
 

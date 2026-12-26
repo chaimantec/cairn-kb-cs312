@@ -25,7 +25,7 @@ outside the sphere. Every update therefore lengthens the weights a little, more 
 *Lecture 3, slide 35 — the update is tangent to the sphere and pushes the weights out, weight decay pulls them in, and the norm settles where the two balance. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 Weight decay pulls inwards. The two forces balance at an equilibrium norm, which the weights approach from either side. In the lecture's toy
-problem, with learning rate $\eta$, weight decay $\lambda$ and gradient size $G$ (Lecture 3, slide 36, ≈58:10–58:56), it is
+problem, with learning rate $\eta$, weight decay $\lambda$ and gradient size $G$, which the slide does not define further (Lecture 3, slide 36, ≈58:10–58:56), it is
 
 $$r^\ast = \left( \frac{\eta G^2}{2\lambda} \right)^{1/4}$$
 
@@ -38,7 +38,7 @@ norm (Lecture 3, slide 33, ≈55:04, ≈58:56).
 
 ![Lecture 3, slide 33 — Part 2: Norms, weight decay, hyperball](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-33.jpg)
 
-*Lecture 3, slide 33 — the total parameter norm in four of the course's runs: some keep growing, others level off. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
+*Lecture 3, slide 33 — the total parameter norm in four of the course's runs: green grows throughout, blue levels off, and purple turns down. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 ## Step 3: and the learning rate quietly shrinks
 
@@ -57,8 +57,8 @@ So the loss does not care about the norm, but training does. Growing weights low
 (≈1:00:32).
 
 > **Two formulas, both in the deck.** Slide 35, taken from a blog post on weight decay, gives $\eta_{\text{eff}} \approx \eta / \Vert W \Vert \propto \sqrt{\eta\lambda}$ and an equilibrium
-> norm proportional to $\sqrt{\eta/\lambda}$. Slides 36 and 37 have the norm squared and a fourth root. The lecture does not compare them. The difference
-> fits the type of update: slide 35's step has a size that does not depend on the weights (as when updates are normalized), while a raw gradient shrinks as the weights grow.
+> norm proportional to $\sqrt{\eta/\lambda}$. Slides 36 and 37 have the norm squared and a fourth root. The lecture does not compare them. An explanation that is ours and not the lecture's: the difference
+> fits the type of update. Slide 35's step has a size that does not depend on the weights (as when updates are normalized), while a raw gradient shrinks as the weights grow.
 
 ## Step 4: schedules make it worse
 
@@ -86,13 +86,13 @@ $$\lambda_t = \lambda \frac{\alpha_t}{\alpha_{\max}}$$
 *Lecture 3, slide 40 — three pieces of evidence; on the right, runs without decay that copy the effective learning rate also copy the loss. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 - **2017, van Laarhoven:** the norm is set jointly by learning rate and regularization (Lecture 3, slide 40, ≈1:06:44).
-- **2019, Zhang et al.:** with weight decay the effective learning rate recovers after each scheduled drop; without it, it stays lower. They identify three effects of
+- **2019, Zhang et al.:** with weight decay the effective learning rate climbs back part of the way after the first two scheduled drops; without it, it stays flat and lower. They identify three effects of
   weight decay, of which norm control is one.
 - **2024, D'Angelo et al.:** in one-pass language-model training, a run with **no** weight decay that copies the effective learning rate of a decayed run also copies its
-  loss curve (≈1:07:30–1:08:17). The full-precision runs coincide. The half-precision (bf16) copies follow along and then blow up partway through.
+  loss curve (≈1:07:30–1:08:17). The full-precision copies stay within about 0.03 of the originals. The half-precision (bf16) copies follow along and then blow up partway through.
 
-The heading over that last chart says weight decay "improves loss in one pass SGD". In the chart, the run without decay is lowest for most of training, and the three settings end
-between about 3.28 and 3.30. Use it as evidence about the *mechanism*, not about how much decay gains.
+The heading over that last chart says weight decay "improves loss in one pass SGD". In the chart, the run without decay is lowest until about iteration 36,000. After about 46,000 it is the highest,
+but only just: the three settings end between about 3.28 and 3.30. Use it as evidence about the *mechanism*, not about how much decay gains.
 
 ## In practice
 
