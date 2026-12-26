@@ -101,6 +101,7 @@ printed slips, which slides were rendered and why) goes in
 | 1 Intro | 22 of 64 pages | the motivation figures, the black-box diagram, the pipeline and pre-training diagrams, the default architecture, optimization and data slides, and every result chart |
 | 2 Hyperparameters | 38 of 57 pages | every slide with a chart or diagram of its own; slide 9 shows the whole embedded heatmap |
 | 4 Noisy quadratic model (course Lecture 3) | 30 of 50 pages | every slide with a chart or diagram of its own; eleven show a later frame of an animation, the last one except on slide 12 |
+| 5 µP and Muon (course Lecture 4) | 16 of 49 pages | every slide with a chart or diagram of its own; tables and the constraint derivation are transcribed instead |
 
 ## Rebuilding
 

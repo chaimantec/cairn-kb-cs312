@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence, and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor does Lecture 4's, checked on 2026-12-27), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -116,3 +116,24 @@ frame of its animation replaced by a finished or late frame of the same animatio
 | 47 | Hägele et al., "Improving Neural Network Training by Decoupling the Magnitude and Direction of Weight Vectors". |
 | 48 | The effective-learning-rate chart of slide 40 and the diagram of slide 35. |
 | 5–8, 12, 19, 20, 22–24, 33, 36, 38 | No third-party content identified: the course's own charts and animations. Slide 12 cites Bock and Weiss, and Reddi et al. |
+
+### Lecture 4 — µP & Muon: Scaling Optimizers to Infinite Width
+
+Deck: [lecture_04.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_04.pdf). Rendered: 16 slides, in
+`raw/images/05-mup-muon-scaling-optimizers/`.
+
+| Slide | Third-party content (as identifiable from the slide or the lecture) |
+| --- | --- |
+| 7 | An "Open frontier model size over time" chart, not credited; a training-cost chart like that of Lecture 2, slide 23; a screenshot of a SemiAnalysis article. |
+| 8 | An infinite-width network diagram, and a Bregman / Riemannian / non-Euclidean figure. Not credited. |
+| 9 | The scaling curves of Lecture 2, slide 31, and the learning-rate chart of Lecture 3, slide 46 (Wen et al.). |
+| 13 | A shallow-network diagram. Not credited. |
+| 14 | Figure 1 and Table 3 of a paper by Greg Yang and others, as said in the lecture. |
+| 19 | Figure 6 of Glorot and Bengio, shown in Lecture 2, slide 50. |
+| 31 | Yang et al., "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer". |
+| 32, 33 | Everett et al., "Scaling Exponents Across Parameterizations and Optimizers". |
+| 36 | A gradient-step diagram. Not credited. |
+| 42 | Charts from Keller Jordan's Muon blog post. |
+| 43, 44 | Liu et al. (Moonshot AI), "Muon is Scalable for LLM Training". |
+| 47 | Qi et al., "Delving into Muon and Beyond"; Shumaylov et al., "Muon is Not That Special". |
+| 2, 46 | No third-party content identified: the course's own charts. |

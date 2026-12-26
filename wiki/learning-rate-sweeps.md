@@ -86,4 +86,4 @@ The learning rate you set is also not always the one you get. As weight norms gr
 ## Related pages
 
 [Hyperparameter tuning](hyperparameter-tuning.md) · [The d8 model organism](d8-model-organism.md) · [Component ablations](component-ablations.md) ·
-[Prediction as understanding](prediction-as-understanding.md)
+[Prediction as understanding](prediction-as-understanding.md) · [µP and width scaling](mup-and-width-scaling.md)

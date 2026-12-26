@@ -102,4 +102,5 @@ the updates.
 ## Related pages
 
 [Training stochasticity](training-stochasticity.md) · [Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) ·
-[Hyperparameter tuning](hyperparameter-tuning.md) · [Component ablations](component-ablations.md)
+[Hyperparameter tuning](hyperparameter-tuning.md) · [Component ablations](component-ablations.md) ·
+[µP and width scaling](mup-and-width-scaling.md), which derives stable initializations

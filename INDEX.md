@@ -7,13 +7,13 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 3 of the 18 recordings in the catalog.** **Lectures 1, 2 and 3** are here, each with its transcript,
-> its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 4–12, the quiz
+> **Coverage: 4 of the 18 recordings in the catalog.** **Lectures 1, 2, 3 and 4** are here, each with its transcript,
+> its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 5–12, the quiz
 > reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
-> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lecture 3 is the catalog's fourth video**, and
-> its files start with `04-`. The third video is the review of the first quiz, which is not covered.
+> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3 and 4 are the catalog's fourth and fifth videos**, and
+> their files start with `04-` and `05-`. The third video is the review of the first quiz, which is not covered.
 
 ## How to read this knowledge base
 
@@ -24,15 +24,15 @@ generalization, and a final unit in a different setting. The course website is
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
-- Loss values are specific to the model and run shown. Many results in Lectures 2 and 3 come from published papers
+- Loss values are specific to the model and run shown. Many results in Lectures 2, 3 and 4 come from published papers
   with other models, not from the course's small default model. Values not printed on a
   chart were read by eye and are marked approximate.
 
 ### Images
 
-Lectures 1, 2 and 3 have images: 22 of 64 slides, 38 of 57 and 30 of 50. Each is shown under its `## Slide N` heading in the
+Lectures 1, 2, 3 and 4 have images: 22 of 64 slides, 38 of 57, 30 of 50 and 16 of 49. Each is shown under its `## Slide N` heading in the
 slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md), [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md),
-[3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md)), and in wiki passages that cite it. No other lecture has any.
+[3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md)), and in wiki passages that cite it. No other lecture has any.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame.
 
 - Use an image path you have actually read in a file. Never construct one from the pattern, and never assume a
@@ -57,6 +57,11 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   norms grow, how weight decay controls the effective learning rate, the Hyperball optimizer, and the class's questions.
   ([transcript](raw/transcripts/04-noisy-quadratic-model-momentum-weight-decay.md),
   [slides](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md))
+- [Lecture 4 — µP & Muon: Scaling Optimizers to Infinite Width](wiki/05-mup-muon-scaling-optimizers.md): why learning rates have to change with model size.
+  Derives, by counting powers of the width, which initializations and per-layer learning rates keep a network stable and still learning (the NTK, the abc
+  parametrization, µP); then Muon, from idea to large-scale use, the evidence against its neat explanation, and the class's questions.
+  ([transcript](raw/transcripts/05-mup-muon-scaling-optimizers.md),
+  [slides](raw/slides/05-mup-muon-scaling-optimizers.md))
 
 ## Topic pages
 
@@ -86,7 +91,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 
 **Optimization**
 
-- [Optimizers](wiki/optimizers.md): SGD, learning rate, batch size, preconditioning and momentum in pictures; AdamW's equations; why
+- [Optimizers](wiki/optimizers.md): SGD, learning rate, batch size, preconditioning and momentum in pictures; AdamW's equations; Muon in brief; why
   deep learning does not use the optimal algorithms of convex theory.
 - [The noisy quadratic model](wiki/noisy-quadratic-model.md): definition, the two-term loss formula, the critical batch size, and the model's limits.
 - [Momentum and preconditioning](wiki/momentum-and-preconditioning.md): effective learning rate, over- and underdamping, and why both tools pay
@@ -94,6 +99,9 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 - [Weight decay and the effective learning rate](wiki/weight-decay-and-effective-learning-rate.md): scale invariance, why norms grow, the
   equilibrium norm, and weight decay as a control on the learning rate.
 - [Hyperball](wiki/hyperball.md): the algorithm that fixes weight norms (AdamH, MuonH), which weights to leave alone, and its results.
+- [µP and width scaling](wiki/mup-and-width-scaling.md): how to scale multipliers, initialization and per-layer learning rates with width; the constraints for Adam, a worked check
+  of one table entry, the standard, NTK, µP and mean-field recipes, and how well they transfer.
+- [Muon](wiki/muon.md): the algorithm, its operator-norm motivation, Newton–Schulz iteration, results, patches for large runs, and why its success is not fully explained.
 
 **Experiments on the course's model**
 

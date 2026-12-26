@@ -103,4 +103,5 @@ but only just: the three settings end between about 3.28 and 3.30. Use it as evi
 
 ## Related pages
 
-[Hyperball](hyperball.md) · [Optimizers](optimizers.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Debugging training](debugging-training.md)
+[Hyperball](hyperball.md) · [Optimizers](optimizers.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Debugging training](debugging-training.md) ·
+[Muon](muon.md#what-large-runs-add), which also needs weight decay at scale

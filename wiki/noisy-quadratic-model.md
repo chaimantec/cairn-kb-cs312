@@ -93,4 +93,5 @@ diagrams (≈36:31).
 ## Related pages
 
 [Momentum and preconditioning](momentum-and-preconditioning.md) · [Optimizers](optimizers.md) · [Scaling laws](scaling-laws.md) ·
-[Hyperparameter tuning](hyperparameter-tuning.md) · [Training stochasticity](training-stochasticity.md)
+[Hyperparameter tuning](hyperparameter-tuning.md) · [Training stochasticity](training-stochasticity.md) ·
+[µP and width scaling](mup-and-width-scaling.md), the course's other toy model of scaling

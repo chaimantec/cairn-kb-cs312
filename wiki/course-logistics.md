@@ -1,6 +1,6 @@
 # Course logistics — CS312, Fall 2026
 
-How the course was run, from Lecture 1 (≈14:47–33:17 and its logistics slides) and the
+How the course was run, from Lecture 1 (≈14:47–33:17 and its logistics slides), the logistics slides of Lectures 2 and 4, and the
 [course website](https://deep-learning-alchemy.github.io/). Enrolled students should treat the website as
 authoritative. Slide numbers are PDF pages.
 
@@ -53,6 +53,10 @@ yours is selected for a quiz, and more if it tricks many classmates (≈19:26).
 - Every question comes with a code diff that fully specifies the run, so it has one objective answer (≈20:13–20:58).
 - **Partial credit:** citing a relevant experiment from your own assignment can recover up to 75% of the points.
   You cannot bring the assignment with you, so you have to remember what you ran (≈20:58).
+- **How partial credit is judged** (Lecture 4, slides 3 to 5, which are not discussed in the recording). Three criteria: *knowing the experiments you ran* ("across my 5 seeds" beats "in my
+  experiments"), *knowing what they showed* (a slightly misremembered number costs less than one that is orders of magnitude off, or a vague "high"), and *relevance* to the question. After the first quiz, the answer sheet was to get
+  separate fields for citation, outcome and rationale.
+- **First quiz results** (Lecture 4, slide 2, out of 95). Random guessing averages 33.8. The 37 students without an assignment averaged 49.4. The 70 with one averaged 54.6 on exam marks alone and 67.5 with partial credit.
 - **Difficulty:** easy questions test runs you should already know, medium ones need some extrapolation, and on hard
   ones the staff mainly expect partial credit (Lecture 1, slide 18, ≈21:44).
 - LLMs help with mechanical parts of grading. Regrades are done by hand (≈20:58).

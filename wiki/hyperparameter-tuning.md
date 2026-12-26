@@ -90,6 +90,8 @@ change the training so that the optimum stays put. Lecture 3's [Hyperball](hyper
 
 ## Affording it
 
+- **Make the optimum stay put.** With the right multipliers, initializations and per-layer learning rates, one base learning rate can be tuned on a small model and reused on a wider
+  one; see [µP and width scaling](mup-and-width-scaling.md) (Lecture 4, ≈13:18).
 - **Tune at a small scale.** It is better to run a smaller model that you can tune than a larger one that you cannot (Lecture 2, ≈24:55).
 - **Fuse runs with `vmap`.** Runs of a small model that differ only in a value such as the learning rate can be batched together, which saves
   the overhead of launching GPU kernels. It requires the matrix shapes to be identical (Lecture 2, slide 19, ≈22:35–23:20).
@@ -103,4 +105,4 @@ change the training so that the optimum stays put. Lecture 3's [Hyperball](hyper
 ## Related pages
 
 [Learning-rate sweeps](learning-rate-sweeps.md) · [Scaling laws](scaling-laws.md) · [Training stochasticity](training-stochasticity.md) ·
-[The d8 model organism](d8-model-organism.md) · [Noisy quadratic model](noisy-quadratic-model.md)
+[The d8 model organism](d8-model-organism.md) · [Noisy quadratic model](noisy-quadratic-model.md) · [µP and width scaling](mup-and-width-scaling.md)

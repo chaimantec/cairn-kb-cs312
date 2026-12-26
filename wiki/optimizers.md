@@ -1,7 +1,7 @@
-# Optimizers for deep learning: SGD to AdamW
+# Optimizers for deep learning: SGD to AdamW and Muon
 
 What the parts of an optimizer do, how AdamW combines them, and why deep learning's optimizers differ from those of
-classical theory. Sources: [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), and [Lecture 1](01-intro-deep-learning-by-prediction.md)
+classical theory. Sources: [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), [Lecture 4](05-mup-muon-scaling-optimizers.md) for Muon, and [Lecture 1](01-intro-deep-learning-by-prediction.md)
 for the course's default; slide numbers are PDF pages.
 
 ## The parts
@@ -32,6 +32,9 @@ Each variation changes the path it takes:
 
 *Lecture 3, slide 8 — momentum (purple) swings wide and overshoots the minimum before returning. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
+Gradient descent can also be read as a choice of geometry: follow the linear approximation of the loss, but stay near the current point, with "near" measured by
+Euclidean distance. Changing that distance gives other optimizers (Lecture 4, slide 37, ≈50:16), and that is the route to Muon below.
+
 How the last two depend on batch size is on [momentum and preconditioning](momentum-and-preconditioning.md).
 
 ## AdamW
@@ -52,6 +55,12 @@ $\beta_2$.)
 - **The W is for decoupled weight decay.** Decay acts on the weights directly, without passing through $m$ and $v$ (≈12:37).
 
 The course's default uses $\beta_1 = 0.9$, $\beta_2 = 0.95$ and weight decay 0.1; see [the d8 model organism](d8-model-organism.md).
+
+## Muon
+
+AdamW treats a weight matrix as a list of separate numbers. [Muon](muon.md) treats it as a matrix: it takes the momentum, sets all its singular values to roughly the same size with a few
+matrix multiplications, and steps in that direction, leaving parameters that are not matrices to AdamW (Lecture 4, slide 40, ≈54:10–54:55). In Moonshot AI's study it reached the same loss as AdamW with 0.519 times the
+FLOPs (Lecture 4, slide 43, ≈59:37). Learning rates may also need to differ between layers as a model gets wider; see [µP and width scaling](mup-and-width-scaling.md).
 
 ## Why not use the optimal algorithms of convex theory?
 
@@ -85,4 +94,4 @@ Claims that a new optimizer beats AdamW have often come down to an under-tuned A
 ## Related pages
 
 [Noisy quadratic model](noisy-quadratic-model.md) · [Momentum and preconditioning](momentum-and-preconditioning.md) ·
-[Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [Hyperball](hyperball.md)
+[Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [Hyperball](hyperball.md) · [Muon](muon.md) · [µP and width scaling](mup-and-width-scaling.md)

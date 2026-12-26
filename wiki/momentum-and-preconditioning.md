@@ -85,4 +85,5 @@ which Hashimoto finds "a little bit crazy" (Lecture 3, slide 27, ≈43:32–44:1
 
 ## Related pages
 
-[Noisy quadratic model](noisy-quadratic-model.md) · [Optimizers](optimizers.md) · [Hyperparameter tuning](hyperparameter-tuning.md)
+[Noisy quadratic model](noisy-quadratic-model.md) · [Optimizers](optimizers.md) · [Hyperparameter tuning](hyperparameter-tuning.md) ·
+[Muon](muon.md), a preconditioner that acts on whole matrices

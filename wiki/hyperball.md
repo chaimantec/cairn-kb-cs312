@@ -82,4 +82,4 @@ It is also an optimizer that would make no sense on a general convex problem. It
 ## Related pages
 
 [Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [Optimizers](optimizers.md) ·
-[Hyperparameter tuning](hyperparameter-tuning.md)
+[Hyperparameter tuning](hyperparameter-tuning.md) · [Muon](muon.md), the base of MuonH · [µP and width scaling](mup-and-width-scaling.md), another route to transfer

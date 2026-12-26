@@ -80,7 +80,7 @@ The rest are variations, and each visibly changes the path even on a two-dimensi
 *Slide 8 — momentum (purple) swings wide and overshoots the minimum before returning. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 This lecture asks how batch size interacts with the last two, and what the learning rate even means once norms are
-involved. Per-layer learning rates and Muon are left for the next lecture (slide 9, ≈9:32–11:04).
+involved. Per-layer learning rates and Muon are left for the next lecture (slide 9, ≈9:32–11:04), [Lecture 4](05-mup-muon-scaling-optimizers.md).
 
 ## AdamW
 

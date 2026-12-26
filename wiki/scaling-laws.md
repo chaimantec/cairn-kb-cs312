@@ -89,4 +89,5 @@ disagreement was bookkeeping (≈37:15).
 ## Related pages
 
 [Pre-training](pretraining.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [The d8 model organism](d8-model-organism.md) ·
+[µP and width scaling](mup-and-width-scaling.md), which derives how the learning rate should scale instead of fitting it ·
 [Noisy quadratic model](noisy-quadratic-model.md)

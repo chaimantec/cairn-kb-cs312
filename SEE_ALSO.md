@@ -7,11 +7,11 @@ Other Cairn knowledge bases that bear on CS312. Each entry gives the repo URL to
   KB: `https://github.com/chaimantec/cairn-kb-cs336` — pass this as `kb` to `kb_read` / `kb_list`.
   Shares an instructor, and is the assignment-heavy course Hashimoto mentions in Lecture 1. It explains the
   parts CS312 takes as given: transformer architecture choices, pre-norm, RMS norm and RoPE, and scaling laws and
-  learning-rate scaling. All 18 of its lectures are covered. Start at
+  learning-rate scaling. It also has its own derivation of µP, from a different paper, and a page on Muon at scale. All 18 of its lectures are covered. Start at
   [INDEX](https://raw.githubusercontent.com/chaimantec/cairn-kb-cs336/main/INDEX.md).
 - **MIT 6.7960 — Deep Learning** (Phillip Isola, Sara Beery and Jeremy Bernstein, Fall 2024).
   KB: `https://github.com/chaimantec/cairn-kb-mit-6-7960` — pass this as `kb` to `kb_read` / `kb_list`.
-  A more theoretical treatment of the same questions, including a lecture on scaling rules for optimization and
+  A more theoretical treatment of the same questions, including a lecture on scaling rules for optimization, close to Lecture 4's subject, and
   a topic page on normalization layers. All 24 of its lectures are covered. Start at
   [INDEX](https://raw.githubusercontent.com/chaimantec/cairn-kb-mit-6-7960/main/INDEX.md).
 
