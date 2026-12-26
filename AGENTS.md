@@ -17,6 +17,7 @@ printed slips, which slides were rendered and why) goes in
 | `INDEX.md`          | Entry point. Course summary + annotated table of contents.    |
 | `wiki/`             | Durable pages: one per lecture, plus cross-lecture topics.    |
 | `raw/slides/`       | Full text of every slide, headed `## Slide N`.                |
+| `raw/quizzes/`      | Quiz papers as text: every question, its options and scoring. |
 | `raw/transcripts/`  | Copy-edited transcripts with `[MM:SS]` paragraph marks.       |
 | `raw/transcripts/original/` | Verbatim captions. **Gitignored**, local reference only. |
 | `raw/pdfs/`         | Downloaded decks. **Gitignored**; cite the canonical URL.     |
@@ -62,7 +63,9 @@ printed slips, which slides were rendered and why) goes in
 - The catalog numbers 18 recordings, counting quiz reviews, so **catalog position is not the
   lecture number** after position 2 (position 4 is Lecture 3). Name files by catalog position and
   put the course's own lecture number in the title.
-- Quiz recordings pair with the quiz PDF and the answer-slides PDF, not with a lecture deck.
+- Quiz recordings pair with the quiz PDF and the answer-slides PDF, not with a lecture deck. The answer slides are the slide file
+  (`raw/slides/NN-…`, images as for a deck); the quiz paper is typeset text, so transcribe it from its text layer into
+  `raw/quizzes/NN-…`, reducing code diffs to the runs they launch. The wiki page quotes each question before its answer.
 
 ## Transcripts
 
@@ -84,6 +87,9 @@ printed slips, which slides were rendered and why) goes in
   top of it. If the site also has a `.pptx`, take the finished animation from it (`ppt/media/`, frames with ffmpeg); if a page looks half
   empty, look at the image embedded in the PDF. Describe the full figure in the slide file, render it in place, and say so in both.
 - Record a printed slip under its slide, and write the corrected form in `wiki/`, saying so.
+- **One embedded image can serve several slides.** A wide figure is often placed on several pages, each showing a different part with the
+  rest off the page (`get_image_rects` extends past the page). Describe only what each page shows, note any panel that never appears on
+  a page, and render a crop that a later slide shows whole only once, on the slide that shows it whole.
 
 ## Images
 
@@ -100,8 +106,14 @@ printed slips, which slides were rendered and why) goes in
 | --- | --- | --- |
 | 1 Intro | 22 of 64 pages | the motivation figures, the black-box diagram, the pipeline and pre-training diagrams, the default architecture, optimization and data slides, and every result chart |
 | 2 Hyperparameters | 38 of 57 pages | every slide with a chart or diagram of its own; slide 9 shows the whole embedded heatmap |
+| 3 Quiz 1 (Basics) review | 29 of 52 pages | every answer slide with a chart, photograph or diagram of its own; tables are transcribed, and crops of slides 18 and 36 are not rendered again |
 | 4 Noisy quadratic model (course Lecture 3) | 30 of 50 pages | every slide with a chart or diagram of its own; eleven show a later frame of an animation, the last one except on slide 12 |
 | 5 µP and Muon (course Lecture 4) | 16 of 49 pages | every slide with a chart or diagram of its own; tables and the constraint derivation are transcribed instead |
+
+## Provenance
+
+- Record which model did which step. If the session's model changes partway through a lecture (a safeguard flag can hand a session to
+  another model), say so in that lecture's files, in `kb.json` (`builtBy` and a caveat) and in `BUILD_LOG.md`, quoting the notice.
 
 ## Rebuilding
 

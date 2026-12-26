@@ -60,6 +60,11 @@ yours is selected for a quiz, and more if it tricks many classmates (≈19:26).
 - **Difficulty:** easy questions test runs you should already know, medium ones need some extrapolation, and on hard
   ones the staff mainly expect partial credit (Lecture 1, slide 18, ≈21:44).
 - LLMs help with mechanical parts of grading. Regrades are done by hand (≈20:58).
+- **The first quiz itself** ("Basics": eight questions, 95 points, 40 minutes; [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md)). The paper expected strong students to
+  reach maybe 80% and most to score around 50%. A neighbouring bin earns a stated share of the points on most questions. In the review, the
+  staff calibrate: the instructors, without running assignment-specific experiments, scored about 70%, and so did Opus; Opus with the experiments
+  and the report scored about 100% (Quiz 1 review, slide 3). Each answer comes with the experiment behind it, papers on the topic, and "potential
+  mental model updates" that the slides call likely flawed (slide 4).
 
 To prepare, run a broad range of experiments, understand them well enough to cite, and come to tutorials (≈22:30).
 

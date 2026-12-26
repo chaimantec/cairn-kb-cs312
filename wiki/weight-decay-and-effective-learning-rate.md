@@ -34,7 +34,10 @@ $$r^\ast = \left( \frac{\eta G^2}{2\lambda} \right)^{1/4}$$
 *Lecture 3, slide 36 — two runs with weight decay meet at the same norm from above and below; without it (orange) the norm keeps growing. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
 Without decay there is no equilibrium, and the norm just grows. That is the answer to the quiz question about the course model's total parameter
-norm (Lecture 3, slide 33, ≈55:04, ≈58:56).
+norm (Lecture 3, slide 33, ≈55:04, ≈58:56). The [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) gives the measured answer. Only linear decay with weight decay 0.1
+ends below its peak norm, 3-15% below; linear decay without weight decay, and a constant rate with or without it, are still at their highest
+when training ends. No run's gradient norm doubled, unlike the rise reported by AdamC (Quiz 1 review, slides 32 and 35, ≈20:05–21:40). A lower
+learning rate and weight decay each slow the growth, and only the two together turn it down (slide 33).
 
 ![Lecture 3, slide 33 — Part 2: Norms, weight decay, hyperball](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-33.jpg)
 
@@ -103,5 +106,5 @@ but only just: the three settings end between about 3.28 and 3.30. Use it as evi
 
 ## Related pages
 
-[Hyperball](hyperball.md) · [Optimizers](optimizers.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Debugging training](debugging-training.md) ·
+[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Hyperball](hyperball.md) · [Optimizers](optimizers.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Debugging training](debugging-training.md) ·
 [Muon](muon.md#what-large-runs-add), which also needs weight decay at scale

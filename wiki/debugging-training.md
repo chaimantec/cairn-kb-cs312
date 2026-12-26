@@ -69,6 +69,12 @@ the maximum bounded and the run stable (Lecture 2, slide 52, ≈1:07:29–1:08:5
 Hashimoto also describes the failing run's parameter norm as growing exponentially. On the slide, the *stable* run has the larger and still growing parameter
 norm, so do not read that panel as a warning sign.
 
+## An example: skipping warmup
+
+On the d8 model, removing warmup costs about 0.1 in final loss. Of the global statistics, only one looks wrong: the activation RMS spikes to
+about 62 in the first hundred steps and then settles, while parameter and gradient norms look nearly normal (Quiz 1 review, slide 18, ≈10:04).
+See [warmup and learning-rate schedules](warmup-and-schedules.md).
+
 ## Which anomalies matter
 
 Layer norm makes a model insensitive to the scale of the weights feeding it, so a rising norm need not change any output (Lecture 2, slide 53, ≈1:10:36–1:11:21).
@@ -101,6 +107,6 @@ the updates.
 
 ## Related pages
 
-[Training stochasticity](training-stochasticity.md) · [Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) ·
+[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Training stochasticity](training-stochasticity.md) · [Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) ·
 [Hyperparameter tuning](hyperparameter-tuning.md) · [Component ablations](component-ablations.md) ·
 [µP and width scaling](mup-and-width-scaling.md), which derives stable initializations

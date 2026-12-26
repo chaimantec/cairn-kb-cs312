@@ -19,8 +19,8 @@ video, whose link is in each transcript's header.
 
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
-<https://deep-learning-alchemy.github.io/> and on YouTube. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor does Lecture 4's, checked on 2026-12-27), and publicly
+<https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do Lecture 4's deck and Quiz 1's paper and answer slides, checked on 2026-12-27), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -137,3 +137,19 @@ Deck: [lecture_04.pdf](https://deep-learning-alchemy.github.io/assets/slides/lec
 | 43, 44 | Liu et al. (Moonshot AI), "Muon is Scalable for LLM Training". |
 | 47 | Qi et al., "Delving into Muon and Beyond"; Shumaylov et al., "Muon is Not That Special". |
 | 2, 46 | No third-party content identified: the course's own charts. |
+
+### Quiz 1 review — Basic Hyperparameter Tuning and Scaling Predictions
+
+Deck: [basics_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/basics_answer_slides.pdf). Rendered: 29 slides, in
+`raw/images/03-basic-hyperparameter-tuning-scaling-quiz/`. The quiz paper,
+[basics_prediction_quiz.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/basics_prediction_quiz.pdf), is transcribed as text in
+`raw/quizzes/` and not rendered.
+
+| Slide | Third-party content (as identifiable from the slide or the review) |
+| --- | --- |
+| 7 | Figure 11 of Keller Jordan, "On the Variance of Neural Network Training with respect to Test Sets and Distributions" (the figure of Lecture 2, slide 38). |
+| 23 | A river-valley picture, credited on the slide to Wen et al. (2024); the aerial photograph is not credited. |
+| 24 | Figure 5 and a validation-loss chart from Schaipp et al. (2024), credited on slide 23. |
+| 30 | A chart from Wortsman et al. (2023). |
+| 35 | Figure 1 of Defazio (2025), "AdamC". |
+| 6, 8–11, 13, 14, 18, 20–22, 27–29, 36–39, 42, 43, 45, 48–50 | No third-party content identified: the course's own charts and diagram. |

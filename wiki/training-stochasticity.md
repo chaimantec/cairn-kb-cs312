@@ -40,6 +40,21 @@ system** predicts what is seen: runs separate slowly until they are as different
 In practice this means that the *size* of a change to the seed or setup tells you little about how far apart two runs will end up. Each setting
 has its own inherent level of run-to-run variation (Lecture 2, ≈47:26).
 
+## The course's own numbers
+
+The [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) measured these for the default [d8 model](d8-model-organism.md):
+
+- **Run-to-run standard deviation of the final validation loss: about 0.003** (0.002807 over ten runs varying both seeds; Quiz 1 review,
+  slide 6, ≈1:36). Varying only the initialization or only the data order gives nearly the same, about 0.0026, so one source is again
+  enough. Differences around 0.003 are not significant here; 0.02 is "probably a real improvement" (≈6:14).
+- **Step-to-step jitter of the train loss: about 0.04**, measured over the last 2,000 steps (slide 8). It is set by the batch: it scales as
+  $1/\sqrt{B}$ with batch size $B$ (slide 13) and is flat across learning rates (slide 14). The validation loss, measured on fixed data,
+  hardly jitters, so it is the cleaner measurement (slide 9).
+- **One changed token is enough.** Changing one token of 614.4 million moves the final loss by about 0.0012 on average at the default
+  learning rate, about 0.44 of the seed standard deviation, and by about 0.0067 at three times that rate, twice the gap between fresh
+  seeds (slides 47 and 50, ≈28:35–29:22). Summers and Dineen (2021) found one flipped bit of one initial parameter enough for all the variance;
+  here the effect is about a third as large at a matched learning rate (slide 51).
+
 ## Randomness without random numbers
 
 Full-batch gradient descent samples nothing, yet at a high learning rate its loss spikes irregularly (Lecture 2, slide 41, ≈48:11–48:58; shown again in
@@ -53,8 +68,8 @@ one of the limits of the [noisy quadratic model](noisy-quadratic-model.md#limits
 ## Deciding whether two results differ
 
 1. **Know the standard deviation of your system.** Close numbers can still be clearly different. In Shazeer's GLU paper, ReLU reaches 1.997 with standard error
-   0.005 and GEGLU 1.942 with 0.004. The gap looks tiny and is many standard errors wide (Lecture 2, slide 42, ≈49:44–50:30). The lecture does not
-   give the figure for the course's [d8 model](d8-model-organism.md); measuring it is an Assignment 1 exercise.
+   0.005 and GEGLU 1.942 with 0.004. The gap looks tiny and is many standard errors wide (Lecture 2, slide 42, ≈49:44–50:30). For the course's
+   [d8 model](d8-model-organism.md) it is about 0.003; see above.
 2. **Pair the comparison.** The usual 95% interval is 1.96 standard errors, the standard deviation divided by $\sqrt{n}$. Two such intervals can overlap although the
    methods differ, because the intervals include variation between *test problems*, which both methods share. Compare the methods problem by problem,
    and look at the differences (Lecture 2, slide 43, ≈51:21–53:40). The gain is largest on benchmarks with few, unequal problems.
@@ -70,5 +85,5 @@ one of the limits of the [noisy quadratic model](noisy-quadratic-model.md#limits
 
 ## Related pages
 
-[Hyperparameter tuning](hyperparameter-tuning.md) · [Debugging training](debugging-training.md) · [Component ablations](component-ablations.md) ·
+[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [Debugging training](debugging-training.md) · [Component ablations](component-ablations.md) ·
 [Noisy quadratic model](noisy-quadratic-model.md)

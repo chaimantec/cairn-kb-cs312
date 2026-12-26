@@ -78,6 +78,11 @@ disagreement was bookkeeping (≈37:15).
 
 *Lecture 2, slide 31 — two ways to go wrong: the best batch size and learning rate drift with compute (top), and exponents depend on which parameters count (bottom). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
+**An in-sample fit proves little.** In the [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md), Assignment 1's ladders were extended to d16. Fitted on d4–d9 only, the laws
+ranked the recipes correctly, but some extrapolated badly: the constant-schedule fit lands above its d16 point and the dropout fit below
+(Quiz 1 review, slide 42, ≈25:29). Fitted on every depth, all four look excellent, which is exactly why such a fit says little about the next
+size up (slide 43, ≈26:16). Interventions can also bend a ladder: without QK norm at learning rate 0.006, the loss jumps from depth 8 on (slide 45).
+
 **They can leave out a variable.** Laws in model and data size say nothing about batch size. An extension built on the
 [noisy quadratic model](noisy-quadratic-model.md) adds it, and predicts losses at batch sizes where a Chinchilla-style law gives a flat line
 (Lecture 3, slide 30, ≈48:57).
@@ -88,6 +93,6 @@ disagreement was bookkeeping (≈37:15).
 
 ## Related pages
 
-[Pre-training](pretraining.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [The d8 model organism](d8-model-organism.md) ·
+[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Pre-training](pretraining.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [The d8 model organism](d8-model-organism.md) ·
 [µP and width scaling](mup-and-width-scaling.md), which derives how the learning rate should scale instead of fitting it ·
 [Noisy quadratic model](noisy-quadratic-model.md)

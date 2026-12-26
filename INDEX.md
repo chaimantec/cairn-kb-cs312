@@ -7,13 +7,13 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 4 of the 18 recordings in the catalog.** **Lectures 1, 2, 3 and 4** are here, each with its transcript,
-> its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 5–12, the quiz
-> reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
+> **Coverage: 5 of the 18 recordings in the catalog.** **Lectures 1, 2, 3 and 4** and the **review of Quiz 1 ("Basics")** are here,
+> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 5–12, the
+> other five quiz reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
 > **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3 and 4 are the catalog's fourth and fifth videos**, and
-> their files start with `04-` and `05-`. The third video is the review of the first quiz, which is not covered.
+> their files start with `04-` and `05-`. The third video is the review of the first quiz, and its files start with `03-`.
 
 ## How to read this knowledge base
 
@@ -21,18 +21,21 @@ generalization, and a final unit in a different setting. The course website is
   their claims, and link to each other.
 - The **slide file** in `raw/slides/` has the full text of every slide, with figures described in prose. Prefer
   it for exact numbers, equations and code. The decks print no slide numbers, so slide N is PDF page N.
+- For the quiz review, the **quiz paper** itself is in `raw/quizzes/` as text, and its answer slides are the slide file.
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
-- Loss values are specific to the model and run shown. Many results in Lectures 2, 3 and 4 come from published papers
+- Loss values are specific to the model and run shown. Many results in Lectures 2, 3 and 4 and the Quiz 1 review come from published papers
   with other models, not from the course's small default model. Values not printed on a
   chart were read by eye and are marked approximate.
 
 ### Images
 
-Lectures 1, 2, 3 and 4 have images: 22 of 64 slides, 38 of 57, 30 of 50 and 16 of 49. Each is shown under its `## Slide N` heading in the
-slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md), [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md),
-[3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md)), and in wiki passages that cite it. No other lecture has any.
+Lectures 1, 2, 3 and 4 have images: 22 of 64 slides, 38 of 57, 30 of 50 and 16 of 49. So does the Quiz 1 review: 29 of its 52 answer slides.
+Each is shown under its `## Slide N` heading in the slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md),
+[2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md), [Quiz 1](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md),
+[3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md)), and in wiki passages that cite it.
+No other lecture or quiz review has any.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame.
 
 - Use an image path you have actually read in a file. Never construct one from the pattern, and never assume a
@@ -52,6 +55,12 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   the history and failures of scaling laws, where run-to-run randomness comes from, and what to look at when training goes wrong.
   ([transcript](raw/transcripts/02-hyperparameter-tuning-scaling-laws-debugging.md),
   [slides](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md))
+- [Quiz 1 review — Basic Hyperparameter Tuning and Scaling Predictions](wiki/03-basic-hyperparameter-tuning-scaling-quiz.md): the eight
+  questions of the first prediction quiz on the course's model, each with its measured answer and the experiments behind it: run-to-run
+  noise (about 0.003), train-loss jitter and batch size, skipping warmup, how long a WSD decay needs, warmup and the best learning rate,
+  parameter and gradient norms, extrapolating scaling ladders, and the effect of changing one training token.
+  ([transcript](raw/transcripts/03-basic-hyperparameter-tuning-scaling-quiz.md),
+  [answer slides](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md), [quiz paper](raw/quizzes/03-basics-quiz.md))
 - [Lecture 3 — The Noisy Quadratic Model, Momentum & Weight Decay](wiki/04-noisy-quadratic-model-momentum-weight-decay.md): AdamW and why deep
   learning's optimizers differ from classical ones, a toy model that predicts when batch size, momentum and preconditioning help, why weight
   norms grow, how weight decay controls the effective learning rate, the Hyperball optimizer, and the class's questions.
@@ -86,6 +95,8 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 - [Scaling laws](wiki/scaling-laws.md): the usual shape and formulas, a short history, and four ways they go wrong.
 - [Training stochasticity](wiki/training-stochasticity.md): sources of randomness, why training behaves like a chaotic system, and how to
   tell whether two results really differ (standard errors, paired comparisons).
+- [Warmup and learning-rate schedules](wiki/warmup-and-schedules.md): what skipping warmup costs, the best warmup and how it moves the best
+  learning rate, how long a warmup-stable-decay schedule needs to decay, and why loss curves follow the schedule.
 - [Debugging training](wiki/debugging-training.md): a procedure, how to read loss curves, which internal statistics to log, which anomalies
   matter, and the Marin attention-gate example.
 
@@ -116,6 +127,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 
 - [`raw/transcripts/`](raw/transcripts/): copy-edited transcripts with `[MM:SS]` marks that match the video.
 - [`raw/slides/`](raw/slides/): slide decks as text, one heading per slide.
+- [`raw/quizzes/`](raw/quizzes/): quiz papers as text, with every question and its scoring rule.
 - [sources.md](sources.md): every deck, handout, assignment, quiz and reading on the course site, with its URL.
 - [SEE_ALSO.md](SEE_ALSO.md): other courses' knowledge bases that cover the background this course assumes.
 - [LICENSE.md](LICENSE.md): who owns what, and the source of each reproduced image.

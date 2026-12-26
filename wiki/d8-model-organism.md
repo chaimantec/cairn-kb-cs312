@@ -90,6 +90,8 @@ In practice the optimizer is AdamW with batches of 64 sequences. The learning ra
 decays linearly to the end of training. Weight decay and gradient clipping add stability (Lecture 1, slide 46, ≈47:09).
 The one-dimensional loss curve drawn there is labelled as not to be trusted. AdamW's update is written out on
 [optimizers](optimizers.md), and [weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) explains what the decay does.
+The default 1% warmup turned out to be shorter than the best for this model, about 20-30%; see
+[warmup and learning-rate schedules](warmup-and-schedules.md).
 
 ![Slide 46 — Default optimization](../raw/images/01-intro-deep-learning-by-prediction/slide-46.jpg)
 

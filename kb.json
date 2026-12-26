@@ -9,18 +9,19 @@
     "courseUrl": "https://deep-learning-alchemy.github.io/"
   },
   "coverage": {
-    "lecturesCovered": 4,
+    "lecturesCovered": 5,
     "lecturesTotal": 18,
-    "transcripts": 4,
-    "wikiLecturePages": 4,
-    "wikiTopicPages": 18,
+    "transcripts": 5,
+    "wikiLecturePages": 5,
+    "wikiTopicPages": 19,
     "byLecture": {
       "1": "Deep Learning by Prediction: Intro: transcript, slides, wiki page, 22 images",
       "2": "Hyperparameter Tuning, Scaling Laws & Debugging: transcript, slides, wiki page, 38 images",
+      "3": "Quiz 1 (Basics) review: transcript, answer slides, quiz paper, wiki page, 29 images",
       "4": "Course Lecture 3, The Noisy Quadratic Model, Momentum & Weight Decay: transcript, slides, wiki page, 30 images",
       "5": "Course Lecture 4, µP & Muon: Scaling Optimizers to Infinite Width: transcript, slides, wiki page, 16 images"
     },
-    "note": "lecturesTotal is the 18 recordings in the Cairn catalog on 2026-12-26: 12 lectures and 6 quiz reviews. byLecture keys are catalog positions; the course's Lectures 3 and 4 are positions 4 and 5. Lectures 1, 2, 3 and 4 are covered."
+    "note": "lecturesTotal is the 18 recordings in the Cairn catalog on 2026-12-26: 12 lectures and 6 quiz reviews. byLecture keys are catalog positions; position 3 is the Quiz 1 review, and the course's Lectures 3 and 4 are positions 4 and 5. Lectures 1, 2, 3 and 4 and the Quiz 1 review are covered."
   },
   "materials": {
     "primary": "slides",
@@ -30,39 +31,49 @@
       "note": "Lecture 1 (64 pages), Lecture 2 (57), Lecture 3 (50) and Lecture 4 (49). The site has 12 lecture decks; it also has LLMs 101 slides, quizzes, answer slides and assignments, which are linked in sources.md and not transcribed."
     },
     "method": "page-images",
-    "figuresAudited": true,
+    "figuresAudited": false,
     "figureAudit": {
       "decksAudited": 4,
-      "decksTotal": 4,
-      "unaudited": [],
-      "note": "Counts are over transcribed decks. All were transcribed by Claude Sonnet 5.6; Claude Opus 5.6 compared all 64 slides of Lecture 1, all 57 of Lecture 2, all 50 of Lecture 3 and all 49 of Lecture 4 with page renders on 2026-12-27, and corrected the descriptions of 2 slides in Lecture 1, 13 in Lecture 2, 10 in Lecture 3 and 2 in Lecture 4."
+      "decksTotal": 5,
+      "unaudited": [
+        3
+      ],
+      "note": "false means NOT ALL decks were audited, not that none were. Lecture decks 1-4 were transcribed by Claude Sonnet 5.6, and Claude Opus 5.6 compared all 64 slides of Lecture 1, all 57 of Lecture 2, all 50 of Lecture 3 and all 49 of Lecture 4 with page renders on 2026-12-27, correcting 2, 13, 10 and 2 slide descriptions. The Quiz 1 answer slides (catalog position 3) were read by Claude Opus 5.6 from 1400px renders and full-resolution embedded images and written up by Claude Opus 5.5; no separate audit pass was run."
     },
     "images": {
-      "lecturesWithImages": 4,
-      "files": 106,
+      "lecturesWithImages": 5,
+      "files": 135,
       "byLecture": {
         "1": 22,
         "2": 38,
+        "3": 29,
         "4": 30,
         "5": 16
       },
       "format": "1400px whole-slide renders (JPEG, PNG where smaller)",
       "discovery": "inline in wiki/ and raw/slides/; no index file",
-      "note": "Keys are catalog positions. Slides whose text, equations or tables are transcribed exactly are not rendered. Lecture 2 slide 9 and eleven animated slides of Lecture 3 show the complete figure, part of which the PDF page hides; LICENSE.md lists them."
+      "note": "Keys are catalog positions; 3 is the Quiz 1 review's answer slides. Slides whose text, equations or tables are transcribed exactly are not rendered. Lecture 2 slide 9 and eleven animated slides of Lecture 3 show the complete figure, part of which the PDF page hides; LICENSE.md lists them."
+    },
+    "quizzes": {
+      "available": 6,
+      "transcribed": 1,
+      "note": "Quiz 1 (Basics): the quiz paper from its text layer (raw/quizzes/) and its 52 answer slides from page images (raw/slides/03-...). The other quiz papers and answer slides are linked in sources.md."
     }
   },
   "provenance": {
     "builtBy": [
       "claude-opus-5-6",
+      "claude-opus-5-5",
       "claude-sonnet-5-6"
     ],
     "caveats": [
-      "Covers 4 of 18 recordings: Lectures 1, 2, 3 and 4. No quiz review or assignment is covered.",
+      "Covers 5 of 18 recordings: Lectures 1, 2, 3 and 4 and the Quiz 1 review. No other quiz review and no assignment is covered.",
       "The course's Lectures 3 and 4 are catalog positions 4 and 5, so their files start with 04 and 05.",
       "The decks print no slide numbers; slide N means PDF page N.",
       "The captions carry no speaker labels, so some speakers are inferred from the words or marked as unclear.",
       "Chart values that are not printed on a slide were read by eye and are approximate.",
-      "Many results in Lectures 2, 3 and 4 are from third-party papers as shown on the slides; the papers themselves were not read."
+      "Many results in Lectures 2, 3 and 4 are from third-party papers as shown on the slides; the papers themselves were not read.",
+      "Safeguard flag, Quiz 1 review (catalog position 3), 2026-12-27: Claude Opus 5.6's safeguards flagged the build session with the category [frontier_llm], and Claude Opus 5.5 answered from then on. Opus 5.6 fetched the transcript and read every page of the answer slides and the quiz paper; Opus 5.5 wrote the slide file, the quiz file, the transcript edit, the wiki page, the warmup-and-schedules topic page and the edits to other pages. That deck had no separate figure audit. See BUILD_LOG.md, run 4."
     ]
   },
   "entryPoint": "INDEX.md",

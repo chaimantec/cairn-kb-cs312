@@ -45,6 +45,9 @@ Skipping this has produced wrong conclusions, not just imprecise ones:
    [effective learning rate](weight-decay-and-effective-learning-rate.md), so tuning one can stand in for tuning the other (Lecture 3, ≈1:16:43).
 3. **Whatever your change makes unusual.** The private-training case needed batch sizes and learning rates outside the range people normally try.
 
+Warmup interacts with the learning rate too: on the d8 model, longer warmup raises the best learning rate, and the best warmup is about
+20-30% rather than the default 1% (Quiz 1 review, slide 28); see [warmup and learning-rate schedules](warmup-and-schedules.md).
+
 Momentum parameters usually matter little. Model size and step count matter a lot, but they change the compute budget and so are normally
 fixed before tuning starts (Lecture 2, ≈7:52).
 
@@ -104,5 +107,5 @@ change the training so that the optimum stays put. Lecture 3's [Hyperball](hyper
 
 ## Related pages
 
-[Learning-rate sweeps](learning-rate-sweeps.md) · [Scaling laws](scaling-laws.md) · [Training stochasticity](training-stochasticity.md) ·
+[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Scaling laws](scaling-laws.md) · [Training stochasticity](training-stochasticity.md) ·
 [The d8 model organism](d8-model-organism.md) · [Noisy quadratic model](noisy-quadratic-model.md) · [µP and width scaling](mup-and-width-scaling.md)
