@@ -77,7 +77,8 @@ Kotha's summary is that such changes do not matter much "as long as you get the 
 residuals" right (≈1:07:05). The averaged skip keeps its two weights summing to one, and halving the skip, which does
 not, is what hurt. The lecture does not explain why doubling it was nearly harmless.
 
-Lecture 7 of the course covers signal propagation and residual connections; it is not yet in this knowledge base.
+Lecture 3 names residual connections among the changes adopted because they make the loss easier to optimize (Lecture 3, slide 13,
+≈18:01); see [optimizers](optimizers.md). Lecture 7 of the course covers signal propagation and residual connections; it is not yet in this knowledge base.
 
 ## Related pages
 

@@ -1,0 +1,92 @@
+# Scaling laws
+
+A *scaling law* is a regular relationship, usually a straight line on log-log axes, between a model's loss and its size, its data or its
+compute. The course uses them for one practical purpose: to run cheap experiments and draw conclusions about expensive ones. Sources:
+[Lecture 1](01-intro-deep-learning-by-prediction.md), [Lecture 2](02-hyperparameter-tuning-scaling-laws-debugging.md) and
+[Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md); slide numbers are PDF pages. Hashimoto presents this as a summary of two CS336
+lectures (Lecture 2, ≈30:16); [SEE_ALSO](../SEE_ALSO.md) says how to reach that course's knowledge base.
+
+## Why they matter here
+
+Large training runs cost millions, and the most expensive ones have grown about 2.7x more expensive every year (Lecture 2, slide 23, ≈27:13). Biology faces the same
+problem and answers it with a ladder of model systems from cells to people. Deep learning has an advantage: its model systems can be
+varied continuously, so the path from a tiny model to a huge one has no gaps (Lecture 2, slide 24, ≈28:00–28:45). A scaling law describes that path.
+
+![Lecture 2, slide 24 — Cheap proxies to expensive realities](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-24.jpg)
+
+*Lecture 2, slide 24 — biology's version of the problem: the drug pipeline, and a ladder of model systems. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+
+They hold especially cleanly for pre-training loss, one reason the course studies [pre-training](pretraining.md). Post-training and vision have
+usable relationships too, but looser ones (Lecture 2, ≈34:09).
+
+## The shape
+
+![Lecture 2, slide 28 — Hestness et al 2017](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-28.jpg)
+
+*Lecture 2, slide 28 — Hestness et al.: measured learning curves, and at the right the three regions of an idealized one. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+
+As data grows, error passes through three regions (Lecture 2, slide 28, ≈32:36–33:21):
+
+1. **Small data:** the model can do no better than guess.
+2. **Power law:** error falls along a straight line on log-log axes.
+3. **Irreducible error:** the model class has absorbed what it can, and the curve flattens.
+
+With $x$ the amount of data, the standard form for the last two is $y = c - a x^{-\alpha}$ for a score that rises, or a constant plus a
+decaying power for an error that falls (Lecture 2, slides 26–28). Nothing guarantees this form. It is an empirical regularity (≈30:16).
+
+![Lecture 2, slide 25 — Scaling laws as ‘cheap proxies’](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-25.jpg)
+
+*Lecture 2, slide 25 — test loss against parameters for transformers of different depths: nearly one straight line on log-log axes, except for one layer. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+
+**Joint laws** in dataset size $n$ and model size $m$ answer whether more data or a bigger model is the better purchase (Lecture 2, slide 29, ≈34:09–34:54):
+
+$$\text{Error} = n^{-\alpha} + m^{-\beta} + C \quad \text{(Rosenfeld et al. 2020)}, \qquad
+\text{Error} = \left[ m^{-\alpha} + n^{-1} \right]^{\beta} \quad \text{(Kaplan et al. 2020)}$$
+
+![Lecture 2, slide 29 — One important use of scaling laws](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-29.jpg)
+
+*Lecture 2, slide 29 — joint laws: loss against data for several model sizes, and an error surface over data and model size. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+
+## A short history
+
+| Year | Work | What it added | Slide (Lecture 2) |
+| --- | --- | --- | --- |
+| 1993 | Cortes, Jackel, Solla, Vapnik and Denker, Bell Labs | extrapolate a classifier's error from small training sets | 26 |
+| 2012 | Kolachina et al. | compare curve families for translation quality against data size | 27 |
+| 2017 | Hestness et al. | neural networks, several tasks, and the implication that scale itself is a strategy | 28 |
+| 2020 | Kaplan et al.; Rosenfeld et al. | joint laws in model and data size | 25, 29 |
+
+## How they go wrong
+
+**They can hold until they do not.** Marin's fit was excellent up to $3 \times 10^{20}$ FLOPs, then 0.8% and 2.5% too optimistic on two held-out
+runs, and then the run at $10^{23}$ FLOPs diverged. After changes, the team's next attempt landed on its prediction (Lecture 2, slide 30, ≈35:41). Hashimoto's
+summary is that scaling laws are "engineered", and nobody knows that they extend indefinitely (≈34:54–36:28).
+
+![Lecture 2, slide 30 — Pitfalls with scaling laws](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-30.jpg)
+
+*Lecture 2, slide 30 — Marin's scaling law: a perfect fit on the left of the dotted line, then 0.8% worse, 2.5% worse, and a diverged run. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+
+**They assume every point is well tuned.** The best learning rate and batch size change with scale. Get them wrong at some sizes, and the
+fitted line bends for reasons that have nothing to do with scale (Lecture 2, slide 31, ≈36:28–37:15). See
+[hyperparameter tuning](hyperparameter-tuning.md#the-optimum-moves-with-scale).
+
+**They depend on what you count.** Slide 31 of Lecture 2 fits the same simulated training curves two ways. Counting total parameters, the best model size grows as
+compute to the power 0.51, close to Chinchilla. Counting only non-embedding ones the exponent is 0.78, close to Kaplan. Part of a famous
+disagreement was bookkeeping (≈37:15).
+
+![Lecture 2, slide 31 — What are all the things that could fail when scaling?](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-31.jpg)
+
+*Lecture 2, slide 31 — two ways to go wrong: the best batch size and learning rate drift with compute (top), and exponents depend on which parameters count (bottom). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+
+**They can leave out a variable.** Laws in model and data size say nothing about batch size. An extension built on the
+[noisy quadratic model](noisy-quadratic-model.md) adds it, and predicts losses at batch sizes where a Chinchilla-style law gives a flat line
+(Lecture 3, slide 30, ≈48:57).
+
+![Lecture 3, slide 30 — Other NQM stuff.](../raw/images/04-noisy-quadratic-model-momentum-weight-decay/slide-30.jpg)
+
+*Lecture 3, slide 30 — a law built on the noisy quadratic model follows the loss across batch sizes, where a Chinchilla-style law predicts flat lines. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
+
+## Related pages
+
+[Pre-training](pretraining.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [The d8 model organism](d8-model-organism.md) ·
+[Noisy quadratic model](noisy-quadratic-model.md)

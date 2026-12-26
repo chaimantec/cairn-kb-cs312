@@ -80,13 +80,17 @@ printed slips, which slides were rendered and why) goes in
 - Render all pages once at 1400px and have the Sonnet transcriber read those PNGs, cropping charts and
   code from the PDF at higher zoom. The Opus parent then checks the chart and table pages against the
   same renders.
+- **A PDF can hide part of a slide.** Animations export as their first frame, and shapes used to reveal a figure in class stay on
+  top of it. If the site also has a `.pptx`, take the finished animation from it (`ppt/media/`, frames with ffmpeg); if a page looks half
+  empty, look at the image embedded in the PDF. Describe the full figure in the slide file, render it in place, and say so in both.
 - Record a printed slip under its slide, and write the corrected form in `wiki/`, saying so.
 
 ## Images
 
 - One image per rendered slide at `raw/images/NN-<slug>/slide-N.jpg` (or `.png`), 1400px wide, placed by
   `embed_slide_images.py`: under `## Slide N` in the slide file, and after the first block citing slide N in
-  a wiki page. Then replace its default captions with ones saying what to look at.
+  a wiki page. Then replace its default captions in `wiki/` with ones saying what to look at. The slide file gets no captions, so never run a
+  caption replacement over it: a slide whose text starts with a bold line looks like one.
 - Do not render text, code, equations or tables that the slide file reproduces exactly, staff
   photographs, QR codes, or the intermediate steps of an incremental build.
 - Slide ranges ("slides 14–24") count as citations and pull in an image. Avoid them in coverage notes.
@@ -95,6 +99,8 @@ printed slips, which slides were rendered and why) goes in
 | Lecture | Images | Notes |
 | --- | --- | --- |
 | 1 Intro | 22 of 64 pages | the motivation figures, the black-box diagram, the pipeline and pre-training diagrams, the default architecture, optimization and data slides, and every result chart |
+| 2 Hyperparameters | 38 of 57 pages | every slide with a chart or diagram of its own; slide 9 shows the whole embedded heatmap |
+| 4 Noisy quadratic model (course Lecture 3) | 30 of 50 pages | every slide with a chart or diagram of its own; eleven show an animation's finished frame |
 
 ## Rebuilding
 

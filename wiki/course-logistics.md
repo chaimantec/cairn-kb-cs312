@@ -47,6 +47,7 @@ yours is selected for a quiz, and more if it tricks many classmates (≈19:26).
 
 ## Quizzes
 
+- They are closed book, with no cheat sheet (Lecture 2, slide 2).
 - They come about every week and a half, on paper, at the start of a lecture slot. The staff then go through
   the answers and the phenomena behind them (≈20:13, ≈33:17).
 - Every question comes with a code diff that fully specifies the run, so it has one objective answer (≈20:13–20:58).

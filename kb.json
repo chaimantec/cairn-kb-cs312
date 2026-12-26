@@ -9,40 +9,44 @@
     "courseUrl": "https://deep-learning-alchemy.github.io/"
   },
   "coverage": {
-    "lecturesCovered": 1,
+    "lecturesCovered": 3,
     "lecturesTotal": 18,
-    "transcripts": 1,
-    "wikiLecturePages": 1,
-    "wikiTopicPages": 7,
+    "transcripts": 3,
+    "wikiLecturePages": 3,
+    "wikiTopicPages": 16,
     "byLecture": {
-      "1": "Deep Learning by Prediction: Intro: transcript, slides, wiki page, 22 images"
+      "1": "Deep Learning by Prediction: Intro: transcript, slides, wiki page, 22 images",
+      "2": "Hyperparameter Tuning, Scaling Laws & Debugging: transcript, slides, wiki page, 38 images",
+      "4": "Course Lecture 3, The Noisy Quadratic Model, Momentum & Weight Decay: transcript, slides, wiki page, 30 images"
     },
-    "note": "lecturesTotal is the 18 recordings in the Cairn catalog on 2026-12-26: 12 lectures and 6 quiz reviews. Only Lecture 1 is covered."
+    "note": "lecturesTotal is the 18 recordings in the Cairn catalog on 2026-12-26: 12 lectures and 6 quiz reviews. byLecture keys are catalog positions; the course's Lecture 3 is position 4. Lectures 1, 2 and 3 are covered."
   },
   "materials": {
     "primary": "slides",
     "slideDecks": {
       "available": 12,
-      "transcribed": 1,
-      "note": "Lecture 1's deck, 64 pages. The site has 12 lecture decks; it also has LLMs 101 slides, quizzes, answer slides and assignments, which are linked in sources.md and not transcribed."
+      "transcribed": 3,
+      "note": "Lecture 1 (64 pages), Lecture 2 (57) and Lecture 3 (50). The site has 12 lecture decks; it also has LLMs 101 slides, quizzes, answer slides and assignments, which are linked in sources.md and not transcribed."
     },
     "method": "page-images",
     "figuresAudited": true,
     "figureAudit": {
-      "decksAudited": 1,
-      "decksTotal": 1,
+      "decksAudited": 3,
+      "decksTotal": 3,
       "unaudited": [],
-      "note": "Counts are over transcribed decks. Lecture 1 was transcribed by Claude Sonnet 5.6; seventeen figure and table slides were checked by Claude Opus 5.6 against 1400px renders, with no corrections needed."
+      "note": "Counts are over transcribed decks. All were transcribed by Claude Sonnet 5.6; Claude Opus 5.6 checked 17, 27 and 24 figure and table slides of Lectures 1, 2 and 3 against page renders, with no corrections needed."
     },
     "images": {
-      "lecturesWithImages": 1,
-      "files": 22,
+      "lecturesWithImages": 3,
+      "files": 90,
       "byLecture": {
-        "1": 22
+        "1": 22,
+        "2": 38,
+        "4": 30
       },
       "format": "1400px whole-slide renders (JPEG, PNG where smaller)",
       "discovery": "inline in wiki/ and raw/slides/; no index file",
-      "note": "Only Lecture 1 has images: 22 of its 64 slides. Slides whose text, code or tables are transcribed exactly are not rendered."
+      "note": "Keys are catalog positions. Slides whose text, equations or tables are transcribed exactly are not rendered. Lecture 2 slide 9 and eleven animated slides of Lecture 3 show the complete figure, part of which the PDF page hides; LICENSE.md lists them."
     }
   },
   "provenance": {
@@ -51,10 +55,12 @@
       "claude-sonnet-5-6"
     ],
     "caveats": [
-      "Covers 1 of 18 recordings: only the introductory lecture. Topic pages reflect Lecture 1 alone and will change as later lectures are added.",
-      "The deck prints no slide numbers; slide N means PDF page N.",
-      "The captions carry no speaker labels, so some answers to student questions are attributed only to 'the instructors'.",
-      "Chart values that are not printed on a slide were read by eye and are approximate."
+      "Covers 3 of 18 recordings: Lectures 1, 2 and 3. No quiz review or assignment is covered.",
+      "The course's Lecture 3 is catalog position 4, so its files start with 04.",
+      "The decks print no slide numbers; slide N means PDF page N.",
+      "The captions carry no speaker labels, so some speakers are inferred from the words or marked as unclear.",
+      "Chart values that are not printed on a slide were read by eye and are approximate.",
+      "Many results in Lectures 2 and 3 are from third-party papers as shown on the slides; the papers themselves were not read."
     ]
   },
   "entryPoint": "INDEX.md",

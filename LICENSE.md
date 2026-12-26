@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the Lecture 1 deck states a licence, and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence, and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -51,3 +51,68 @@ Deck: [lecture_01.pdf](https://deep-learning-alchemy.github.io/assets/slides/lec
 | 35 | An in-context-learning figure, a "Mean Zero-Shot Accuracy" chart and a "20M − Pass@1" chart. The slide's captions refer to GPT-3, Anthropic and chess models, without citations. |
 | 47 | Figure 4 of the DCLM paper, identified by its own caption. |
 | 20, 32, 42, 45, 46, 49, 51, 52, 54, 60, 61, 63 | No third-party content identified: the course's own charts and diagrams. |
+
+### Lecture 2 — Hyperparameter Tuning, Scaling Laws & Debugging
+
+Deck: [lecture_02.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf). Rendered: 38 slides, in
+`raw/images/02-hyperparameter-tuning-scaling-laws-debugging/`. **Slide 9 is altered from the PDF page**: two white rectangles that cover part of
+the embedded heatmap were removed, so the image shows the whole figure.
+
+| Slide | Third-party content (as identifiable from the slide or the lecture) |
+| --- | --- |
+| 4 | A researcher icon, a code screenshot and a test-loss chart (Baseline / SBP / Oracle). Not credited. |
+| 5, 16 | A contour plot from the Step Law paper (StepFun); slide 5 also has the Kaplan et al. chart of slide 25 and a random-walk plot, not credited. |
+| 7 | Learning-rate panels, not credited; the learning-curve chart of slide 27. |
+| 9 | A heatmap from the instructors' work on differentially private language models. Not credited on the slide. |
+| 10, 11 | Charts from a paper by Suhas Kotha (as said in the lecture). |
+| 12 | Kaiyue Wen et al., "Fantastic Pretraining Optimizers and Where to Find Them". |
+| 15, 17 | Houyi Li et al., "Predictable Scale: Part I, Step Law". |
+| 19 | A kernel-launch timeline and a vmap diagram. Not credited. |
+| 23 | A training-cost chart, attributed in the lecture to Epoch AI. |
+| 24 | A drug-discovery pipeline and a model-systems figure. Not credited. |
+| 25 | Kaplan et al. (2020), as said in the lecture. |
+| 26 | Cortes, Jackel, Solla, Vapnik and Denker, "Learning Curves: Asymptotic Values and Rate of Convergence". |
+| 27 | Kolachina et al. (2012). |
+| 28 | Hestness et al. (2017), Figure 1 and an accompanying schematic. |
+| 29 | Kaplan et al. (2020) and Rosenfeld et al. (2020). |
+| 30 | The Marin scaling blog, <https://openathena.ai/blog/delphi/>. |
+| 31 | Scaling curves from the DeepSeek paper, as said in the lecture; a Kaplan–Chinchilla reconciliation diagram, not credited. |
+| 35 | A gradient-descent paths diagram. Not credited; reused on slide 39 with the random-walk plot and an attractor image. |
+| 38 | Keller Jordan, "On the Variance of Neural Network Training with respect to Test Sets and Distributions" (ICLR 2024). |
+| 40 | A chaotic-trajectory plot and a double-pendulum image. Not credited. |
+| 41 | A chart from "Edge of Stability" by Jeremy Cohen and others, as said in the lecture. |
+| 43 | Cartoons from the Minitab blog linked on the slide. |
+| 47 | A convolutional-network diagram. Not credited. |
+| 48 | A training-dashboard screenshot from the instructors' lab, as said in the lecture. |
+| 49 | Charts of learning-rate schedules from two papers, not credited on the slide; the lecturer attributes one to "Martin Jaggi and friends". |
+| 50 | Glorot and Bengio, "Understanding the difficulty of training deep feedforward neural networks". |
+| 51 | Xiong et al., "On Layer Normalization in the Transformer Architecture". |
+| 52 | Dehghani et al., "Scaling Vision Transformers to 22 Billion Parameters". |
+| 54, 55 | Dashboards and analysis charts from the Marin project. |
+| 6, 8, 34, 45 | No third-party content identified, apart from icons: the course's own charts and diagrams. |
+
+### Lecture 3 — The Noisy Quadratic Model, Momentum & Weight Decay
+
+Deck: [lecture_03.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf) and
+[lecture_03.pptx](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pptx). Rendered: 30 slides, in
+`raw/images/04-noisy-quadratic-model-momentum-weight-decay/`. **Slides 5–8, 12, 19, 20, 23, 24, 36 and 38 are composites**: the PDF page, with the first
+frame of its animation replaced by a finished or late frame of the same animation from the `.pptx`.
+
+| Slide | Third-party content (as identifiable from the slide or the lecture) |
+| --- | --- |
+| 3 | An SGD-against-Adam learning-curve chart and a Muon-against-AdamW chart. Not credited. |
+| 13 | Loss surfaces with and without skip connections, and Hessian and preconditioner diagrams, not credited; title block of Ba, Kiros and Hinton, "Layer Normalization"; a weight-norm diagram in the style of slide 35. |
+| 17, 26 | Zhang et al. (2019), "Which Algorithmic Choices Matter at Which Batch Sizes?". |
+| 27 | Marek et al., "Small Batch Size Training for Language Models". |
+| 30 | Charts from an extension of the noisy quadratic model to scaling laws, credited to "li et al". |
+| 31 | The chart of Lecture 2, slide 41. |
+| 34 | "Figure from Xiong 2020". |
+| 35 | Weight-norm diagram from <https://whenwen.github.io/wd_blog/public/weight-decay-part-2.html>. |
+| 37 | An equation from "Guodong et al", <https://openreview.net/pdf?id=B1lz-3Rct7>; the charts are the course's own. |
+| 39 | Defazio (2025); the diagram of slide 35. |
+| 40 | van Laarhoven (2017), "Guodong et al 2019", D'Angelo et al. (2024). |
+| 42 | Transformer diagrams. Not credited. |
+| 45, 46 | Wen et al., "Fantastic Pretraining Optimizers and Where to Find Them II: Hyperball Optimization". |
+| 47 | Hägele et al., "Improving Neural Network Training by Decoupling the Magnitude and Direction of Weight Vectors". |
+| 48 | The effective-learning-rate chart of slide 40 and the diagram of slide 35. |
+| 5–8, 12, 19, 20, 22–24, 33, 36, 38 | No third-party content identified: the course's own charts and animations. Slide 12 cites Bock and Weiss, and Reddi et al. |

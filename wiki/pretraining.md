@@ -35,9 +35,11 @@ gives three examples (slide 35, ≈37:06–37:52).
 Three practical reasons make it suit a class in which students run hundreds of experiments (Lecture 1, slide 36).
 
 1. **One meaningful, quiet metric.** Validation loss, measured on held-out data, predicts how useful a model
-   will be downstream and has little noise, so it supports clean experiments (≈37:52–38:38).
+   will be downstream and has little noise, so it supports clean experiments (≈37:52–38:38). Lecture 2 adds the
+   contrast with reinforcement learning, where even healthy reward curves wander (Lecture 2, slide 48, ≈59:02–59:49).
 2. **Small runs predict large ones.** *Scaling laws* let you train at several small sizes and extrapolate to a
-   large one. The match is not perfect, but careful small experiments extrapolate well (≈38:38–39:24).
+   large one. The match is not perfect, but careful small experiments extrapolate well (≈38:38–39:24). See
+   [scaling laws](scaling-laws.md) for how they work and how they fail.
 3. **Every run starts from random weights.** There is no earlier model whose quirks have to be explained, so
    runs are reproducible and easier to reason about (≈39:24).
 

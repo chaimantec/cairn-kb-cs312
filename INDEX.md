@@ -7,26 +7,33 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 1 of the 18 recordings in the catalog.** Only **Lecture 1** (the introduction) is here: its
-> transcript, its slides as text, 22 slide images, and the topic pages it starts. Lectures 2–12, the quiz
+> **Coverage: 3 of the 18 recordings in the catalog.** **Lectures 1, 2 and 3** are here, each with its transcript,
+> its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 4–12, the quiz
 > reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
+
+> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lecture 3 is the catalog's fourth video**, and
+> its files start with `04-`. The third video is the review of the first quiz, which is not covered.
 
 ## How to read this knowledge base
 
 - Start with the **wiki** pages below. They cite the slide ("slide N") or the time in the video (≈M:SS) for
   their claims, and link to each other.
 - The **slide file** in `raw/slides/` has the full text of every slide, with figures described in prose. Prefer
-  it for exact numbers, equations and code. The deck prints no slide numbers, so slide N is PDF page N.
+  it for exact numbers, equations and code. The decks print no slide numbers, so slide N is PDF page N.
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
-- Loss values are specific to this course's small default model and to the run shown. Values not printed on a
+- On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
+- Loss values are specific to the model and run shown. Many results in Lectures 2 and 3 come from published papers
+  with other models, not from the course's small default model. Values not printed on a
   chart were read by eye and are marked approximate.
 
 ### Images
 
-Only Lecture 1 has images: 22 of its 64 slides. Each is shown under its `## Slide N` heading in
-[the slide file](raw/slides/01-intro-deep-learning-by-prediction.md), and in the wiki passages that cite it.
+Lectures 1, 2 and 3 have images: 22 of 64 slides, 38 of 57 and 30 of 50. Each is shown under its `## Slide N` heading in the
+slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md), [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md),
+[3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md)), and in wiki passages that cite it. No other lecture has any.
+In Lecture 3, eleven images show the finished frame of an animation, where the course's PDF shows only the first frame.
 
 - Use an image path you have actually read in a file. Never construct one from the pattern, and never assume a
   slide has an image because a neighbouring one does.
@@ -40,6 +47,16 @@ Only Lecture 1 has images: 22 of its 64 slides. Each is shown under its `## Slid
   assignment and report, and the sample quiz with its answers and the class's questions.
   ([transcript](raw/transcripts/01-intro-deep-learning-by-prediction.md),
   [slides](raw/slides/01-intro-deep-learning-by-prediction.md))
+- [Lecture 2 — Hyperparameter Tuning, Scaling Laws & Debugging](wiki/02-hyperparameter-tuning-scaling-laws-debugging.md): the four basic skills of
+  running experiments. Why untuned comparisons mislead (three case studies), how the best learning rate and batch size move with scale,
+  the history and failures of scaling laws, where run-to-run randomness comes from, and what to look at when training goes wrong.
+  ([transcript](raw/transcripts/02-hyperparameter-tuning-scaling-laws-debugging.md),
+  [slides](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md))
+- [Lecture 3 — The Noisy Quadratic Model, Momentum & Weight Decay](wiki/04-noisy-quadratic-model-momentum-weight-decay.md): AdamW and why deep
+  learning's optimizers differ from classical ones, a toy model that predicts when batch size, momentum and preconditioning help, why weight
+  norms grow, how weight decay controls the effective learning rate, the Hyperball optimizer, and the class's questions.
+  ([transcript](raw/transcripts/04-noisy-quadratic-model-momentum-weight-decay.md),
+  [slides](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md))
 
 ## Topic pages
 
@@ -57,10 +74,31 @@ Only Lecture 1 has images: 22 of its 64 slides. Each is shown under its `## Slid
 - [The d8 model organism](wiki/d8-model-organism.md): the default run in full: the hyperparameter table, architecture,
   objective, optimizer, data, cost, and the 2.93 loss to remember.
 
-**Experiments and results**
+**Running good experiments**
+
+- [Hyperparameter tuning](wiki/hyperparameter-tuning.md): why results cannot be trusted without it, what to tune first, what the loss
+  surface looks like, how the optimum moves with model and data size, and how to afford the search (including `vmap`).
+- [Scaling laws](wiki/scaling-laws.md): the usual shape and formulas, a short history, and four ways they go wrong.
+- [Training stochasticity](wiki/training-stochasticity.md): sources of randomness, why training behaves like a chaotic system, and how to
+  tell whether two results really differ (standard errors, paired comparisons).
+- [Debugging training](wiki/debugging-training.md): a procedure, how to read loss curves, which internal statistics to log, which anomalies
+  matter, and the Marin attention-gate example.
+
+**Optimization**
+
+- [Optimizers](wiki/optimizers.md): SGD, learning rate, batch size, preconditioning and momentum in pictures; AdamW's equations; why
+  deep learning does not use the optimal algorithms of convex theory.
+- [The noisy quadratic model](wiki/noisy-quadratic-model.md): definition, the two-term loss formula, the critical batch size, and the model's limits.
+- [Momentum and preconditioning](wiki/momentum-and-preconditioning.md): effective learning rate, over- and underdamping, and why both tools pay
+  off only with large batches, with the evidence.
+- [Weight decay and the effective learning rate](wiki/weight-decay-and-effective-learning-rate.md): scale invariance, why norms grow, the
+  equilibrium norm, and weight decay as a control on the learning rate.
+- [Hyperball](wiki/hyperball.md): the algorithm that fixes weight norms (AdamH, MuonH), which weights to leave alone, and its results.
+
+**Experiments on the course's model**
 
 - [Learning-rate sweeps](wiki/learning-rate-sweeps.md): the reference sweep, how to space a grid and when to stop, why
-  every method needs its own tuning, and what transfers to larger models.
+  every method needs its own tuning, what transfers to larger models, and why the curve is U-shaped.
 - [Component ablations](wiki/component-ablations.md): what removing prenorm, residuals, the MLP, attention or RoPE costs,
   at a fixed learning rate and at each variant's best one.
 - [Residual connections](wiki/residual-connections.md): removing, scaling, adding noise to and mixing the skip

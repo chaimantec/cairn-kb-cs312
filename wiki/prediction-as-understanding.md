@@ -2,13 +2,15 @@
 
 The idea the whole course rests on: **you understand deep learning to the extent that you can predict the
 outcome of an experiment before running it.** This page collects the argument for it and what it means in
-practice. Source: [Lecture 1](01-intro-deep-learning-by-prediction.md); slide numbers are PDF pages.
+practice. Source: [Lecture 1](01-intro-deep-learning-by-prediction.md) unless another
+lecture is named; slide numbers are PDF pages.
 
 ## The problem it answers
 
 Deep learning has no general theory yet, and the partial theories mislead. The bias-variance trade-off
 says over-parameterized models should overfit, and they do not. Double descent was offered as the
-correction, and it too can vanish when hyperparameters are tuned (Lecture 1, slides 4–5, ≈3:07–4:40).
+correction, and it too can vanish when hyperparameters are tuned (Lecture 1, slides 4–5, ≈3:07–4:40; Lecture 2 returns to this
+experiment, see [hyperparameter tuning](hyperparameter-tuning.md)).
 Convex pictures of gradient descent do not resemble real training, where parameters jump across the walls
 of a valley until the learning rate drops (Lecture 1, slide 6, ≈5:27–6:15).
 
@@ -87,6 +89,13 @@ will overtake another at greater depth, and whether a baseline's loss is reasona
 The sample quiz shows the idea working. Nobody had run the mixed-residual experiment, but someone who had
 seen that [residual connections](residual-connections.md) tolerate heavy noise could predict that mixing
 them would change almost nothing (≈1:07:05).
+
+## Two worked examples from later lectures
+
+- **From a simple model.** The [noisy quadratic model](noisy-quadratic-model.md) predicts that momentum helps only at large batch sizes, and
+  experiments on real networks agree (Lecture 3, slides 25–26, ≈40:26–42:45).
+- **From a mechanism.** Knowing that layer norm makes the loss ignore weight size is enough to predict that parameter norms grow without
+  [weight decay](weight-decay-and-effective-learning-rate.md), which was a question on Quiz 1 (Lecture 3, slides 33–36, ≈55:04–58:56).
 
 ## Related pages
 

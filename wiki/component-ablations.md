@@ -47,7 +47,8 @@ pathway tolerates being modified; see [residual connections](residual-connection
 
 **Without prenorm the model trains, but only at lower learning rates.** It is non-finite at 0.003, 0.01 and
 0.03, and close to the other variants at 0.001 (Lecture 1, slide 61). Prenorm mainly buys tolerance of a high
-learning rate. The slide's text drops the "no" and says "prenorm doesn't train at default/higher learning
+learning rate. Lecture 2 shows one reason why placing the norm there helps: gradients keep a similar size across layers
+(Lecture 2, slide 51, ≈1:05:57; see [debugging training](debugging-training.md)). The slide's text drops the "no" and says "prenorm doesn't train at default/higher learning
 rates"; the chart and the spoken explanation make clear it means the variant without it.
 
 ![Slide 61 — Commentary on question 1](../raw/images/01-intro-deep-learning-by-prediction/slide-61.jpg)
@@ -59,7 +60,8 @@ token is which, so a model with no positional encoding can still learn (≈1:07:
 
 **No RoPE and no prenorm are nearly tied.** Their tuned losses differ by 0.0095. The version of this question
 on slide 18 says to write "=" for losses within 0.01, while the version used in class (slide 56) asks for a
-strict order.
+strict order. Lecture 2 uses the same pair to ask when a small gap is real (Lecture 2, slide 34, ≈41:14); see
+[training stochasticity](training-stochasticity.md).
 
 ## How to run one well
 

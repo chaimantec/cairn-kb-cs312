@@ -3,7 +3,10 @@
 The learning rate sets the size of each optimization step, and sweeping it is the course's first and most
 used experiment. This page covers what a sweep looks like on the
 [d8 model](d8-model-organism.md), how to choose the grid, and why comparing methods at a single learning rate
-misleads. Source: [Lecture 1](01-intro-deep-learning-by-prediction.md); slide numbers are PDF pages.
+misleads. Sources: [Lecture 1](01-intro-deep-learning-by-prediction.md),
+[Lecture 2](02-hyperparameter-tuning-scaling-laws-debugging.md) and
+[Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md); slide numbers are PDF pages.
+Times without a lecture name refer to Lecture 1.
 
 ## The reference sweep
 
@@ -66,9 +69,21 @@ Kotha says that for pre-training validation loss many such relationships are cle
 Assignment 2 (≈50:13–51:00). The other half of the answer is that knowing which hyperparameters are sensitive,
 and how they scale, is a way of working that carries over to other domains (≈51:45).
 
-Lecture 2 of the course is on hyperparameter tuning and scaling laws; it is not yet in this knowledge base.
+Lecture 2 shows such a pattern measured at larger scale. In the Step Law study the best learning rate falls as the model
+grows and rises with the amount of data (Lecture 2, slide 17, ≈20:18); see
+[hyperparameter tuning](hyperparameter-tuning.md#the-optimum-moves-with-scale).
+
+## Why the curve has this shape
+
+On a log axis, loss against learning rate is roughly a parabola, which is why points a constant factor apart work well
+(Lecture 2, slide 15, ≈17:13–17:58). The [noisy quadratic model](noisy-quadratic-model.md) gives a reason for both sides of the U in a
+simplified setting. Too low a rate has not converged when training ends. Too high a rate leaves a large steady-state error
+from gradient noise, and past a stability limit it diverges (Lecture 3, slides 19–20, ≈28:00–30:20).
+
+The learning rate you set is also not always the one you get. As weight norms grow, the
+[effective learning rate](weight-decay-and-effective-learning-rate.md) shrinks (Lecture 3, slide 37, ≈59:43).
 
 ## Related pages
 
-[The d8 model organism](d8-model-organism.md) · [Component ablations](component-ablations.md) ·
+[Hyperparameter tuning](hyperparameter-tuning.md) · [The d8 model organism](d8-model-organism.md) · [Component ablations](component-ablations.md) ·
 [Prediction as understanding](prediction-as-understanding.md)

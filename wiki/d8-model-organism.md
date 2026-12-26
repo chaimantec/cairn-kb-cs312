@@ -88,7 +88,8 @@ $$\theta_{t+1} = \theta_t - \alpha \nabla_\theta L(\theta)$$
 
 In practice the optimizer is AdamW with batches of 64 sequences. The learning rate warms up quickly and then
 decays linearly to the end of training. Weight decay and gradient clipping add stability (Lecture 1, slide 46, ≈47:09).
-The one-dimensional loss curve drawn there is labelled as not to be trusted.
+The one-dimensional loss curve drawn there is labelled as not to be trusted. AdamW's update is written out on
+[optimizers](optimizers.md), and [weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) explains what the decay does.
 
 ![Slide 46 — Default optimization](../raw/images/01-intro-deep-learning-by-prediction/slide-46.jpg)
 
@@ -109,10 +110,14 @@ concatenated and cut into 1024-token sequences. Assignments almost never change 
 
 The setting "is not perfect": it does not show every aspect of large-scale training, still less other kinds
 of deep learning (≈43:16). Two safeguards are built in. Scaling laws let small runs predict larger ones; see
-[pre-training](pretraining.md). And the final part of the course moves to a different modality, so that
+[scaling laws](scaling-laws.md). And the final part of the course moves to a different modality, so that
 students find out which of their intuitions were only about this model (≈16:18).
+
+Hashimoto adds a warning in Lecture 2: not every effect reported in papers appears in this small system, so check it
+here before relying on it (Lecture 2, ≈0:05–0:52). Its run-to-run standard deviation is not given in the lectures so far;
+measuring it is part of Assignment 1 (Lecture 2, ≈49:44).
 
 ## Related pages
 
-[Learning-rate sweeps](learning-rate-sweeps.md) · [Residual connections](residual-connections.md) ·
+[Hyperparameter tuning](hyperparameter-tuning.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Residual connections](residual-connections.md) ·
 [Prediction as understanding](prediction-as-understanding.md)
