@@ -34,7 +34,7 @@
       "decksAudited": 3,
       "decksTotal": 3,
       "unaudited": [],
-      "note": "Counts are over transcribed decks. All were transcribed by Claude Sonnet 5.6; Claude Opus 5.6 compared all 64 slides of Lecture 1 with page renders on 2026-12-27 and corrected two chart descriptions (slides 5 and 49). It checked 27 and 24 figure and table slides of Lectures 2 and 3, with no corrections needed; a recheck of those two is open in TODO.md."
+      "note": "Counts are over transcribed decks. All were transcribed by Claude Sonnet 5.6; Claude Opus 5.6 compared all 64 slides of Lecture 1 and all 57 of Lecture 2 with page renders on 2026-12-27, and corrected the descriptions of 2 slides in Lecture 1 and 13 in Lecture 2. It checked 24 figure and table slides of Lecture 3, with no corrections needed; a recheck of that lecture is open in TODO.md."
     },
     "images": {
       "lecturesWithImages": 3,

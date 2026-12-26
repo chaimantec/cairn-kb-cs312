@@ -35,7 +35,7 @@ system** predicts what is seen: runs separate slowly until they are as different
 
 ![Lecture 2, slide 40 — Chaotic systems](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-40.jpg)
 
-*Lecture 2, slide 40 — a chaotic system: a tiny nudge at the red line, and the two trajectories soon have nothing in common. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+*Lecture 2, slide 40 — a chaotic system: a tiny nudge at the red line; the two trajectories stay together for a while, then have nothing in common. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
 In practice this means that the *size* of a change to the seed or setup tells you little about how far apart two runs will end up. Each setting
 has its own inherent level of run-to-run variation (Lecture 2, ≈47:26).
@@ -43,7 +43,7 @@ has its own inherent level of run-to-run variation (Lecture 2, ≈47:26).
 ## Randomness without random numbers
 
 Full-batch gradient descent samples nothing, yet at a high learning rate its loss spikes irregularly (Lecture 2, slide 41, ≈48:11–48:58; shown again in
-Lecture 3, slide 31, ≈49:44). At a low rate the same network trains smoothly. Lecture 3 adds that a quadratic loss cannot do this, so it is
+Lecture 3, slide 31, ≈49:44). At a low rate the same network trains almost smoothly. Lecture 3 adds that a quadratic loss cannot do this, so it is
 one of the limits of the [noisy quadratic model](noisy-quadratic-model.md#limits). The explanation is left to later lectures.
 
 ![Lecture 2, slide 41 — Slight spoilers: ‘stochastic’ behavior in deterministic training](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-41.jpg)
@@ -62,7 +62,7 @@ one of the limits of the [noisy quadratic model](noisy-quadratic-model.md#limits
 
 ![Lecture 2, slide 43 — Minor tip: paired significance tests](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-43.jpg)
 
-*Lecture 2, slide 43 — paired comparison: left, different subjects before and after; right, the same subjects, where a consistent gain shows up. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+*Lecture 2, slide 43 — paired comparison: left, different subjects before and after; right, the same subjects, so that each one's own change is visible. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
 **An example from the course.** With each at its best learning rate, no RoPE reaches 3.0671 and no prenorm 3.0766, a gap of 0.0095
 (Lecture 2, slide 34, ≈41:14). Hashimoto uses the pair to raise the question, and leaves the answer to your own measurement. See

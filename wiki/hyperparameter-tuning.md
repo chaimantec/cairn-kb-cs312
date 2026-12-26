@@ -23,7 +23,7 @@ Skipping this has produced wrong conclusions, not just imprecise ones:
 | Differentially private SGD does not work for language models | It works with batches of 512 and up and learning rates near 1e-3 to 2e-3: BLEU above 60, against 12.79 at batch 32 and 1e-3 | Lecture 2, slide 9, ≈9:24 |
 | Repeating data stops helping, whatever the model size | With tuned regularization (weight decay 0.8 to 3.2), loss keeps falling as the model grows | Lecture 2, slide 11, ≈11:43 |
 | The Mars optimizer trains about twice as fast as AdamW | AdamW matches it once its learning rate goes from 6e-4 to 8e-3 | Lecture 2, slide 12, ≈13:17 |
-| Lion beats AdamW | Only at high weight decay. At each one's best, AdamW is slightly ahead | Lecture 2, slide 12, ≈13:17 |
+| Lion beats AdamW | Hashimoto says only at high weight decay (the slide plots AdamW only up to 0.2). At each one's best, AdamW is slightly ahead | Lecture 2, slide 12, ≈13:17 |
 | A transformer without prenorm cannot train | It trains at a learning rate three times lower | Lecture 1, slide 61, ≈1:05:33 |
 
 ![Lecture 2, slide 9 — Doing the “obvious” thing (DP-SGD)](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-9.jpg)

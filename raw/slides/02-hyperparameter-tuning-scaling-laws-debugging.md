@@ -4,7 +4,7 @@ lecture: 2
 slides: 57
 source_pdf: https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf
 numbering: "the deck prints no slide numbers; slide N = PDF page N (1-57)"
-figure_audit: "Transcribed by Claude Sonnet 5.6. Twenty-seven slides (3, 9-12, 15-17, 19, 27-32, 36, 38, 41, 42, 45, 48-52, 54, 55) were checked by Claude Opus 5.6 against page renders; all agreed on series, colours, labels and printed values. Values not printed on a chart are read by eye and approximate."
+figure_audit: "Transcribed by Claude Sonnet 5.6. All 57 slides were compared with page renders by Claude Opus 5.6 on 2026-12-27, dense charts at higher zoom. Printed text, tables and slide 9's heatmap had no errors; the descriptions of slides 4, 5, 7, 10-12, 16, 24, 27, 28, 40, 45 and 52 were corrected. Values not printed on a chart are read by eye and approximate."
 images: "38 slides are rendered and shown under their headings (4-12, 15-17, 19, 23-31, 34, 35, 38-41, 43, 45, 47-52, 54, 55). Slide 9's image shows the whole embedded heatmap, part of which the PDF page covers with white rectangles. Not rendered: title, logistics, recap and text-only slides (1, 2, 20, 22, 33, 37, 44, 46, 53, 56, 57); slides 18 and 21, which repeat the figures of 12, 16 and 4; and slides 3, 13, 14, 32, 36 and 42, whose tables, equations and title blocks are transcribed exactly below."
 ---
 
@@ -105,9 +105,9 @@ A cycle diagram with three nodes and curved arrows:
 - An arrow labelled "Implement" points from the researcher to "Code" (a screenshot of Python code).
 - An arrow labelled "Run experiment" leads from the code down to a results chart, and an arrow labelled "Learning" leads from the chart back up to the researcher.
 
-**Chart:** x axis "Compute (in billions of tokens)", logarithmic, labelled ticks 25, 50, 100; y axis "Test loss (OpenWebText2)", ticks 2.3 to 2.7 in steps of 0.1. Three series, each with five points; values read by eye at about 15, 25, 42, 84 and 170 billion tokens:
+**Chart:** x axis "Compute (in billions of tokens)", logarithmic, labelled ticks 25, 50, 100; y axis "Test loss (OpenWebText2)", also logarithmic, ticks 2.3 to 2.7 in steps of 0.1. Three series, each with five points; values read by eye at about 17, 25, 42, 84 and 175 billion tokens:
 
-- Black solid, "Baseline": about 2.70, 2.60, 2.53, 2.47, 2.45 (flattens out).
+- Black solid, "Baseline": about 2.70, 2.60, 2.53, 2.46, 2.45 (flattens out).
 - Red solid, "SBP": about 2.74, 2.64, 2.56, 2.48, 2.37.
 - Grey dashed, "Oracle": about 2.69, 2.59, 2.50, 2.41, 2.26.
 
@@ -127,7 +127,7 @@ Three columns, each with a heading, a figure and the lecture part(s) it correspo
 - "Being efficient" — Part 2: Scaling
 - "Measuring the right thing" — Part 3: Stochasticity; Part 4: Debugging
 
-**Left figure:** a contour plot of loss with x axis "Learning Rate" (log; labelled $5 \times 10^{-4}$, $10^{-3}$, $5 \times 10^{-3}$) and y axis "Batch Size" (log; labelled $5 \times 10^5$, $10^6$, $5 \times 10^6$), with a colour bar "Loss" from about 2.076 to 2.18 (ticks 2.08 to 2.18 in steps of 0.02). Closed contours are labelled, from the inside out, +0.125%, +0.250%, +0.500%, +1.000%, +2.000%. Legend markers and lines, with approximate (learning rate, batch size) read by eye:
+**Left figure:** a contour plot of loss with x axis "Learning Rate" (log; labelled $5 \times 10^{-4}$, $10^{-3}$, $5 \times 10^{-3}$) and y axis "Batch Size" (log; labelled $5 \times 10^5$, $10^6$, $5 \times 10^6$), with a colour bar "Loss" from about 2.076 to 2.18 (ticks 2.08 to 2.18 in steps of 0.02). Nested contours (the outer ones run off the plot) are labelled, from the inside out, +0.125%, +0.250%, +0.500%, +1.000%, +2.000%. Legend markers and lines, with approximate (learning rate, batch size) read by eye:
 
 - Red cross, "Global Minimum": about $(1.4 \times 10^{-3}, 1.05 \times 10^6)$.
 - Yellow star, "Ours(Step Law)": about $(1.6 \times 10^{-3}, 1.1 \times 10^6)$.
@@ -172,7 +172,7 @@ Three figures with captions "Learning rate", "Model size / shape" and "Number of
 
 **Middle figure:** a transformer architecture stack, bottom to top: "Input tokens", "Embedding", a block repeated "8x" containing a "Residual stream" arrow with "RMS norm", "Attention", "RMS norm", "MLP", then "Unembedding" and "Next token probabilities".
 
-**Right figure:** chart titled "Curve Fit using Recursive least squares"; x axis "Training sample size" (linear, 0 to about 1,400,000, ticks every 200000), y axis "BLEU scores" (linear, 0.14 to 0.22). All lines are black, told apart by style. The observed series (crosses, "Observed values", joined by the solid "Observed curve") reads about 0.145 near 0, 0.197 at 100000, 0.200 at 200000, 0.204 at 400000, 0.207 at 600000, 0.208 at 800000 and 1000000, and 0.207 at 1400000. Six fitted curves are in the legend: "Exp3" (dotted) levels off at about 0.203 from about 150000; "Exp4" (dashed), "ExpP3" (dash-dot), "Pow3" (dashed), "Pow4" (dash-dot) and "ILog2" (dash-dot) have similar styles and cannot all be matched to curves reliably. At the right edge, two of the fitted curves end at about 0.216, and the others at about 0.207 to 0.209.
+**Right figure:** chart titled "Curve Fit using Recursive least squares"; x axis "Training sample size" (linear, 0 to about 1,400,000, ticks every 200000), y axis "BLEU scores" (linear, 0.14 to 0.22). All lines are black, told apart by style. The observed series (crosses, "Observed values", joined by the solid "Observed curve") reads about 0.145 near 0, 0.197 at 100000, 0.200 at 200000, 0.204 at 400000, 0.207 at 600000, 0.208 at 800000 and 1000000, and 0.207 at 1400000. Six fitted curves are in the legend: "Exp3" (dotted) levels off at about 0.203 from about 150000; "Exp4" (dashed), "ExpP3" (dash-dot), "Pow3" (dashed), "Pow4" (dash-dot) and "ILog2" (dash-dot) have similar styles and cannot all be matched to curves reliably. At the right edge, two of the fitted curves end at about 0.216, and the rest, apart from Exp3, at about 0.208 to 0.209.
 
 ## Slide 8 — What happens when you don’t tune a hyperparameter?
 
@@ -245,7 +245,7 @@ Table under it:
 | --------- | - | - | --- |
 | Learning rate | 1e-3 | 1e-3 | 3e-3 |
 
-**Right chart**, "Increasing parameter count": x axis "Parameter count" (150M, 300M, 600M, 1.4B), y axis "Loss" (linear, 3.8 to 5.0, same scale as the left). One series, red with dots, values read by eye: about 3.84, 3.79, 3.75, 3.76.
+**Right chart**, "Increasing parameter count": x axis "Parameter count" (logarithmic: 150M, 300M, 600M, 1.4B), y axis "Loss" (linear, 3.8 to 5.0, same scale as the left). One series, red with dots, values read by eye: about 3.84, 3.79, 3.75, 3.76.
 
 Table under it:
 
@@ -262,7 +262,7 @@ We get *no benefits* past a certain point (600M params w/ 200M dataset) even wit
 
 **With optimal (or well tuned) regularization, we get clean trends**
 
-**Chart** titled "Regularized parameter scaling". x axis "Parameter count" (150M, 300M, 600M, 1.4B), y axis "Loss", linear, ticks 3.45 to 3.85 in steps of 0.05. Two series, values read by eye:
+**Chart** titled "Regularized parameter scaling". x axis "Parameter count" (logarithmic: 150M, 300M, 600M, 1.4B), y axis "Loss", linear, ticks 3.45 to 3.85 in steps of 0.05. Two series, values read by eye:
 
 | Series | 150M | 300M | 600M | 1.4B |
 | ------ | ---- | ---- | ---- | ---- |
@@ -288,9 +288,9 @@ Top right, a screenshot of a paper's title block: "Fantastic Pretraining Optimiz
 **Left chart**, "Loss on C4/EN on 130M models": x axis "Step" (linear, ticks 2000 to 10000), y axis "Loss" (linear, 3.5 to 4.0). Four series, values read by eye:
 
 - Brown, "AdamW w/ lr 6e-4": about 3.89 at 4000, 3.79 at 5000, 3.71 at 6000, 3.62 at 8000, 3.59 at 10000 (end dot).
-- Blue, "Mars": about 3.70 at 4000, 3.535 at 5000 (end dot about 3.53).
+- Blue, "Mars": about 3.70 at 4000, 3.535 at 5000.
 - Purple, "Nesterov AdamW": almost entirely under the red line.
-- Red, "AdamW w/ lr 8e-3": about 3.83 at 3000, 3.64 at 4000, 3.53 at 5000.
+- Red, "AdamW w/ lr 8e-3": about 3.83 at 3000, 3.64 at 4000, 3.53 at 5000 (a blue dot marks this end point).
 
 A horizontal black arrow at loss about 3.59 runs from the fast curves (near step 4700) to the end of the brown curve at 10000, with a box: "Tuning LR of AdamW leads to 2x speedup".
 
@@ -361,7 +361,7 @@ A figure from the study in two rows. Each row has four small line charts of "Smo
 | Learning Rate = 6.910e-04 | 2.11 | 2.08 | 2.15 |
 | Learning Rate = 9.770e-04 | 2.12 | 2.08 | 2.14 |
 
-**Bottom row** (red dots, dashed lines): loss against "Learning Rate" (log axis, $10^{-3}$ marked), one chart per batch size.
+**Bottom row** (red dots, dashed lines): loss against "Learning Rate" (log axis, $10^{-3}$ marked), one chart per batch size, twelve points each.
 
 | Chart | Smallest LR | Minimum | Largest LR |
 | ----- | ----------- | ------- | ---------- |
@@ -385,7 +385,7 @@ Thanks to StepFun compute, we can see a ‘nice’ surface on how these two seem
 **Figure:** a contour plot of loss (the same one as on slide 5, larger). x axis "Learning Rate" (log; labelled $5 \times 10^{-4}$, $10^{-3}$, $5 \times 10^{-3}$), y axis "Batch Size" (log; labelled $5 \times 10^5$, $10^6$, $5 \times 10^6$), colour bar "Loss" (ticks 2.08 to 2.18). Nested contours (the outer ones run off the plot), from the inside out, are labelled +0.125%, +0.250%, +0.500%, +1.000%, +2.000%. Legend entries, positions read by eye as (learning rate, batch size):
 
 - Red cross, "Global Minimum": about $(1.4 \times 10^{-3}, 1.05 \times 10^6)$.
-- Yellow star, "Ours(Step Law)": about $(1.6 \times 10^{-3}, 1.1 \times 10^6)$, inside the innermost contour.
+- Yellow star, "Ours(Step Law)": about $(1.6 \times 10^{-3}, 1.1 \times 10^6)$, on the upper edge of the innermost contour. The red cross is just inside that contour, near its upper left.
 - Cyan triangle, "DeepSeek Law": about $(8 \times 10^{-4}, 1.9 \times 10^6)$.
 - Purple square, "Porian Law": about $(2 \times 10^{-3}, 1.85 \times 10^6)$.
 - Salmon dashed vertical line, "Microsoft Law": learning rate about $3.5 \times 10^{-4}$.
@@ -501,19 +501,20 @@ simple, model systems and an understanding of their limits
 
 **Upper figure**, "The Drug Discovery Process": a pipeline of chevrons from green to dark red. Two spans: "Early Discovery: 2 - 5 y - 4M dollars" and "Development: 5 -10 y - 40M dollars". (Dollar figures on this slide are printed with a leading dollar sign; here they are written as "dollars".)
 
-| Stage | Cost and duration as printed | Output |
-| ----- | ---------------------------- | ------ |
-| (start) | | Knowledge |
-| TargetID, Target Validation, Target selection | 1M dollars, 1 – 3 y | Validated Target |
-| Target to Lead | "M2" (printed with the dollar sign before the M), 1 y | Lead Molecule, Effective in target |
-| Lead to Candidate | 1M dollars, 1 – 3 y | Candidate Molecule, Effective in animal models |
-| Preclinical Development | 6M dollars, 1 – 2 y | Candidate Molecule (same box) |
+A row of boxes runs under the chevrons, one below each stage, and curved arrows lead from each box to the next: a stage starts from the box below it and produces the following one.
+
+| Stage | Cost and duration as printed | Box below the stage |
+| ----- | ---------------------------- | ------------------- |
+| TargetID, Target Validation, Target selection | 1M dollars, 1 – 3 y | Knowledge |
+| Target to Lead | "M2" (printed with the dollar sign before the M), 1 y | Validated Target |
+| Lead to Candidate | 1M dollars, 1 – 3 y | Lead Molecule, Effective in target |
+| Preclinical Development | 6M dollars, 1 – 2 y | Candidate Molecule, Effective in animal models |
 | Phase I (FTIH) First Time in Humans | 4M dollars, X m | Drug, Safe in animals |
 | Phase II (PoC) Proof of Concept | 13M dollars, X m – 2 y | Drug, Safe in humans |
 | Phase III Multicenter Trials | 20M dollars, 1 – 4 y | Drug, Effective in X00 humans |
 | Phase IV Postmarketing Surveillance | "Sine die…", 20M dollars | Drug, Effective in X000 humans |
 
-A side box reads "Licensing: 1-2 y, 2M dollars", leading to "MEDICINE".
+The last box leads to "MEDICINE". A side box after Phase III reads "Licensing: 1-2 y, 2M dollars" and also leads to "MEDICINE".
 
 **Lower figure:** a staircase of model systems, each step with its uses, then advantages and disadvantages.
 
@@ -564,7 +565,7 @@ Bottom right: Materials from CS336. See Lecture 9/10 on a whole lecture on this 
 
 ![Slide 27 — Early history of scaling laws – data scaling](../images/02-hyperparameter-tuning-scaling-laws-debugging/slide-27.jpg)
 
-**Chart** (the same as the right figure of slide 7): "Curve Fit using Recursive least squares"; x axis "Training sample size" (linear, 0 to about 1,400,000), y axis "BLEU scores" (linear, 0.14 to 0.22). Observed values (crosses joined by a solid line) rise from about 0.145 to 0.197 at 100000, 0.204 at 400000, 0.208 at 800000 and 0.207 at 1400000. Six fitted curves, all black and told apart by dash style: Exp3, Exp4, ExpP3, Pow3, Pow4, ILog2. Exp3 (dotted) flattens early at about 0.203; two fits keep rising to about 0.216 at the right edge; the rest end between about 0.207 and 0.209. The similar dash styles do not let every curve be matched to its name.
+**Chart** (the same as the right figure of slide 7): "Curve Fit using Recursive least squares"; x axis "Training sample size" (linear, 0 to about 1,400,000), y axis "BLEU scores" (linear, 0.14 to 0.22). Observed values (crosses joined by a solid line) rise from about 0.145 to 0.197 at 100000, 0.204 at 400000, 0.208 at 800000 and 0.207 at 1400000. Six fitted curves, all black and told apart by dash style: Exp3, Exp4, ExpP3, Pow3, Pow4, ILog2. Exp3 (dotted) flattens early at about 0.203; two fits keep rising to about 0.216 at the right edge; the rest end at about 0.208 to 0.209. The similar dash styles do not let every curve be matched to its name.
 
 **Table 1: Curve families.**
 
@@ -589,9 +590,9 @@ Kolachina et al 2012 – power law relation between data and downstream performa
 **Left chart:** x axis "Training Data Set Size, Number of Tokens (Log-scale)", $2^{20}$ to $2^{27}$; y axis "Minimum Test Loss (Log-scale)", ticks 0.41 to 0.67. Two data series and their two fitted trends, read by eye:
 
 - Blue solid, "208 Hidden": 0.68 at $2^{20}$, 0.56 at $2^{22}$, 0.50 at $2^{24}$, 0.47 at $2^{25}$, 0.44 at $2^{27}$. Trend (green dashed, "208 Hidden Trend") follows it, ending slightly lower at about 0.435. Printed fit: $\varepsilon_{208}(m) = 41.2 \thinspace m^{-0.36} + 0.39$.
-- Orange solid, "512 Hidden": 0.67 at $2^{20}$, 0.545 at $2^{22}$, 0.47 at $2^{24}$, 0.44 at $2^{25}$, 0.395 at $2^{27}$. Trend (red dashed, "512 Hidden Trend") follows it closely. Printed fit: $\varepsilon_{512}(m) = 21.5 \thinspace m^{-0.30} + 0.32$.
+- Orange solid, "512 Hidden": 0.67 at $2^{20}$, 0.545 at $2^{22}$, 0.47 at $2^{24}$, 0.44 at $2^{25}$, 0.40 at $2^{27}$. Trend (red dashed, "512 Hidden Trend") follows it closely. Printed fit: $\varepsilon_{512}(m) = 21.5 \thinspace m^{-0.30} + 0.32$.
 
-**Middle chart:** same x axis from $2^{19}$ to $2^{27}$; y axis "Minimum Test Loss (Log-scale)", ticks 0.36 to 0.71. Blue solid "Token Error Rate": 0.73 at $2^{19}$, 0.60 at $2^{21}$, 0.50 at $2^{23}$, 0.43 at $2^{25}$, 0.395 at $2^{27}$. Orange dashed "Token Error Rate Trend": coincides up to about $2^{23}$, then continues straight down to about 0.355 at $2^{27}$. Printed fit: $\varepsilon(m) = 3.87 \thinspace m^{-0.13}$.
+**Middle chart:** same x axis from $2^{19}$ to $2^{27}$; y axis "Minimum Test Loss (Log-scale)", ticks 0.36 to 0.71. Blue solid "Token Error Rate": 0.73 at $2^{19}$, 0.60 at $2^{21}$, 0.50 at $2^{23}$, 0.43 at $2^{25}$, 0.395 at $2^{27}$. Orange dashed "Token Error Rate Trend": coincides up to about $2^{24}$, then continues straight down to about 0.355 at $2^{27}$. Printed fit: $\varepsilon(m) = 3.87 \thinspace m^{-0.13}$.
 
 **Right schematic:** x axis "Training Data Set Size (Log-scale)", y axis "Generalization Error (Log-scale)", no ticks. Vertical grey lines split it into "Small Data Region", "Power-law Region" and "Irreducible Error Region". A blue curve starts flat just under a green dashed line, "Best Guess Error", falls as a straight line through the power-law region, and flattens just above a red dashed line, "Irreducible Error".
 
@@ -663,15 +664,14 @@ Optimal hypers change with scale!
 
 Parameter / flops accounting
 
-**Flow diagram** of an analysis in boxes joined by arrows:
+**Flow diagram** of an analysis in boxes joined by arrows. The first box reads "Start from fitted model of **Chinchilla’s** training curves"
 
-1. "Start from fitted model of **Chinchilla’s** training curves"
+$$\text{Loss}(N_T, D) = \frac{482}{N_T^{0.35}} + \frac{2085}{D^{0.37}} + 1.82$$
 
-   $$\text{Loss}(N_T, D) = \frac{482}{N_T^{0.35}} + \frac{2085}{D^{0.37}} + 1.82$$
+then "Generate training curves for model sizes used in **Kaplan’s** study (1k to 1.5B params)" (a plot of loss against $D$ with one curve per model size, purple to yellow). Two branches follow.
 
-   then "Generate training curves for model sizes used in **Kaplan’s** study (1k to 1.5B params)" (a plot of loss against $D$ with one curve per model size, purple to yellow).
-2. Upper branch: "Find compute optimal frontier in terms of **total** parameters $N_T$ and compute as in **Chinchilla**" (loss against total compute, red dots marking the "Compute efficient frontier"), then "Find power law scaling coefficient of 0.51, close to Chinchilla’s 0.50": a straight log-log fit of total parameters against total compute, legend "Local fit to frontier: $log(N_T^\ast) = 0.51 log(C_T) - 3.09$", annotated $N_T^\ast \propto C_T^{0.51}$.
-3. Lower branch: "Find compute optimal frontier in **non-embedding** parameters $N_{\backslash E}$ and compute as in **Kaplan**" (the same kind of plot against non-embedding compute), then "Find **local** power law scaling coefficient of 0.78, close to Kaplan’s 0.73": log-log fit, legend "Local fit to frontier: $log(N_{\backslash E}^\ast) = 0.78 log(C_{\backslash E}) - 14.92$", annotated $N_{\backslash E}^\ast \overset{\propto}{\sim} C_{\backslash E}^{0.78}$.
+- Upper branch: "Find compute optimal frontier in terms of **total** parameters $N_T$ and compute as in **Chinchilla**" (loss against total compute, red dots marking the "Compute efficient frontier"), then "Find power law scaling coefficient of 0.51, close to Chinchilla’s 0.50": a straight log-log fit of total parameters against total compute, legend "Local fit to frontier: $log(N_T^\ast) = 0.51 log(C_T) - 3.09$", annotated $N_T^\ast \propto C_T^{0.51}$.
+- Lower branch: "Find compute optimal frontier in **non-embedding** parameters $N_{\backslash E}$ and compute as in **Kaplan**" (the same kind of plot against non-embedding compute), then "Find **local** power law scaling coefficient of 0.78, close to Kaplan’s 0.73": log-log fit, legend "Local fit to frontier: $log(N_{\backslash E}^\ast) = 0.78 log(C_{\backslash E}) - 14.92$", annotated $N_{\backslash E}^\ast \overset{\propto}{\sim} C_{\backslash E}^{0.78}$.
 
 Which parameters count?
 Is a embedding lookup a FLOP?
@@ -814,7 +814,7 @@ Infinitesimal perturbations can lead to macroscopic divergence
 **Left chart:** x axis $t$ (linear, 0 to 50), y axis $x$ (linear, -20 to 15). A red vertical line at $t = 20$ is labelled "perturbation"; two black horizontal reference lines sit at about +8.5 and -8.5. Two series (no legend entries for them):
 
 - Blue: starts near 0, dips to about -20 near $t = 0.5$, then oscillates around +8.5 with growing amplitude until about $t = 17$, after which it swings irregularly between about -17 and +17 up to $t = 50$.
-- Orange: appears from $t = 20$ (identical to blue before then, under it) and swings between about -18 and +17 on a different trajectory, visibly out of step with the blue.
+- Orange: appears from $t = 20$, drawn over the blue, and swings between about -18 and +17. No separate blue is visible until about $t = 33$, so the two trajectories still coincide there; by about $t = 36$ they are plainly out of step.
 
 **Right image:** a double pendulum (black pivot, two orange masses) with grey traces of its path.
 
@@ -903,9 +903,9 @@ Three columns: "Training blows up", "Training stops", "It’s less good than I t
 
 - "1e-04" (darkest purple): 6.2 to 3.5.
 - "3e-04": 5.65 to 3.15.
-- "1e-03": 5.2 to 2.95.
-- "3e-03" (blue-grey): 5.05 to 2.9.
-- "1e-02" (light blue): 5.3 to 2.93.
+- "1e-03": 5.2 to 2.98.
+- "3e-03" (blue-grey): 5.05 to 2.93.
+- "1e-02" (light blue): 5.3 to 2.95.
 - "3e-02" (light cyan): 6.15 to 3.05; it starts high, is slow mid-run (above the 3e-04 curve after about 1000 steps), has a small spike near 7000 and drops steeply at the end.
 
 **Right chart**, "Peak LR 0.003" (y ticks 3.0 to 7.0). Five series, values read by eye:
@@ -1043,11 +1043,11 @@ In the scaling ViT paper, we see that internal state tracking makes the mechanis
 
 "Figure 1: Effect of query/key normalization on an 8B parameter model." Five panels against "steps" (0 to about 5k). Colour: green "norm", red "no norm". In the last two panels, line style gives the layer: dash-dot "first lyr", dashed "mid lyr", solid "last lyr". Values read by eye.
 
-- "loss (training)" (ticks 10, 15): both start near 18 and fall together to about 10 by step 2000; green keeps falling to about 7.7; red turns upward to about 14.
+- "loss (training)" (ticks 10, 15): both start near 18 and fall together to about 10 by step 2200; green keeps falling to about 7.7; red turns upward to about 14.
 - "gradient L2 norm" (log, $10^1$, $10^3$ labelled): both about 2 to 3 at first; green drifts down to about 1.3; red grows from step 2000 and spikes to about $10^3$ near 5000.
-- "param L2 norm" (3.6k, 3.7k): both about 3.59k at first; green climbs steadily to about 3.72k; red flattens at about 3.64k.
+- "param L2 norm" (3.6k, 3.7k): both about 3.59k at first, rising together until about step 2600; green climbs steadily to about 3.72k; red flattens at about 3.64k.
 - "logit max" (log, $10^2$, $10^4$ labelled): the green lines stay near 10 to 15; the red first- and mid-layer lines climb to about $10^5$ or more, and the red last-layer line to about $2 \times 10^3$.
-- "attn max" (linear, 0.0 to 1.0): all three red lines saturate at 1.0 by about step 2000; green ends at about 0.45 (last layer), 0.32 (mid) and 0.15 (first).
+- "attn max" (linear, 0.0 to 1.0): the red lines reach 1.0 at about step 1700 (mid layer) and 2200 (first and last), the last two as the loss turns; green ends at about 0.45 (last layer), 0.32 (mid) and 0.15 (first).
 
 ## Slide 53 — Build intuition for ‘normal’ behaviors
 

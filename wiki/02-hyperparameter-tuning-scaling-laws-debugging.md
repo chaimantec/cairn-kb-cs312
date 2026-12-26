@@ -83,7 +83,7 @@ models, so people looked for more sophisticated ones. A student tried a hyperpar
 ordinary settings, such as a batch size of 32 and a learning rate of $10^{-3}$, the score is junk; with
 batches of 512 and up and learning rates around $10^{-3}$ to $2 \times 10^{-3}$, the same algorithm works
 (slide 9, ≈9:24–10:56). A good BLEU score on this benchmark is about 50 or 60. In the heatmap, batch 32 at $10^{-3}$ scores
-12.79, and batch 512 at $2 \times 10^{-3}$ scores 63.77. The slide's summary is that naive choices were
+12.79, and batch 512 at $2 \times 10^{-3}$ scores 63.77. The slide's own "typical hyperparameters" arrow points lower still, at a learning rate of $10^{-3}/2^8$, where small batches score 17 to 21. Its summary is that naive choices were
 "almost 100x off".
 
 ![Slide 9 — Doing the “obvious” thing (DP-SGD)](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-9.jpg)
@@ -107,8 +107,9 @@ theorizing from the untuned one would have been explaining an artifact.
 
 **Optimizers that beat AdamW.** Mars looks far better than AdamW at AdamW's default learning rate of
 $6 \times 10^{-4}$. Retune AdamW to $8 \times 10^{-3}$ and the two match, a 2x speedup from
-tuning alone. Lion beats AdamW if both use a high weight decay, but AdamW at its own best weight decay (0.1)
-beats Lion at its best (about 0.6) (slide 12, ≈12:30–13:17). Different optimizers can need different
+tuning alone. Lion, too, was reported to beat AdamW, and Hashimoto says it looks better at a high weight decay. But AdamW at its own best weight decay (0.1)
+beats Lion at its best (about 0.6) (slide 12, ≈12:30–13:17). The slide plots AdamW only up to a weight decay of 0.2, and it is ahead of Lion at every value
+plotted for both, so the high-decay comparison is not shown. Different optimizers can need different
 hyperparameters, so a shared setting is not a fair comparison.
 
 ![Slide 12 — Case Study 3: AdamW alternatives](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-12.jpg)
@@ -287,10 +288,10 @@ trajectories that are identical until a tiny nudge drift apart until each looks 
 
 ![Slide 40 — Chaotic systems](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-40.jpg)
 
-*Slide 40 — a chaotic system: a tiny nudge at the red line, and the two trajectories soon have nothing in common. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+*Slide 40 — a chaotic system: a tiny nudge at the red line; the two trajectories stay together for a while, then have nothing in common. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
 **Even deterministic training can look random.** The red curve on slide 41 is full-batch gradient descent at a small
-learning rate, and it falls smoothly. Raise the rate and, with no sampling at all, the
+learning rate, and it falls smoothly but for a few small bumps. Raise the rate and, with no sampling at all, the
 loss develops irregular spikes (≈48:11–48:58). The course returns to this in its later optimization lectures. More is on
 [training stochasticity](training-stochasticity.md).
 
@@ -312,7 +313,7 @@ log loss.
 
 ![Slide 43 — Minor tip: paired significance tests](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-43.jpg)
 
-*Slide 43 — paired comparison: left, different subjects before and after; right, the same subjects, where a consistent gain shows up. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+*Slide 43 — paired comparison: left, different subjects before and after; right, the same subjects, so that each one's own change is visible. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
 The advice is balanced (≈54:25). Treat everything as somewhat random, since even the GPU is not deterministic. But once you know the
 rough size of the noise you seldom need a formal test, and noise is often not your biggest problem (slide 44).
@@ -337,7 +338,7 @@ What can you watch? (Slide 46, ≈56:44–58:16.)
 
 ![Slide 47 — When are internal diagnostics useful?](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-47.jpg)
 
-*Slide 47 — internal diagnostics can isolate a failing component (left) or follow dynamics over time (right). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+*Slide 47 — internal diagnostics can isolate a failing component (top) or follow dynamics over time (bottom). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
 ## What loss curves tell you
 
@@ -383,17 +384,17 @@ uncontrollably with depth or width (≈1:06:43).
 *Slide 51 — gradient size by layer: post-norm (orange) grows with depth at initialization, pre-norm (blue) stays roughly flat. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
 **Tracking over time: QK norm.** In Google's 22-billion-parameter vision transformer paper, an 8B model without
-normalized queries and keys trains well and then diverges (slide 52, ≈1:07:29–1:08:59). The gradient norm only spikes when
-the loss does, so it adds nothing. The largest attention weight is the useful signal: it reaches its maximum of 1.0 well before the
-loss turns. That does not prove a cause, but it tells you where to look, and
+normalized queries and keys trains well and then diverges (slide 52, ≈1:07:29–1:08:59). The gradient norm only starts to rise when
+the loss does, so it adds nothing. The largest attention weight is the useful signal. Hashimoto says that it blows up "way before" the loss shows anything. On the
+slide it climbs steeply from about step 1,000 and reaches its maximum of 1.0 between about steps 1,700 and 2,200, depending on the layer; the loss turns at about 2,200. That does not prove a cause, but it tells you where to look, and
 normalizing queries and keys keeps it bounded.
 
 ![Slide 52 — QK norm](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-52.jpg)
 
-*Slide 52 — an 8B model with QK norm (green) and without (red): the maximum attention weight saturates long before the loss turns. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+*Slide 52 — an 8B model with QK norm (green) and without (red): the maximum attention weight climbs to 1.0 just before the loss turns. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
 > **A mismatch to know about.** Hashimoto describes the no-norm model's parameter norm as "exponentially
-> increasing" (≈1:08:14). On slide 52 it is the model *with* QK norm whose parameter norm keeps climbing, to about 3.72k,
+> increasing" (≈1:08:14). On slide 52 the two models' norms rise together until about step 2,600. After that it is the model *with* QK norm whose parameter norm keeps climbing, to about 3.72k,
 > while the no-norm one flattens near 3.64k. The attention and logit panels do show what is described.
 
 ## Knowing what is normal

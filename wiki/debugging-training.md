@@ -39,7 +39,7 @@ training goes well (Lecture 2, slide 48, ≈59:49).
 | Activations | whether the forward signal keeps its scale across layers | with the old initialization, activations collapse to zero in higher layers (slide 50) |
 | Cotangents (gradients with respect to activations) | whether the learning signal survives the trip backwards | they widen or narrow with depth until the initialization is fixed (slide 50) |
 | Parameter gradients | which layers receive updates of what size | post-norm gradients grow with depth at initialization, pre-norm ones stay flat (slide 51) |
-| Attention and logit maxima | saturation | without QK norm, the maximum attention weight hits 1.0 long before the loss diverges (slide 52) |
+| Attention and logit maxima | saturation | without QK norm, the maximum attention weight climbs to 1.0 before the loss turns (slide 52) |
 | Parameter norms | slow drift over training | Marin's attention gates grew past 200 (slide 54) |
 
 Activations and gradients describe one moment, so they help locate a fault. Parameters and optimizer state carry training
@@ -59,9 +59,10 @@ A useful default expectation is that healthy signals neither grow nor shrink sys
 
 ![Lecture 2, slide 52 — QK norm](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-52.jpg)
 
-*Lecture 2, slide 52 — an 8B model with QK norm (green) and without (red): the maximum attention weight saturates long before the loss turns. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
+*Lecture 2, slide 52 — an 8B model with QK norm (green) and without (red): the maximum attention weight climbs to 1.0 just before the loss turns. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
-In this 8B vision transformer, the gradient norm spikes only when the loss does. The maximum attention weight saturates far earlier, which points at the
+In this 8B vision transformer, the gradient norm starts to rise only when the loss does, at about step 2,200. The maximum attention weight moves first: it climbs from about step 1,000 and
+reaches 1.0 between about 1,700 and 2,200, depending on the layer. The lead is short on the slide, though Hashimoto calls it "way before". It points at the
 attention inputs as a suspect. This is correlation and not proof, but it is a strong hint. Normalizing queries and keys keeps
 the maximum bounded and the run stable (Lecture 2, slide 52, ≈1:07:29–1:08:59).
 

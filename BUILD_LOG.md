@@ -18,7 +18,7 @@ every build follows, and each lesson in general form, are in
 | Lecture | Runs |
 | --- | --- |
 | 1 Deep Learning by Prediction: Intro | Run 1 (2026-12-26), recheck of run 1 (2026-12-27) |
-| 2 Hyperparameter Tuning, Scaling Laws & Debugging | Run 2 (2026-12-26) |
+| 2 Hyperparameter Tuning, Scaling Laws & Debugging | Run 2 (2026-12-26), recheck of run 2 (2026-12-27) |
 | 3 The Noisy Quadratic Model, Momentum & Weight Decay (catalog position 4) | Run 2 (2026-12-26) |
 
 ## Runs
@@ -85,8 +85,9 @@ rendered). Lecture 3 is catalog position 4, so its files are `04-…`.
 
 - **Decks.** `lecture_02.pdf`, 57 pages; `lecture_03.pdf`, 50 pages, and its `.pptx`. No printed slide numbers in either, so slide N = PDF page N;
   `slide_number_map.py --verify` passes for both. No licence notice on either deck.
-- **Transcription.** Claude Sonnet 5.6 from 1400px page renders. Claude Opus 5.6 checked 27 slides of Lecture 2 and 24 of Lecture 3 (listed in each
-  slide file's header), and found no errors.
+- **Transcription.** Claude Sonnet 5.6 from 1400px page renders. Claude Opus 5.6 checked 27 slides of Lecture 2 and 24 of Lecture 3, and
+  found no errors. Most of the Lecture 2 check was made from notes after a compaction. A recheck of all 57 of its slides on 2026-12-27 corrected 13
+  descriptions; see "Recheck of run 2, lecture 2". Lecture 3's recheck is open in `TODO.md`.
 - **Hidden figures.** Eleven slides of Lecture 3 are animations whose PDF export holds only the first frame. The finished frames come from GIFs in the `.pptx`,
   overlaid on the PDF page before rendering; slide 12's GIF is cropped in the deck and was cropped the same way. Slide 9 of Lecture 2 has two white rectangles over
   its heatmap; they were removed from a copy of the PDF, and the full 10 by 6 grid was transcribed.
@@ -120,5 +121,33 @@ Same method as the recheck of run 2 planned in `TODO.md`: slide text against ima
       Two wordings fixed: `residual-connections.md` said the loss without residuals stays near 6.87, but it is about 8.3 at 0.01 (slide 61);
       the lecture page called slide 46's two-minimum curve a bowl
 - [x] **Audit claims** corrected in the slide file's header, `kb.json` and run 1's record
+- [x] `verify_kb.py`, `slide_number_map.py --verify`, `check_quotes.py`, `check_links.py`
+- [x] Commit, push, move this section to `BUILD_LOG.md`
+
+## Recheck of run 2, lecture 2 (2026-12-27)
+
+The Lecture 2 half of the recheck requested on 2026-12-26; the Lecture 3 half stays in `TODO.md`. Slide text against image, dense charts cropped from
+4200px renders, then the wiki pages and the transcript.
+
+- [x] **Slides compared from notes in run 2, or seen only at reduced size:** 3, 10, 11, 12, 15, 16, 17, 19, 27-32, 36, 38, 41, 42, 45, 48-52, 54, 55
+- [x] **Slide 9:** all 60 heatmap cells match the image embedded in the PDF
+- [x] **Figure and table slides never audited:** 4-8, 13, 23-26, 34, 35, 39, 40, 43, 47
+- [x] **The other 14 slides** (text, recaps, repeated figures). No errors
+- [x] **Published images:** all 38 show the right page
+- [x] **Corrections to slide descriptions.** Printed text and tables had no errors.
+      - Wrong: slide 24's drug pipeline gave the wrong box for each stage; slide 40 said the two trajectories part at the perturbation (t = 20), but they coincide until about
+        t = 33; slide 12 gave AdamW's end dot to Mars; slide 16 put the Step Law star inside the innermost contour, and it is on its edge
+      - Scale or shape: slides 4, 10 and 11 have a logarithmic axis the text did not mention; slide 5's outer contours are not closed
+      - Values read by eye: slides 4, 7, 27, 28, 45 and 52, all small
+- [x] **Wiki.** Lecture page, `hyperparameter-tuning.md`, `scaling-laws.md`, `training-stochasticity.md`, `debugging-training.md`, and the places other pages cite this lecture.
+      - Slide 52: the pages said attention saturates "long before" the loss turns. Hashimoto says "way before", but the chart shows 1.0 reached at about steps 1,700 to
+        2,200 and the loss turning at about 2,200. Both are now stated
+      - Slide 12: that Lion wins at high weight decay is spoken only. The slide plots AdamW up to 0.2, where it is ahead
+      - Slide 9: the spoken "typical" setting (batch 32, 1e-3) is not the one the slide's arrow marks (1e-3/2^8). Added
+      - Captions of slides 40, 43 and 47 reworded; 47 said left and right for top and bottom
+- [x] **Talk against slide, confirmed:** slide 52 (the QK-norm run's parameter norm is the one that keeps growing; the two rise together until about step 2,600) and
+      slide 28 (both charts are captioned as translation)
+- [x] **Audit claims** corrected in the slide file's header, `kb.json` and run 2's record
+- [x] Slide 31's Chinchilla formula moved out of the numbered list, so that it displays on its own line on github.com
 - [x] `verify_kb.py`, `slide_number_map.py --verify`, `check_quotes.py`, `check_links.py`
 - [x] Commit, push, move this section to `BUILD_LOG.md`
