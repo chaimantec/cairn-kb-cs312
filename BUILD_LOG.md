@@ -27,6 +27,7 @@ every build follows, and each lesson in general form, are in
 | 8 Time Mixing: LSTMs, Attention & SSMs (catalog position 11) | Run 10 (2026-12-27) |
 | 9 Depth vs. Width & Transformer Bottlenecks (catalog position 13) | Run 12 (2026-12-27) |
 | 10 Regularization & Fine-Tuning with Limited Data (catalog position 15) | Run 14 (2026-12-28; model changed from Opus 5.6 to Opus 5.5 partway, no notice shown) |
+| 11 Compression, Description Length & Generalization (catalog position 16) | Run 15 (2026-12-28) |
 | Quiz 1 (Basics) review (catalog position 3) | Run 4 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
 | Quiz 2 (Optimization 1) review (catalog position 6) | Run 5 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
 | Quiz 3 (Optimization 2) review (catalog position 9) | Run 8 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
@@ -748,3 +749,41 @@ slides 1-60 and 61-116. Opus 5.5 checks their output and writes the slide file, 
   the d8 model organism and hyperparameter tuning; the Quiz 5 review links the lecture.
 - **Lesson.** None new in general form. The two-agent split of a 116-page deck worked without a numbering problem because the deck prints
   its numbers on every page.
+
+## Run 15 — lecture 11 (catalog position 16, started 2026-12-28)
+
+Same settings as runs 1-14 (public repo, `chaimantec <nantapon@chaimantec.com>`, PDFs linked, figure slides rendered). Files are
+`16-compression-description-length-generalization`.
+
+- [x] raw/slides/16 — transcribed from page images, headings verified
+- [x] Figure audit, all chart and table pages
+- [x] raw/transcripts/16 — edited, checked against `original/`
+- [x] raw/images/16 — rendered, embedded
+- [x] wiki/16 lecture page
+- [x] Topic pages: new ones, and existing ones updated
+- [x] sources.md, INDEX.md, AGENTS.md, LICENSE.md, kb.json
+- [x] verify_kb.py clean, review section read
+- [x] Commit and push (7ae14b6)
+
+### Record
+
+- **Model.** Claude Opus 5.6 for the whole run, with Claude Sonnet 5.6 agents for the slides and the audit. No safeguard flag or model change.
+- **Deck.** `lecture_11.pdf`, 104 pages, 16:9; no `.pptx` on the site (404). Printed numbers equal the PDF pages; 68, 79 and 80 print none.
+  `slide_number_map.py --verify` passes. No licence notice. The deck is titled "Generalization Lecture 2 — Compression". The schedule lists no readings for it.
+- **Transcription.** Claude Sonnet 5.6, two agents (slides 1-52 and 53-104), from 1400px renders and zoomed crops. Claude Opus 5.6 viewed contact sheets of 78 pages before
+  reading their output, and read all of both files against them, finding no error. A Claude Sonnet 5.6 audit compared slides 45, 51, 57, 60, 63, 64, 76, 77, 79, 83, 84,
+  88, 92 and 93 with 600 dpi crops: eleven clean; slide 60's y axis is logarithmic and had been read as linear (values up to 0.08 too low), one error bar of slide 64 runs off the
+  panel, and slide 93(a)'s dip goes to about -5π/8.
+- **Transcript.** Captions arrived punctuated, 97 paragraphs. Edited by a script of 118 anchored replacements: timestamps identical; no number lost; the 8 gained are seven inside
+  `[Ed: …]` notes and "the negative s1", restored from slide 15; no paragraph outside the ratio band; overall 0.995. Restorations are listed in the file's header.
+- **Speakers.** Suhas Kotha throughout (video title). Student questions marked at 7:55, 8:42, 30:29, 42:48, 44:19, 45:06, 45:54, 1:03:50 and 1:11:33.
+- **Printed slips** (listed in the slide file): 9, 14, 20, 21, 23, 27, 38, 41, 43, 44, 45, 47, 50, 60, 64, 70, 71, 73, 78, 80, 90, 91. Slides 44-45 write KL for a cross-entropy (Kotha says so at 28:04);
+  slide 78's "high sharpness" should be low. The wiki uses the corrected forms and says so. Slide 36's additive O(1) is replaced on the wiki by "≈", with a note, because the slide itself says "equivalent up to constants".
+- **Talk and slide disagree.** 57:41-58:26 describes the CLIP experiment as 640M samples against a filtered 128M; slide 84's caption says a 128M pool, a filtered tenth, and 640M samples *seen*. The wiki follows the caption.
+- **Our additions, marked or plain arithmetic:** the sum 1.75; that a 1/n rate needs twice the samples to halve the error; the table comparing one-pass and repeated-data results, assembled from slides 56-65 and 77.
+- **Images.** 30 rendered (2.9 MB). Slide 83 was rendered and then dropped as a repeat of Lecture 1, slide 47. The slide file's `images:` header says why each other slide is not rendered. All but slide 99 are on the lecture page.
+- **Quotes and links.** `check_quotes.py`: 151 citations and 31 quotations on the five new pages match, and 50 and 10 on three updated pages. `check_links.py`: 2,618 relative links, none broken.
+  `check_math.mjs --github` on the changed files, four shards: 3 errors in the slide file (math after "≈" or a straight quote), fixed.
+- **New topic pages:** information theory and compression; Kolmogorov complexity and Solomonoff induction; minimum description length; data filtering and augmentation. Passages added to pre-training with limited data, mixture of experts,
+  depth versus width, flat minima and SAM, weight decay, bias and variance, the d8 model organism, course logistics and the Lecture 10 page.
+- **Lesson.** None new in general form; slide 60 is another case of the rule on checking an axis by its tick spacing.
