@@ -4,8 +4,8 @@ A learning-rate *schedule* says how the learning rate changes over a run. The co
 [d8 model](d8-model-organism.md), warms up linearly from zero to the peak over the first 1% of steps and then decays linearly to zero.
 This page collects what the course has measured about warmup and decay. Sources: the
 [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) (its answer slides are cited as "Quiz 1 review, slide N"),
-[Lecture 2](02-hyperparameter-tuning-scaling-laws-debugging.md) and [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md);
-slide numbers are PDF pages.
+[Lecture 2](02-hyperparameter-tuning-scaling-laws-debugging.md), [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md) and
+[Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md); slide numbers are PDF pages.
 
 ## The schedules in the course code
 
@@ -62,10 +62,17 @@ choices, such as MiniCPM's last 10% and DeepSeek-V2's decays at about 60% and la
 Two explanations are offered (Quiz 1 review, slides 23–24): the river-valley picture of Wen et al. (2024), in which a high learning rate
 bounces between the valley walls while moving downstream and a low one descends to the floor, and predictions from convex optimization
 theory (Schaipp et al. 2024). The second also flags a confounder in the quiz's experiment: each schedule has its own best learning rate,
-and the quiz used the one tuned for linear decay.
+and the quiz used the one tuned for linear decay. The first explanation has [its own page](river-valley.md).
 
 **Linear is a compromise, not an optimum.** Linear or cosine decay is not the best schedule in many settings; a tuned WSD can beat it.
 People use linear because it has one less hyperparameter to tune (≈17:47).
+
+**Rewarming and horizon-free schedules** (Lecture 5). If a high learning rate makes hidden progress, a run can decay, warm up again and continue at little cost. In Wen et al. (2024), one run with three decays roughly
+matches three separate cosine runs (Lecture 5, slide 45, ≈44:49). That gives the loss at several token budgets from one run. Another way is to branch short cooldowns off one stable phase. Since the best
+learning rate falls with longer horizons, the WSqD schedule also lowers the stable rate, as the inverse square root of the step. It ends below WSD at all four horizons shown, by 0.003 to 0.02
+(Lecture 5, slides 49–50, ≈49:27–50:14). Assignment 3 tests such schedules on the course's model; the results are not in this knowledge base.
+
+**The alternative to decaying** is to average the weights along the run (Lecture 5, slides 41 and 46, ≈39:27–40:13, ≈45:35); see [the river valley](river-valley.md#the-theory-behind-it).
 
 ## Schedules and the rest of the model
 
@@ -82,4 +89,4 @@ People use linear because it has one less hyperparameter to tune (≈17:47).
 
 [Hyperparameter tuning](hyperparameter-tuning.md) · [Learning-rate sweeps](learning-rate-sweeps.md) ·
 [Debugging training](debugging-training.md) · [The d8 model organism](d8-model-organism.md) ·
-[Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md)
+[Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [The river valley](river-valley.md)

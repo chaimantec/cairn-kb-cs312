@@ -86,6 +86,8 @@ printed slips, which slides were rendered and why) goes in
 - **A PDF can hide part of a slide.** Animations export as their first frame, and shapes used to reveal a figure in class stay on
   top of it. If the site also has a `.pptx`, take the finished animation from it (`ppt/media/`, frames with ffmpeg); if a page looks half
   empty, look at the image embedded in the PDF. Describe the full figure in the slide file, render it in place, and say so in both.
+- **Check each axis by its tick spacing, not by its numbers.** Accuracy and loss axes in paper figures are often stretched or logarithmic although
+  the labels look evenly stepped, and values interpolated as if linear come out wrong.
 - Record a printed slip under its slide, and write the corrected form in `wiki/`, saying so.
 - **One embedded image can serve several slides.** A wide figure is often placed on several pages, each showing a different part with the
   rest off the page (`get_image_rects` extends past the page). Describe only what each page shows, note any panel that never appears on
@@ -110,6 +112,7 @@ printed slips, which slides were rendered and why) goes in
 | 4 Noisy quadratic model (course Lecture 3) | 30 of 50 pages | every slide with a chart or diagram of its own; eleven show a later frame of an animation, the last one except on slide 12 |
 | 5 µP and Muon (course Lecture 4) | 16 of 49 pages | every slide with a chart or diagram of its own; tables and the constraint derivation are transcribed instead |
 | 6 Quiz 2 (Optimization 1) review | 23 of 36 pages | every answer slide with a chart of its own; pasted question text and the table of slide 7 are transcribed |
+| 7 Loss landscapes (course Lecture 5) | 38 of 65 pages | every slide with a chart or diagram of its own; the table and equations are transcribed, and slide 11 repeats a Lecture 2 chart |
 
 ## Provenance
 

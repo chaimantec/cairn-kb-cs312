@@ -197,7 +197,7 @@ them. While the learning rate is at its peak the loss falls slowly along one sha
 
 *Slide 22 — validation loss for each schedule: the curves ride together at high learning rate and plunge when their decay begins. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/basics_answer_slides.pdf)*
 
-**Two explanations from papers** (slide 23, ≈12:24–13:09). In the river-valley picture of Wen et al. (2024), a high learning rate
+**Two explanations from papers** (slide 23, ≈12:24–13:09). In the [river-valley](river-valley.md) picture of Wen et al. (2024), a high learning rate
 bounces between the walls of a valley while making progress along the river, and a low one descends to the valley floor. Schaipp et
 al. (2024) derive similar shapes from convex optimization theory. Their experiments look like the course's plots, and they also point to
 a confounder (slide 24, ≈13:09): theory says a WSD schedule has a different best learning rate from a linear or cosine one. Here the

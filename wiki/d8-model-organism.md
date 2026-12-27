@@ -14,7 +14,7 @@ not the thing you ultimately care about (≈15:32–16:18). Source:
 - **Cost:** about 10 minutes on one H100 GPU. The slide says 0.50 dollars; Kotha updates it to around 1
   dollar, because more metrics are now logged (≈43:16).
 - **Result to remember:** a final validation loss of about **2.93** at the default learning rate, 0.003
-  (≈49:27).
+  (≈49:27). Random guessing is about 8 ([Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md), ≈8:38).
 
 ## Default configuration
 

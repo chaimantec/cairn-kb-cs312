@@ -73,6 +73,10 @@ Both speed up the decay and worsen the steady state. So they **help with large b
 The steady state depends on the learning rate, so go fast first and lower the rate at the end, when the steady state is what remains (≈53:34–54:19). This is
 also why loss curves bend where the schedule does; see [debugging training](debugging-training.md#reading-loss-curves).
 
+Lecture 5 adds a second cure, **averaging the weights** along the run (Polyak averaging). In theory it removes the steady state even at a constant learning rate, because points on opposite
+sides of the bowl average to near its bottom ([Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md#the-river-valley), slide 41, ≈39:27–40:13). A quadratic with one steep and one flat direction is also the simplest
+[river valley](river-valley.md) (Lecture 5, ≈43:17–44:03).
+
 ## How to use it
 
 The algorithms studied are deliberately plain. A quadratic is easy to solve outright, for instance with Newton's method, but that
@@ -93,5 +97,5 @@ diagrams (≈36:31).
 ## Related pages
 
 [Momentum and preconditioning](momentum-and-preconditioning.md) · [Optimizers](optimizers.md) · [Scaling laws](scaling-laws.md) ·
-[Hyperparameter tuning](hyperparameter-tuning.md) · [Training stochasticity](training-stochasticity.md) ·
+[Hyperparameter tuning](hyperparameter-tuning.md) · [Training stochasticity](training-stochasticity.md) · [The Hessian and curvature](hessian-and-curvature.md) ·
 [µP and width scaling](mup-and-width-scaling.md), the course's other toy model of scaling

@@ -1,6 +1,6 @@
 # Course logistics — CS312, Fall 2026
 
-How the course was run, from Lecture 1 (≈14:47–33:17 and its logistics slides), the logistics slides of Lectures 2 and 4, and the
+How the course was run, from Lecture 1 (≈14:47–33:17 and its logistics slides), the logistics slides of Lectures 2, 4 and 5, and the
 [course website](https://deep-learning-alchemy.github.io/). Enrolled students should treat the website as
 authoritative. Slide numbers are PDF pages.
 
@@ -69,6 +69,7 @@ yours is selected for a quiz, and more if it tricks many classmates (≈19:26).
   minutes; [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md)). It has the new format: each question restates the assignment setting it starts from and lists every change, an
   adjacent interval earns half the points, and three rationale fields per question (problem cited, what it showed with numbers, why it
   implies the answer) "can return 75% of missed points" (quiz paper, page 1; Quiz 2 review, slide 2).
+- **Second quiz results** (Lecture 5, slide 2, out of 140; not discussed in the recording). Random guessing averages 55.1. The 18 students without an assignment averaged 80.7. The 84 with one averaged 83.3 on exam marks alone and 107.6 with rationale credit.
 
 To prepare, run a broad range of experiments, understand them well enough to cite, and come to tutorials (≈22:30).
 

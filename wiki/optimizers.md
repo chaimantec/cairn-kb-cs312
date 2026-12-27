@@ -62,6 +62,11 @@ AdamW treats a weight matrix as a list of separate numbers. [Muon](muon.md) trea
 matrix multiplications, and steps in that direction, leaving parameters that are not matrices to AdamW (Lecture 4, slide 40, ≈54:10–54:55). In Moonshot AI's study it reached the same loss as AdamW with 0.519 times the
 FLOPs (Lecture 4, slide 43, ≈59:37). Learning rates may also need to differ between layers as a model gets wider; see [µP and width scaling](mup-and-width-scaling.md).
 
+## Second-order methods
+
+SGD, AdamW and Muon use gradients only. Newton's method also uses curvature, by multiplying the gradient by the inverse Hessian. Its safer relative, Gauss–Newton, reached a target loss in about 50 steps where AdamW needed over 3,000, but each step costs far
+more, which is why first-order methods are used in practice ([Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md#second-order-optimizers), slides 33–37, ≈28:33–33:58). See [the Hessian and curvature](hessian-and-curvature.md).
+
 ## Why not use the optimal algorithms of convex theory?
 
 **Different goal.** Theory measures how quickly the optimization error goes to zero. Learning needs a decent solution fast, because the finite sample
@@ -94,4 +99,4 @@ Claims that a new optimizer beats AdamW have often come down to an under-tuned A
 ## Related pages
 
 [Noisy quadratic model](noisy-quadratic-model.md) · [Momentum and preconditioning](momentum-and-preconditioning.md) ·
-[Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [Hyperball](hyperball.md) · [Muon](muon.md) · [µP and width scaling](mup-and-width-scaling.md)
+[Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [Hyperball](hyperball.md) · [Muon](muon.md) · [µP and width scaling](mup-and-width-scaling.md) · [The Hessian and curvature](hessian-and-curvature.md)

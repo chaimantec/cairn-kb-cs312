@@ -40,6 +40,10 @@ system** predicts what is seen: runs separate slowly until they are as different
 In practice this means that the *size* of a change to the seed or setup tells you little about how far apart two runs will end up. Each setting
 has its own inherent level of run-to-run variation (Lecture 2, ≈47:26).
 
+The runs differ in more than their loss: they end in different places. Averaging the weights of two default d8 runs with different seeds gives a loss of 7.795, against 2.94 for each
+([Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md#basins-when-can-you-average-two-models), slide 12, ≈7:51–8:38). Runs that share the start of training do not separate in this way; see
+[weight averaging and basins](weight-averaging-and-basins.md).
+
 ## The course's own numbers
 
 The [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) measured these for the default [d8 model](d8-model-organism.md):
@@ -59,7 +63,7 @@ The [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) measured the
 
 Full-batch gradient descent samples nothing, yet at a high learning rate its loss spikes irregularly (Lecture 2, slide 41, ≈48:11–48:58; shown again in
 Lecture 3, slide 31, ≈49:44). At a low rate the same network trains almost smoothly. Lecture 3 adds that a quadratic loss cannot do this, so it is
-one of the limits of the [noisy quadratic model](noisy-quadratic-model.md#limits). The explanation is left to later lectures.
+one of the limits of the [noisy quadratic model](noisy-quadratic-model.md#limits). Lecture 5 gives a picture of what happens, bouncing between the walls of a [river valley](river-valley.md), and leaves the details to Lecture 6, which is not yet here.
 
 ![Lecture 2, slide 41 — Slight spoilers: ‘stochastic’ behavior in deterministic training](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-41.jpg)
 
@@ -86,4 +90,4 @@ one of the limits of the [noisy quadratic model](noisy-quadratic-model.md#limits
 ## Related pages
 
 [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [Debugging training](debugging-training.md) · [Component ablations](component-ablations.md) ·
-[Noisy quadratic model](noisy-quadratic-model.md)
+[Noisy quadratic model](noisy-quadratic-model.md) · [Weight averaging and basins](weight-averaging-and-basins.md)

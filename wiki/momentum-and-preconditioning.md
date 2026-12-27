@@ -44,7 +44,8 @@ SGD and $p = 1$ is ideal (Lecture 3, slide 28, ≈45:48–47:23):
 
 $$\mathbb{E}[\mathcal{L}(\theta(t))] \le \sum_i \left(1 - \alpha h_i^{1-p}\right)^{2t} \mathbb{E}[\ell(\theta_i(0))] + \sum_i \frac{\alpha c_i h_i^{-p}}{2B(2 - \alpha h_i^{1-p})}$$
 
-A larger $p$ shrinks the first sum, so convergence is faster. It raises the second, because stretching a direction stretches its noise too.
+A larger $p$ shrinks the first sum, so convergence is faster. It raises the second, because stretching a direction stretches its noise too. At $p = 1$ this is Newton's method, whose cost and practical substitutes are on
+[the Hessian and curvature](hessian-and-curvature.md) (Lecture 5, slides 33–37).
 
 ## The shared conclusion
 
@@ -92,4 +93,4 @@ batch 8 and 0.25 at batch 256 (Quiz 2 review, slide 24), "a truly catastrophic n
 ## Related pages
 
 [Noisy quadratic model](noisy-quadratic-model.md) · [Optimizers](optimizers.md) · [Hyperparameter tuning](hyperparameter-tuning.md) ·
-[Muon](muon.md), a preconditioner that acts on whole matrices
+[The Hessian and curvature](hessian-and-curvature.md) · [Muon](muon.md), a preconditioner that acts on whole matrices

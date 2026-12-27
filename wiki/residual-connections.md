@@ -78,7 +78,8 @@ residuals" right (≈1:07:05). The averaged skip keeps its two weights summing t
 not, is what hurt. The lecture does not explain why doubling it was nearly harmless.
 
 Lecture 3 names residual connections among the changes adopted because they make the loss easier to optimize (Lecture 3, slide 13,
-≈18:01); see [optimizers](optimizers.md). Lecture 7 of the course covers signal propagation and residual connections; it is not yet in this knowledge base.
+≈18:01); see [optimizers](optimizers.md). Lecture 5 shows the loss surfaces of a network without and with skip connections (Li et al. 2018): the first is jagged, the second one smooth bowl
+([Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md#why-a-landscape-is-hard-to-picture), slide 4, ≈2:24). Lecture 7 of the course covers signal propagation and residual connections; it is not yet in this knowledge base.
 
 ## Related pages
 

@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do Lecture 4's deck and the papers and answer slides of Quizzes 1 and 2, checked on 2026-12-27), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4 and 5 and the papers and answer slides of Quizzes 1 and 2, checked on 2026-12-27), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -137,6 +137,41 @@ Deck: [lecture_04.pdf](https://deep-learning-alchemy.github.io/assets/slides/lec
 | 43, 44 | Liu et al. (Moonshot AI), "Muon is Scalable for LLM Training". |
 | 47 | Qi et al., "Delving into Muon and Beyond"; Shumaylov et al., "Muon is Not That Special". |
 | 2, 46 | No third-party content identified: the course's own charts. |
+
+### Lecture 5 — Loss Landscapes: Basins, River Valleys & Saddle Points
+
+Deck: [lecture_05.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_05.pdf). Rendered: 38 slides, in
+`raw/images/07-loss-landscapes-basins-river-valleys-saddle-points/`.
+
+| Slide | Third-party content (as identifiable from the slide or the lecture) |
+| --- | --- |
+| 4 | Li et al. (2018), "Visualizing the Loss Landscape of Neural Nets". |
+| 5 | Skorokhodov and Burtsev, "Loss Patterns of Neural Networks". |
+| 9 | A saddle-surface plot. Not credited. |
+| 14, 15, 47 | Wortsman, Ilharco et al. (2021), "Robust fine-tuning of zero-shot models". |
+| 16 | Dang et al. (2025), "Weight Ensembling Improves Reasoning in Language Models". |
+| 17–21 | Wortsman et al. (2022), "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time". |
+| 22 | Ilharco et al. (2022), "Editing Models with Task Arithmetic". |
+| 25, 26 | Ainsworth et al. (2022), "Git Re-Basin: Merging Models modulo Permutation Symmetries"; slide 25's neuron-permutation diagram is not separately credited. |
+| 27 | Lucas et al. (2021), "Analyzing Monotonic Linear Interpolation in Neural Network Loss Landscapes". |
+| 28 | Fort et al. (2020), "Deep learning versus kernel learning: an empirical study of loss landscape geometry and the time evolution of the Neural Tangent Kernel". |
+| 32 | Four surface plots. Not credited. |
+| 36 | Meterez et al. (2026), "A Defense of the Quadratic Model". |
+| 37 | Abreu et al. (2025), "The Potential of Second-Order Optimization for LLMs: A Study with Full Gauss-Newton". |
+| 41 | Formulas and an oscillation diagram. Not credited beyond the links to Polyak (1963, 1990). |
+| 43 | Xing et al. (2018), "A Walk with SGD". |
+| 44 | Hägele et al. (2024), "Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations". |
+| 45 | Wen et al. (2024), "Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective". |
+| 46 | The river-valley picture of the Quiz 1 review, slide 23 (Wen et al. 2024), with an averaging diagram added; the aerial photograph is not credited. |
+| 49 | Hu et al. (2024), "MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies". |
+| 50 | "WSqD: A Horizon-Free Learning Rate Schedule for Large Model Training". |
+| 54 | A video still signed "Andrew Ng", credited to "Hyperparameter Tuning, Regularization and Optimization, Coursera". |
+| 58 | A semicircle-law histogram. Not separately credited; the slide cites Bray and Dean (2006). |
+| 59 | Dauphin et al. (2014), "Identifying and attacking the saddle point problem in high-dimensional non-convex optimization". |
+| 60 | Baldi and Hornik (1989), "Neural Networks and Principal Component Analysis: Learning from Examples Without Local Minima", Figure 2. |
+| 61 | Jin et al. (2017), "How to Escape Saddle Points Efficiently". |
+| 63 | "Saddle-to-Saddle Dynamics in Deep Linear Networks: Small Initialization Training, Symmetry, and Sparsity", Figure 1. |
+| 2, 3, 7, 8, 12 | No third-party content identified: the course's own charts and diagrams. |
 
 ### Quiz 1 review — Basic Hyperparameter Tuning and Scaling Predictions
 

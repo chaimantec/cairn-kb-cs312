@@ -7,13 +7,13 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 6 of the 18 recordings in the catalog.** **Lectures 1, 2, 3 and 4** and the **reviews of Quiz 1 ("Basics") and Quiz 2 ("Optimization 1")** are here,
-> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 5–12, the
+> **Coverage: 7 of the 18 recordings in the catalog.** **Lectures 1, 2, 3, 4 and 5** and the **reviews of Quiz 1 ("Basics") and Quiz 2 ("Optimization 1")** are here,
+> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 6–12, the
 > other four quiz reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
-> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3 and 4 are the catalog's fourth and fifth videos**, and
-> their files start with `04-` and `05-`. The third and sixth videos are the reviews of the first and second quizzes, and their files start with `03-` and `06-`.
+> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4 and 5 are the catalog's fourth, fifth and seventh videos**, and
+> their files start with `04-`, `05-` and `07-`. The third and sixth videos are the reviews of the first and second quizzes, and their files start with `03-` and `06-`.
 
 ## How to read this knowledge base
 
@@ -25,17 +25,17 @@ generalization, and a final unit in a different setting. The course website is
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
-- Loss values are specific to the model and run shown. Many results in Lectures 2, 3 and 4 and the Quiz 1 review come from published papers
+- Loss values are specific to the model and run shown. Many results in Lectures 2, 3, 4 and 5 and the Quiz 1 review come from published papers
   with other models, not from the course's small default model. Values not printed on a
   chart were read by eye and are marked approximate.
 
 ### Images
 
-Lectures 1, 2, 3 and 4 have images: 22 of 64 slides, 38 of 57, 30 of 50 and 16 of 49. So do the quiz reviews: 29 of Quiz 1's 52 answer slides and 23 of Quiz 2's 36.
+Lectures 1, 2, 3, 4 and 5 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49 and 38 of 65. So do the quiz reviews: 29 of Quiz 1's 52 answer slides and 23 of Quiz 2's 36.
 Each is shown under its `## Slide N` heading in the slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md),
 [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md), [Quiz 1](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md),
 [3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md),
-[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md)), and in wiki passages that cite it.
+[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md)), and in wiki passages that cite it.
 No other lecture or quiz review has any.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame.
 
@@ -78,6 +78,11 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   Hyperball's best learning rate; momentum at batch 8 and 256; "almost-µP" and the readout; Hyperball across widths; and scaling learning rate
   or weight decay to batch 512. ([transcript](raw/transcripts/06-optimization-hyperparameter-invariants-quiz.md),
   [answer slides](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [quiz paper](raw/quizzes/06-hyperparameter-scaling-quiz.md))
+- [Lecture 5 — Loss Landscapes: Basins, River Valleys & Saddle Points](wiki/07-loss-landscapes-basins-river-valleys-saddle-points.md): three mental models of the loss.
+  When two models' weights can be averaged (fine-tunes yes, separate pre-training runs no), why training at a high learning rate oscillates and hides its progress until the rate
+  drops, and why bad local minima and saddle points are not a practical worry. Also a tutorial on the Hessian, Newton's method and Gauss–Newton, and the class's questions.
+  ([transcript](raw/transcripts/07-loss-landscapes-basins-river-valleys-saddle-points.md),
+  [slides](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md))
 
 ## Topic pages
 
@@ -103,7 +108,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 - [Training stochasticity](wiki/training-stochasticity.md): sources of randomness, why training behaves like a chaotic system, and how to
   tell whether two results really differ (standard errors, paired comparisons).
 - [Warmup and learning-rate schedules](wiki/warmup-and-schedules.md): what skipping warmup costs, the best warmup and how it moves the best
-  learning rate, how long a warmup-stable-decay schedule needs to decay, and why loss curves follow the schedule.
+  learning rate, how long a warmup-stable-decay schedule needs to decay, why loss curves follow the schedule, and rewarming and horizon-free schedules.
 - [Debugging training](wiki/debugging-training.md): a procedure, how to read loss curves, which internal statistics to log, which anomalies
   matter, and the Marin attention-gate example.
 
@@ -122,6 +127,15 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 - [µP and width scaling](wiki/mup-and-width-scaling.md): how to scale multipliers, initialization and per-layer learning rates with width; the constraints for Adam, a worked check
   of one table entry, the standard, NTK, µP and mean-field recipes, how well they transfer, and depth-µP, CompleteP and the readout on the course model.
 - [Muon](wiki/muon.md): the algorithm, its operator-norm motivation, Newton–Schulz iteration, results, patches for large runs, and why its success is not fully explained.
+
+**Loss landscapes**
+
+- [Weight averaging, ensembling and basins](wiki/weight-averaging-and-basins.md): when averaging two models' weights gives a better one, a table of where it works and fails, model soups,
+  task vectors, neuron matching, and how much shared training is needed.
+- [The river valley](wiki/river-valley.md): evidence that training oscillates, hidden progress, why loss drops when the learning rate decays, rewarming, averaging iterates, and estimating
+  the loss at many token budgets from one run.
+- [The Hessian and curvature](wiki/hessian-and-curvature.md): what its eigenvalues mean, Newton's method, the Gauss–Newton matrix, how many steps second-order methods need, and what real spectra look like.
+- [Critical points](wiki/critical-points.md): local minima and saddle points, why saddles outnumber minima in high dimensions, why gradient descent avoids them, and how far to trust the argument.
 
 **Experiments on the course's model**
 

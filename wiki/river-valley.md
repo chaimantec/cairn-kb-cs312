@@ -1,0 +1,76 @@
+# The river valley: why training oscillates
+
+At a high learning rate, training does not slide smoothly downhill. It bounces between the steep walls of a valley while drifting along the river at the bottom. This picture explains why loss curves plunge when the learning rate drops, and why averaging
+weights helps. Sources: [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md) and the [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md); slide numbers are PDF pages, and times without a source are from Lecture 5.
+
+## The picture
+
+Divide the directions of parameter space by their curvature, the eigenvalues of the [Hessian](hessian-and-curvature.md) (Lecture 5, slides 8 and 38, ≈4:44–6:17, ≈37:54):
+
+- **The valley** is the set of sharp directions. A large step overshoots the bottom and lands on the opposite wall.
+- **The river** is the set of flat directions. Progress there is steady, and it is the progress that matters.
+
+![Lecture 5, slide 8 — Loss landscape geometry](../raw/images/07-loss-landscapes-basins-river-valleys-saddle-points/slide-8.jpg)
+
+*Lecture 5, slide 8 — the green path bounces between the walls and moves downstream; the red one slides smoothly down a wall. Real training looks more like the green one. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_05.pdf)*
+
+It is a picture and not a measurement. Real spectra have millions of directions, and no single one is "the river". The few large eigenvalues are roughly valley-like and the many small ones roughly river-like (≈1:11:53–1:12:39).
+
+## Evidence that it oscillates
+
+In full-batch gradient descent, the cosine similarity of successive gradients falls from about 1 to about −0.9 within 25 iterations: each step nearly undoes the last. Yet the distance from the starting point keeps growing. SGD shows the same more faintly, because
+random noise hides it (Xing et al. 2018; Lecture 5, slide 43, ≈40:13–41:46).
+
+![Lecture 5, slide 43 — Averaging within a pre-training run](../raw/images/07-loss-landscapes-basins-river-valleys-saddle-points/slide-43.jpg)
+
+*Lecture 5, slide 43 — full-batch descent (left): successive gradients end up almost opposite (top), while the weights keep moving away from the start (bottom). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_05.pdf)*
+
+## The theory behind it
+
+For a quadratic with curvature $h$, gradient noise $c$, learning rate $\alpha$ and batch size $B$, the expected loss settles at a *steady-state risk* $\frac{\alpha c}{2B(2-\alpha h)}$, however long you train (Lecture 5, slide 40, ≈38:41; see the
+[noisy quadratic model](noisy-quadratic-model.md)). Polyak's two classical remedies are the two things people do in practice (Lecture 5, slide 41, ≈38:41–40:13):
+
+1. **Decay the learning rate.** The steady state shrinks with $\alpha$.
+2. **Average the iterates.** The average of points on both walls lies near the river. In theory the error then goes to zero even at a constant learning rate.
+
+![Lecture 5, slide 41 — Theoretical intuition for gradient descent](../raw/images/07-loss-landscapes-basins-river-valleys-saddle-points/slide-41.jpg)
+
+*Lecture 5, slide 41 — the average of iterates that jump across a bowl lies near its bottom. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_05.pdf)*
+
+A quadratic with one sharp and one flat direction *is* a river valley, so the two models agree. The loss drop at the end of a schedule does not favour one over the other (≈43:17–44:03).
+
+## Hidden progress and learning-rate schedules
+
+At a high learning rate the loss you measure is that of a point up on the wall. How far downstream you have come is **hidden** until the rate drops (Lecture 5, slide 44, ≈42:31). Hence:
+
+- A warmup-stable-decay run looks worse than a cosine run, and then catches up in its short decay (Lecture 5, slide 44). On the [d8 model](d8-model-organism.md), a decay over the last 20% comes within 0.02 of linear decay (Quiz 1 review, slide 20).
+- During the stable phase, checkpoints far apart can have almost the same loss, and still reach clearly different losses once each is cooled down (≈51:48).
+- **Rewarming should be nearly free.** Raise the rate again and you return to the walls and continue downstream. In Wen et al. (2024), one run with three decays roughly matches three separate cosine runs (Lecture 5, slide 45, ≈44:49).
+
+![Lecture 5, slide 45 — Implications for learning rate schedule](../raw/images/07-loss-landscapes-basins-river-valleys-saddle-points/slide-45.jpg)
+
+*Lecture 5, slide 45 — one learning-rate schedule with three decays (blue) reaches about the same loss as three separate cosine runs (stars). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_05.pdf)*
+
+## Estimating the loss at many token budgets
+
+A checkpoint from the middle of a run understates the model, so the naive way to plot loss against tokens is a separate run per budget. Three cheaper options (Lecture 5, slides 48–51, ≈47:55–51:02):
+
+| Option | How | Weakness |
+| --- | --- | --- |
+| Shared stable phase, short cooldowns (MiniCPM) | branch a brief decay at each budget | one peak learning rate for all budgets, though the best one falls with the horizon |
+| Horizon-free schedule (WSqD) | lower the stable rate as the inverse square root of the step, then decay | still needs a cooldown per budget |
+| Polyak averaging | average recent weights, no decay | the lecture reports no result |
+
+![Lecture 5, slide 50 — Case study: multiple token horizons](../raw/images/07-loss-landscapes-basins-river-valleys-saddle-points/slide-50.jpg)
+
+*Lecture 5, slide 50 — a flat stable phase (WSD) against one that shrinks as the inverse square root of the step (WSqD), which ends slightly lower at all four horizons. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_05.pdf)*
+
+## What the picture leaves open
+
+Why does the river get *deeper* while you bounce around at the top? A student asked, and Kotha deferred the answer to the next lecture (≈52:35–53:20). And averaging within a run does not capture everything that averaging can do: see
+[weight averaging and basins](weight-averaging-and-basins.md#averaging-along-one-run-is-a-different-effect).
+
+## Related pages
+
+[Warmup and learning-rate schedules](warmup-and-schedules.md) · [Noisy quadratic model](noisy-quadratic-model.md) · [The Hessian and curvature](hessian-and-curvature.md) ·
+[Weight averaging and basins](weight-averaging-and-basins.md) · [Debugging training](debugging-training.md)
