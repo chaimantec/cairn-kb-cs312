@@ -56,6 +56,21 @@ where $\tilde{h}_ t$ is the new content. A weighted average keeps the size of th
 Between 2015 and 2017, searches of up to 10,000 runs looked for something better and mostly came back to the LSTM and GRU (slides 19 and 20, ≈28:41–29:29). The forget gate and the output tanh are essential. Coupled gates and peephole connections make no difference. Starting the LSTM's forget gate with a bias of 1 makes it about as good as a GRU.
 And tuning matters more than design: a well-tuned LSTM beat newer cells, a lesson familiar from [hyperparameter tuning](hyperparameter-tuning.md).
 
+**Tested in the [Quiz 4 review](12-architecture-stability-depth-time-quiz.md#q6-changing-the-recurrent-update).** On the assignment's four-block
+models, tuned over the same learning rates, the GRU reaches 3.1813 and the plain tanh RNN 3.5160. Adding a residual in time,
+$h_t = h_{t-1} + c_t$, ruins it (5.4757), because the state grows with every step; normalizing the state repairs the gradients but still
+ends at 3.5565 (Quiz 4 review, slides 32 to 36). Replacing the GRU's learned write gate by one constant, tuned over 0 to 1, costs 0.1982:
+the learned gate's mean differs by layer, from 0.726 in layer 1 to 0.228 in layer 4, it varies with the input, and it is often close to 0
+or 1, so what matters is "its ability to turn on/off ... not just its average value" (Quiz 4 review, slides 38 to 40).
+
+![Slide 32 — Problem 6: Changing the recurrent update](../raw/images/12-architecture-stability-depth-time-quiz/slide-32.jpg)
+
+*Quiz 4 review, slide 32 — four recurrent updates at three learning rates: the GRU (purple) is best, the time residual (red) far worst. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/stability_answer_slides.pdf)*
+
+How much each model uses its context shows in the same review. Keeping only the last input instead of all 1,023 raises the final
+target's loss by about 6.2 for the transformer, 2.2 for the GRU and 1.9 for the tanh RNN, and the RNN's gradient on early hidden states
+decays to about $10^{-17}$ of its value at the last token (Quiz 4 review, slides 16 and 18).
+
 ## Why they were replaced
 
 - **Short memory in practice.** LSTM language models gain almost nothing from context beyond about 200 tokens (slide 21, ≈30:19), and larger ones flatten out in the same way, while transformers keep improving (slide 23, ≈34:59).

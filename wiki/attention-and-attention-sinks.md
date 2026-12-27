@@ -38,6 +38,10 @@ Three consequences:
 - **Massive activations.** A few coordinates of the first token reach values around 1,000 and swamp whatever later layers add. Its key therefore looks the same at every layer, which makes it easy to attend to (slide 33, ≈44:15–45:03).
 - **Many heads look idle.** In a translation model, 38 of 48 heads could be removed for 0.15 BLEU (slide 29, ≈41:11). Hashimoto reads much of this as heads doing no-ops (≈41:56). Other heads are vital, such as the *induction heads* that copy earlier patterns (slide 30).
 
+**Seen in a gradient.** In the [Quiz 4 review](12-architecture-stability-depth-time-quiz.md#q3-rnns-and-transformers-across-time), the transformer's
+gradient of the last target's loss with respect to each input is about ten times larger at the first position than elsewhere: "that's
+because there's an attention sink over there" (Quiz 4 review, slide 20, ≈13:14).
+
 ## The cause and the repairs
 
 It is the normalization. A softmax gives a sink, and so does a sigmoid divided by its sum. A sigmoid that is not normalized has almost none (18.2% and 30.2% against 0.4%), at nearly the same loss (slide 34, ≈45:50–47:21). The repairs all allow the total to be less than 1, or give it a harmless place to go (slide 35, ≈47:21–48:09):

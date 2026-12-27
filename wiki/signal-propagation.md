@@ -83,6 +83,15 @@ each step has an input that must not be lost, and nothing requires a sequence to
 
 Lecture 8 also widens the end-to-end Jacobian to one block for each pair of input and output positions, $M_{ts} = \partial y_t / \partial x_s$, which adds two questions to signal propagation: how inputs are mixed, and how many can be remembered (Lecture 8, slide 8, ≈8:32–10:49).
 
+**Measured in the [Quiz 4 review](12-architecture-stability-depth-time-quiz.md#q3-rnns-and-transformers-across-time).** On the assignment's four-block
+tanh RNN, the gradient of the last target's loss with respect to the first layer's hidden state falls exponentially with distance: at
+the first token it is about $10^{-17}$ of its value at the last. The GRU's falls far less, and the transformer's hardly at all, apart from
+a rise over the most recent tokens and a spike at the first position from the [attention sink](attention-and-attention-sinks.md). The
+gradient of the loss averaged over the sequence is flat for all three, since every position's own loss is part of it (Quiz 4 review,
+slides 18, 20 and 21, ≈12:29–14:00). Across depth, the same review finds that the stream grows about as fast in the RNN as in the
+transformer, 2.29 times against 1.95 times over four blocks, while a plain tanh RNN without residuals or MLPs stops growing after layer 2: the
+growth comes from the residual structure, not from attention (Quiz 4 review, slides 8 and 9, ≈3:56–4:43).
+
 ## How far to trust it
 
 - It is a theory of **initialization**. It says whether training can start, not how good the result is.

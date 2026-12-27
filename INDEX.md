@@ -7,13 +7,13 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 11 of the 18 recordings in the catalog.** **Lectures 1 to 8** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1") and Quiz 3 ("Optimization 2")** are here,
+> **Coverage: 12 of the 18 recordings in the catalog.** **Lectures 1 to 8** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1"), Quiz 3 ("Optimization 2") and Quiz 4 ("Architecture 1")** are here,
 > each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 9–12, the
-> other three quiz reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
+> other two quiz reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
 > **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4, 5, 6, 7 and 8 are the catalog's fourth, fifth, seventh, eighth, tenth and eleventh videos**, and
-> their files start with `04-`, `05-`, `07-`, `08-`, `10-` and `11-`. The third, sixth and ninth videos are the reviews of the first, second and third quizzes, and their files start with `03-`, `06-` and `09-`.
+> their files start with `04-`, `05-`, `07-`, `08-`, `10-` and `11-`. The third, sixth, ninth and twelfth videos are the reviews of the first, second, third and fourth quizzes, and their files start with `03-`, `06-`, `09-` and `12-`.
 > The ninth video's title calls its quiz "Quiz 2"; its slides, its paper and this knowledge base call it **Quiz 3** (Optimization 2).
 
 ## How to read this knowledge base
@@ -23,7 +23,8 @@ generalization, and a final unit in a different setting. The course website is
 - The **slide file** in `raw/slides/` has the full text of every slide, with figures described in prose. Prefer
   it for exact numbers, equations and code. The decks print no slide numbers, so slide N is PDF page N.
 - For the quiz reviews, the **quiz paper** itself is in `raw/quizzes/` as text, and its answer slides are the slide file. For Quiz 3
-  the course also published typeset **solutions** with tables of measured values; they are in the same quiz file.
+  the course also published typeset **solutions** with tables of measured values, and for Quiz 4 the site's interactive quiz page
+  gives an **answer key** with a short explanation of each answer; each is in the same quiz file.
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
@@ -33,11 +34,11 @@ generalization, and a final unit in a different setting. The course website is
 
 ### Images
 
-Lectures 1 to 8 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59 and 30 of 56. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36 and 27 of Quiz 3's 39.
+Lectures 1 to 8 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59 and 30 of 56. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36, 27 of Quiz 3's 39 and 26 of Quiz 4's 41.
 Each is shown under its `## Slide N` heading in the slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md),
 [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md), [Quiz 1](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md),
 [3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md),
-[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md)), and in wiki passages that cite it.
+[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md), [Quiz 4](raw/slides/12-architecture-stability-depth-time-quiz.md)), and in wiki passages that cite it.
 No other lecture or quiz review has any.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame. In Lecture 6, 24 slides are animations, and every image of them shows the last frame.
 
@@ -106,6 +107,13 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   the GRU, why attention replaced recurrence, attention sinks and their fixes, linear attention, Mamba-2 and the Gated DeltaNet, how much a fixed-size state can remember, hybrids such as Qwen3-Next, and the class's questions.
   ([transcript](raw/transcripts/11-time-mixing-lstms-attention-ssms.md),
   [slides](raw/slides/11-time-mixing-lstms-attention-ssms.md))
+- [Quiz 4 review — Architecture Stability Across Depth/Time Predictions](wiki/12-architecture-stability-depth-time-quiz.md): the six
+  questions of the Architecture 1 quiz ("Stability"), each with its measured answer and the reasoning behind it: matching no pre-norm,
+  post-norm and no residual to their activation and gradient sizes, whether a tanh RNN's stream grows like a transformer's and which of
+  them gains from pre-norm, post-norm and RoPE, how a transformer, a GRU and an RNN use context and how their gradients decay in time,
+  freezing the stream's size mid-run, one skip per block, the learned routing of attention residuals, residuals in time, and a GRU with a
+  fixed write gate. ([transcript](raw/transcripts/12-architecture-stability-depth-time-quiz.md),
+  [answer slides](raw/slides/12-architecture-stability-depth-time-quiz.md), [quiz paper and answer key](raw/quizzes/12-stability-quiz.md))
 
 ## Topic pages
 

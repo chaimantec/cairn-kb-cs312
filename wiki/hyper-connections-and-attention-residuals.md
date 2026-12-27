@@ -69,6 +69,18 @@ version with block size 4 gets 1.746. The size of the layers' outputs also stops
 - **The block version exists to save memory** during backpropagation, because fewer outputs have to be kept (Lecture 8, ≈2:23–3:08).
 - **It is in production:** he says that the large Kimi models use it (Lecture 8, ≈3:54).
 
+**Measured in the [Quiz 4 review](12-architecture-stability-depth-time-quiz.md#q5-residual-designs-across-depth)**, on the assignment's eight-block model with one
+router per sublayer (block size 1) at learning rate .006. The final read, just before the output head, spreads its weight over all 17
+sources but leans towards the later ones: 23.3% on the last attention output, 11.7% on the last MLP output and 7.6% on the embedding
+(Quiz 4 review, slide 29). Every later read does much the same, while the first MLP reads 94.4% from the embedding (slide 30). The slide's
+intuition is that "later layers already contain earlier layers" (slide 30), and Suhas Kotha adds that it is "not like exactly well
+established why this happened" (≈21:03). Asked what happens without a uniform start, he does not know (≈23:23); asked about a sink across
+depth, he thinks one could be added, or a QK-norm on the router's queries and keys (≈21:49).
+
+![Slide 30 — Problem 5: Residual design](../raw/images/12-architecture-stability-depth-time-quiz/slide-30.jpg)
+
+*Quiz 4 review, slide 30 — the learned routing of every read over all earlier outputs; the Final row, outlined in red, leans towards the last few sources. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/stability_answer_slides.pdf)*
+
 ## What they have in common
 
 Neither design ignores [signal propagation](signal-propagation.md). Hyper-connections start at the identity and are kept near it, and mHC builds the stability into the matrices. Attention residuals are the harder case for the theory. They are the lecture's reason for calling closeness to the identity a rule of thumb and not a law

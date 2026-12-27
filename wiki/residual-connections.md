@@ -22,6 +22,12 @@ with other components is on [component ablations](component-ablations.md).
 
 *Slide 61 — final loss against learning rate per variant; no prenorm (red) has points only at the two lowest rates. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_01.pdf)*
 
+**One skip per block is nearly enough.** In the [Quiz 4 review](12-architecture-stability-depth-time-quiz.md#q5-residual-designs-across-depth), a d8 model with a
+single skip around each whole block, $y = x + M(N_2(A(N_1(x))))$ in place of one skip around attention and one around the MLP, trains,
+and ends 0.0995 worse than the default when both are tuned (Quiz 4 review, slide 27). Each block is only two sublayers, so "maybe it is not
+catastrophic to train each two layer subnetwork without residuals" (slide 27): "just having one residual is actually enough to get you
+like most of the benefits of the residuals" (Quiz 4 review, ≈19:29).
+
 ## Scaling it or adding noise
 
 Kotha designed these runs to ask how sensitive training is to the exact value carried by the skip (≈57:03). Each
@@ -117,6 +123,15 @@ That does not mean you should train a shallow network. Pruning a trained network
 
 The LSTM of 1997 has a residual connection in time: a cell state passed from step to step by addition. It is older than the residual connection in depth (Lecture 8, slide 13, ≈17:01). There the clean path was not enough. The state grew until new inputs hardly counted, and a forget gate had to be added, exactly the kind of gate on the main path that
 hurts a ResNet. The reason is that a deep network can afford to ignore a layer, while a sequence model cannot afford to ignore an input (Lecture 8, slide 14, ≈18:34–20:53). See [recurrent networks](recurrent-networks.md).
+
+**A plain residual in time fails.** The [Quiz 4 review](12-architecture-stability-depth-time-quiz.md#q6-changing-the-recurrent-update) tests it on the
+assignment's tanh RNN: $h_t = h_{t-1} + c_t$ instead of $h_t = c_t$, with $c_t$ the tanh of the new input and the old state. The state's
+size then grows roughly in proportion to the position, to about 1,000 after 1,023 steps; the gradient reaches only the earliest positions;
+and the best final loss is 5.4757, against 3.5160 for the plain RNN. Normalizing the state after each addition repairs the gradients but
+still ends a little worse than the plain RNN, at 3.5565, while the GRU, whose write gate depends on the input, reaches 3.1813 (Quiz 4
+review, slides 32, 33 and 35). "If you were like a transformer person your entire life", you might add residuals everywhere, but "adding
+residual across time is a horrendous idea" (≈24:08): "you need to add the residual across time, but you also need to have the gate
+operation" (Quiz 4 review, ≈24:54).
 
 ## Related pages
 

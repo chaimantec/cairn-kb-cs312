@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7 and 8 and the papers and answer slides of Quizzes 1 and 2, and the paper, solutions and answer slides of Quiz 3, checked on 2026-12-27), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7 and 8 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -297,3 +297,17 @@ and not rendered.
 Not rendered, but transcribed or quoted in the slide file: slide 5 (the abstract and Table 2 of Altıntaş et al., "Disentangling Linear
 Mode Connectivity", arXiv 2312.09832), slide 11 (equation (18) of arXiv 2305.17212, credited on the slide to "Konsson et al") and slide 31
 (a paragraph of appendix D of Cohen et al.).
+
+### Quiz 4 review — Architecture Stability Across Depth/Time Predictions
+
+Deck: [stability_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/stability_answer_slides.pdf).
+Rendered: 26 slides, in `raw/images/12-architecture-stability-depth-time-quiz/`. The quiz paper,
+[stability_prediction_quiz.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/stability_prediction_quiz.pdf), and the answer
+key of the site's [interactive quiz page](https://deep-learning-alchemy.github.io/quiz-stability.html) are transcribed as text in
+`raw/quizzes/` and not rendered.
+
+| Slide | Third-party content (as identifiable from the slide or the review) |
+| --- | --- |
+| 4 | A drawing of a three-block residual network and its "unraveled view", not credited on the slide. Lecture 7's slide 15 shows the same kind of drawing beside the heading of Veit et al., "Residual Networks Behave Like Ensembles of Relatively Shallow Networks". |
+| 14 | A diagram of a recurrent network folded and unfolded in time, not credited on the slide; it does not appear to be the course's own. |
+| 3, 5, 8, 9, 11, 12, 15, 17, 18, 20, 21, 23–25, 27–30, 32, 33, 35, 38–40 | No third-party content identified: the course's own charts, from Assignment 4 and the quiz's key runs, and figures from its own quiz paper. |

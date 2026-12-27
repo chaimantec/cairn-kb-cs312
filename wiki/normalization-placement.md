@@ -52,6 +52,23 @@ In a ResNet the order of the parts in the branch matters even when the main path
 The [d8 model](d8-model-organism.md) is pre-norm. Without its prenorms it diverges at the default learning rate, but trains at one three times lower, to 3.0766 against 2.9267 (Lecture 1; see [component ablations](component-ablations.md)). Pre-norm also makes most weights scale-invariant, which is why weight decay acts through the
 [effective learning rate](weight-decay-and-effective-learning-rate.md) (Lecture 3). Assignment 4 has students measure gradients and layer importance for both placements. An instructor warns that the results may differ from the papers, which also disagree with each other (≈58:05–58:52).
 
+**Measured on trained models** ([Quiz 4 review](12-architecture-stability-depth-time-quiz.md#q1-norms-across-depth)). Across the eight blocks of the d8
+model, post-norm keeps the stream at RMS 1, while without pre-norm, $x + F(x)$, the stream grows from about 0.055 to 0.39, and without
+residual connections from about 0.23 to 440. For post-norm the gradients run the other way: they are smallest at the first blocks, because
+each norm rescales the gradient of everything before it, while without pre-norm the first blocks get the largest gradients (Quiz 4
+review, slides 3, 5 and 6, ≈2:24–3:11).
+
+**In a tanh RNN the norms matter much less.** The tanh already keeps every output between −1 and 1. On the assignment's four-block RNN,
+adding pre-norm makes the tuned loss 0.034 worse and swapping pre-norm for post-norm improves it by 0.004, while the same changes improve
+the transformer by 0.105 and make it 0.216 worse. Either norm still reduces how often the RNN's tanh saturates: without them, about half
+of the outputs of layers 3 and 4 sit at −1 and nearly all the rest at +1 (Quiz 4 review, slides 11 and 12, ≈6:17–7:03).
+
+**Freezing the stream's size.** Halfway through training, the size of the stream after each residual addition can be fixed at its
+current value at almost no cost: +0.0043 in final loss. Fixed at its size at initialization instead, the model does not train, ending at
+6.8746 against 2.9264 (Quiz 4 review, slides 23 and 25). And a norm can hurt where it is not needed: normalizing an RNN's state after a
+residual in time fixes its gradients but not its loss, and "you should add norms when they improve your training stability and try to
+get rid of them where you can otherwise" (Quiz 4 review, slide 36, ≈27:14).
+
 ## Where layer norm came from
 
 Layer norm was first proposed for recurrent networks, to control the size of what is added back into the state at each step (Lecture 8, slide 14, ≈20:07). For sequences it does not replace a gate. Pre-norm and post-norm treat every step alike, while a sequence model needs a control that depends on the data, so that an important input can be let in
