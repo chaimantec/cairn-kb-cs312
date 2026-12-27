@@ -7,13 +7,13 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 15 of the 18 recordings in the catalog.** **Lectures 1 to 10** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1"), Quiz 3 ("Optimization 2"), Quiz 4 ("Architecture 1") and Quiz 5 ("Architecture 2")** are here,
-> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 11 and 12, the
+> **Coverage: 16 of the 18 recordings in the catalog.** **Lectures 1 to 11** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1"), Quiz 3 ("Optimization 2"), Quiz 4 ("Architecture 1") and Quiz 5 ("Architecture 2")** are here,
+> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lecture 12, the
 > last quiz review, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
-> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4, 5, 6, 7, 8, 9 and 10 are the catalog's fourth, fifth, seventh, eighth, tenth, eleventh, thirteenth and fifteenth videos**, and
-> their files start with `04-`, `05-`, `07-`, `08-`, `10-`, `11-`, `13-` and `15-`. The third, sixth, ninth, twelfth and fourteenth videos are the reviews of the first five quizzes, and their files start with `03-`, `06-`, `09-`, `12-` and `14-`.
+> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4, 5, 6, 7, 8, 9, 10 and 11 are the catalog's fourth, fifth, seventh, eighth, tenth, eleventh, thirteenth, fifteenth and sixteenth videos**, and
+> their files start with `04-`, `05-`, `07-`, `08-`, `10-`, `11-`, `13-`, `15-` and `16-`. The third, sixth, ninth, twelfth and fourteenth videos are the reviews of the first five quizzes, and their files start with `03-`, `06-`, `09-`, `12-` and `14-`.
 > The ninth video's title calls its quiz "Quiz 2"; its slides, its paper and this knowledge base call it **Quiz 3** (Optimization 2).
 
 ## How to read this knowledge base
@@ -21,24 +21,24 @@ generalization, and a final unit in a different setting. The course website is
 - Start with the **wiki** pages below. They cite the slide ("slide N") or the time in the video (≈M:SS) for
   their claims, and link to each other.
 - The **slide file** in `raw/slides/` has the full text of every slide, with figures described in prose. Prefer
-  it for exact numbers, equations and code. The decks print no slide numbers, except Lecture 10's, which match the pages; either way slide N is PDF page N.
+  it for exact numbers, equations and code. The decks print no slide numbers, except those of Lectures 10 and 11, which match the pages; either way slide N is PDF page N.
 - For the quiz reviews, the **quiz paper** itself is in `raw/quizzes/` as text, and its answer slides are the slide file. For Quiz 3
   the course also published typeset **solutions** with tables of measured values, and for Quizzes 4 and 5 the site's interactive quiz
   page gives an **answer key** with a short explanation of each answer; each is in the same quiz file.
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
-- Loss values are specific to the model and run shown. Many results in Lectures 2 to 10 and the Quiz 1 and Quiz 5 reviews come from published papers
+- Loss values are specific to the model and run shown. Many results in Lectures 2 to 11 and the Quiz 1 and Quiz 5 reviews come from published papers
   with other models, not from the course's small default model. Values not printed on a
   chart were read by eye and are marked approximate.
 
 ### Images
 
-Lectures 1 to 10 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59, 30 of 56, 32 of 51 and 39 of 116. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36, 27 of Quiz 3's 39, 26 of Quiz 4's 41 and 25 of Quiz 5's 43.
+Lectures 1 to 11 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59, 30 of 56, 32 of 51, 39 of 116 and 30 of 104. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36, 27 of Quiz 3's 39, 26 of Quiz 4's 41 and 25 of Quiz 5's 43.
 Each is shown under its `## Slide N` heading in the slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md),
 [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md), [Quiz 1](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md),
 [3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md),
-[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md), [Quiz 4](raw/slides/12-architecture-stability-depth-time-quiz.md), [9](raw/slides/13-depth-vs-width-transformer-bottlenecks.md), [Quiz 5](raw/slides/14-depth-width-looped-transformers-moe-quiz.md), [10](raw/slides/15-regularization-fine-tuning-limited-data.md)), and in wiki passages that cite it.
+[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md), [Quiz 4](raw/slides/12-architecture-stability-depth-time-quiz.md), [9](raw/slides/13-depth-vs-width-transformer-bottlenecks.md), [Quiz 5](raw/slides/14-depth-width-looped-transformers-moe-quiz.md), [10](raw/slides/15-regularization-fine-tuning-limited-data.md), [11](raw/slides/16-compression-description-length-generalization.md)), and in wiki passages that cite it.
 No other lecture or quiz review has any.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame. In Lecture 6, 24 slides are animations, and every image of them shows the last frame.
 
@@ -133,6 +133,12 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   learning-rate hand-over, fine-tunability, catastrophic forgetting and replay, and out-of-distribution robustness; and the class's questions.
   ([transcript](raw/transcripts/15-regularization-fine-tuning-limited-data.md),
   [slides](raw/slides/15-regularization-fine-tuning-limited-data.md))
+- [Lecture 11 — Compression, Description Length & Generalization](wiki/16-compression-description-length-generalization.md): learning from limited data seen as compression.
+  A crash course in codes, entropy, cross-entropy, Kolmogorov complexity, Solomonoff induction and minimum description length; then what it suggests: for
+  architecture, more runtime at the same description (looping against mixture of experts, smaller vocabularies, pause tokens, chain of thought); for optimization, flat minima
+  (batch size, learning rate, SAM); for data, less filtering and more augmentation, mixup, invariances and what contrastive learning learns; and the class's questions.
+  ([transcript](raw/transcripts/16-compression-description-length-generalization.md),
+  [slides](raw/slides/16-compression-description-length-generalization.md))
 
 ## Topic pages
 
@@ -188,7 +194,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   where the threshold sits with momentum, small batches and RMSProp.
 - [Adaptive step sizes](wiki/adaptive-step-sizes.md): what RMSProp and Adam achieve by dividing by gradient size: effective sharpness, automatic step sizes, flatter regions, what their learning rate really does, and
   how RMSProp relates to second-order methods.
-- [Flat minima and SAM](wiki/flat-minima-and-sam.md): the evidence for and against flat minima generalizing better, sharpness-aware minimization, and why flat pre-training helps fine-tuning.
+- [Flat minima and SAM](wiki/flat-minima-and-sam.md): the evidence for and against flat minima generalizing better, the description-length argument, small against large batches, sharpness-aware minimization, and why flat pre-training helps fine-tuning.
 - [The Hessian and curvature](wiki/hessian-and-curvature.md): what its eigenvalues mean, Newton's method, the Gauss–Newton matrix, how many steps second-order methods need, and what real spectra look like.
 - [Critical points](wiki/critical-points.md): local minima and saddle points, why saddles outnumber minima in high dimensions, why gradient descent avoids them, and how far to trust the argument.
 
@@ -208,7 +214,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 - [Linear attention and state space models](wiki/linear-attention-and-state-space-models.md): attention at linear cost, its recurrent form, RetNet, Mamba-2, DeltaNet and Gated DeltaNet compared, long-context retrieval results, and hybrids.
 - [Memory capacity of sequence models](wiki/sequence-memory-capacity.md): vector, matrix and KV-cache states, signal against interference, how many key–value pairs fit, copying and recall tests (MQAR), and how such tests mislead.
 - [Depth versus width](wiki/depth-versus-width.md): should a network be deep or wide? The exponential advantage of depth in theory, the wide range of shapes that work equally well in language and vision models, seven shapes measured on the course's model (much deeper costs little, much wider costs a lot), the cost of looping shared layers, and practical advice.
-- [Mixture of experts](wiki/mixture-of-experts.md): more parameters at the same compute: how routing works, why training the router is hard, the load-balancing loss, and what more experts gain; on the course's model, frozen against learned and random routing, four balancing fixes, load and router confidence layer by layer, and experts against shared layers at fixed memory.
+- [Mixture of experts](wiki/mixture-of-experts.md): more parameters at the same compute: how routing works, why training the router is hard, the load-balancing loss, and what more experts gain; on the course's model, frozen against learned and random routing, four balancing fixes, load and router confidence layer by layer, and experts against shared layers at fixed memory; and why experts may suffer when data is repeated.
 - [Rank bottlenecks](wiki/rank-bottlenecks.md): the softmax bottleneck at the output, its effect on gradients and loss, the low rank of attention scores, and why the first matters more than the second; and three remedies for the first (Sigsoftmax, mixture of softmaxes, CPLM) measured on the course's model.
 
 **Expressivity**
@@ -218,8 +224,16 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 
 **Generalization**
 
+- [Information theory and compression](wiki/information-theory-and-compression.md): codes and prefix-free codes, why every code is a distribution, entropy, cross-entropy
+  and KL divergence, why the training loss counts bits, mutual information and the data processing inequality.
+- [Kolmogorov complexity and Solomonoff induction](wiki/kolmogorov-complexity-and-solomonoff-induction.md): the shortest program as a measure of simplicity, why it compresses
+  almost as well as a code built for the source, the universal distribution, and the ideal but uncomputable learner with a 1/n error rate.
+- [Minimum description length](wiki/minimum-description-length.md): loss plus the length of the model's description. Weight norm, parameter count, distinct parameters and
+  weight precision as stand-ins for it, runtime against description (looping, experts, vocabulary size), and why flat minima need fewer bits.
+- [Data filtering and augmentation](wiki/data-filtering-and-augmentation.md): when to stop filtering, with losses by model size and filter; augmentation, mixup and AutoAugment;
+  invariances in the data or in the architecture; and contrastive learning as a low-rank picture of the augmentation.
 - [Pre-training with limited data](wiki/data-constrained-pretraining.md): repeating data, regularized parameter scaling and its exponent-1 law, ensembles
-  (tuning for the ensemble, one seed is enough), composing recipes, how the gains scale with data, distillation and self-distillation, and dropout.
+  (tuning for the ensemble, one seed is enough), composing recipes, how the gains scale with data, distillation and self-distillation, dropout, and how looping, experts, vocabulary, batch size and filtering change when data repeats.
 - [Bias, variance and double descent](wiki/bias-variance-and-double-descent.md): the statistician's view in linear regression: implicit
   regularization by gradient descent, the bias–variance U, the second descent past the interpolation threshold, and ridge removing it.
 - [Fine-tuning](wiki/fine-tuning.md): why pre-train, in-context learning and fine-tuning as inference over capabilities, carrying data-efficiency

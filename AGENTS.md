@@ -128,6 +128,7 @@ printed slips, which slides were rendered and why) goes in
 | 13 Depth vs. width (course Lecture 9) | 32 of 51 pages | every slide with a chart or diagram of its own; equations and abstracts are transcribed; slides 25, 39 and 42 repeat other figures |
 | 14 Quiz 5 (Architecture 2) review | 25 of 43 pages | every answer slide with a chart or diagram of its own; pasted question text and tables are transcribed; slides 14-17 repeat 13's chart and 18 is 19 without the answer's additions |
 | 15 Limited data and fine-tuning (course Lecture 10) | 39 of 116 pages | every slide with a chart, diagram or photograph of its own, each build shown once at its last step; equations and tables (including slide 101's) are transcribed |
+| 16 Compression (course Lecture 11) | 30 of 104 pages | every slide with a chart or diagram of its own; equations and tables are transcribed; slides 45, 51, 56, 59, 67, 78 and 83 repeat figures of other recordings, and 6 and 87 are photographs of a person |
 
 ## Provenance
 

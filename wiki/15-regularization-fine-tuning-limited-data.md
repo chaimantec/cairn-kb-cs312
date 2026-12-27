@@ -89,7 +89,7 @@ The field's accumulated principles are five (slide 12, ≈4:46–7:04):
 4. **Conditioning on less related data**: fine-tuning and in-context learning.
 5. **Procuring more related data**: augmentation and filtering, generating as much data as possible.
 
-This lecture covers the first and the fourth; the next week takes the second, third and fifth (slide 13).
+This lecture covers the first and the fourth; [Lecture 11](16-compression-description-length-generalization.md) takes the second, third and fifth (slide 13).
 
 ![Slide 11 — Classical machine learning](../raw/images/15-regularization-fine-tuning-limited-data/slide-11.jpg)
 
@@ -588,7 +588,7 @@ line of ImageNet classifiers, and what matters is the diversity of the data more
 Treating a task as fine-tuning of a pre-trained model improves performance; care at the hand-over between stages adds more; forgetting
 can usually be mitigated; and pre-training can improve out-of-distribution performance in a way nothing else does (slide 115,
 ≈1:15:44–1:16:30). Next week revisits every choice in the stack for data efficiency rather than compute efficiency: optimizers
-(minimize sharpness?), architectures (minimize description length?) and data (keep it and make more?) (slide 116, ≈1:16:30).
+(minimize sharpness?), architectures (minimize description length?) and data (keep it and make more?) (slide 116, ≈1:16:30). [Lecture 11](16-compression-description-length-generalization.md) takes them up.
 
 ## Questions from the class
 

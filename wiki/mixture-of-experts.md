@@ -78,6 +78,16 @@ review, slide 38): looping costs about 0.02 per pass, while each doubling of the
 40). Tian et al. (2025) measure how much compute a dense model needs to match an MoE, and find the advantage growing as fewer experts are
 active per token (Quiz 5 review, slide 41). With better recipes the gap shrinks to under 0.005 but does not close (Quiz 5 review, slide 42).
 
+## When data is repeated
+
+All of the above is one-pass training. [Lecture 11](16-compression-description-length-generalization.md) looks at experts from the side of [description length](minimum-description-length.md): they lengthen the model's description at a fixed runtime, the opposite of looping (Lecture 11, slide 58, ≈36:40–37:27). That suggests they should do worse when data is scarce, and there is "(limited) evidence" for it.
+In Jha et al. (2026), with compute and active parameters matched, sparser models win when data is seen a few times, but overfit sooner: at 32 repetitions the sparsest model measured has a loss near 7.0, against about 5.3 for the dense one. With dropout of 0.4, sparser models stay ahead at every repetition rate (Lecture 11, slide 60). Kotha doubts how much that
+second result means, because dropout seems to hurt the dense model too (Lecture 11, ≈38:13).
+
+![Lecture 11, slide 60 — Mixture of Experts](../raw/images/16-compression-description-length-generalization/slide-60.jpg)
+
+*Lecture 11, slide 60 — loss against how often the data is repeated: without dropout (left) the sparser models (green) blow up at 32 repetitions; with it (right) they do not. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf)*
+
 ## Related pages
 
-[Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md) · [Depth versus width](depth-versus-width.md) · [Scaling laws](scaling-laws.md) · [Rank bottlenecks](rank-bottlenecks.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md), tested on an MoE model · [The d8 model](d8-model-organism.md), which is dense
+[Lecture 11](16-compression-description-length-generalization.md) · [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md) · [Depth versus width](depth-versus-width.md) · [Scaling laws](scaling-laws.md) · [Rank bottlenecks](rank-bottlenecks.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md), tested on an MoE model · [The d8 model](d8-model-organism.md), which is dense

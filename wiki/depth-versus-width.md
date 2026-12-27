@@ -63,6 +63,9 @@ trained with (Quiz 5 review, slide 6), and a looped model can be grown into a de
 gap (Quiz 5 review, slide 9). Spending the saved parameters on experts does not make up the loss (Quiz 5 review, slide 38); see
 [mixture of experts](mixture-of-experts.md#on-the-courses-model).
 
+That holds for one pass over the data. When data is repeated, looping can win: in Chen et al. (2026) the unlooped model overfits first, the best loop count grows with compute, and looping reaches a loss of about 3.40 with 2.2 times less compute (Lecture 11, slide 57, ≈35:54–36:40). [Lecture 11](16-compression-description-length-generalization.md) explains it as more runtime at the same
+[description length](minimum-description-length.md).
+
 ## Why the two disagree
 
 The deep networks in the proofs are extremely fragile. Any noise is doubled at every fold, so the sawtooth is lost unless the parameters are exact to about one part in $2^k$ (slide 26, ≈32:35–33:21). Real networks have far simpler functions, whose complexity grows with the number of neurons and not with depth. [Realized expressivity](realized-expressivity.md) tells that story.
@@ -72,4 +75,4 @@ Depth has a second practical cost that this lecture does not repeat: very deep n
 
 ## Related pages
 
-[Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md) · [Realized expressivity](realized-expressivity.md) · [Mixture of experts](mixture-of-experts.md) · [Rank bottlenecks](rank-bottlenecks.md) · [Scaling laws](scaling-laws.md) · [Residual connections](residual-connections.md) · [Signal propagation](signal-propagation.md) · [µP and width scaling](mup-and-width-scaling.md)
+[Lecture 11](16-compression-description-length-generalization.md) · [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md) · [Realized expressivity](realized-expressivity.md) · [Mixture of experts](mixture-of-experts.md) · [Rank bottlenecks](rank-bottlenecks.md) · [Scaling laws](scaling-laws.md) · [Residual connections](residual-connections.md) · [Signal propagation](signal-propagation.md) · [µP and width scaling](mup-and-width-scaling.md)

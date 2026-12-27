@@ -102,7 +102,7 @@ Lecture 9's reminders give Assignment 5 (capacity) as due on November 10 at 1pm,
 The last slide of the [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md) announces the Generalization assignment, released that night and due at the next quiz on Thursday, November 19, and after it "our (final) Exotic assignment, which is currently planned to be RL" (Quiz 5 review, slide 43; not presented in the recording).
 [Lecture 10](15-regularization-fine-tuning-limited-data.md) describes that Generalization assignment: it trains the course's 30M-parameter
 model on 30M tokens of DNA instead of 600M tokens of text, and asks how weight decay, learning rate and loss relate when data is repeated,
-whether Hyperball works there, and how dropout compares with ensembling (Lecture 10, slides 28, 45 and 53, ≈23:15, ≈29:23, ≈36:21).
+whether Hyperball works there, and how dropout compares with ensembling (Lecture 10, slides 28, 45 and 53, ≈23:15, ≈29:23, ≈36:21). [Lecture 11](16-compression-description-length-generalization.md) adds looping, mixtures of experts and learning-rate schedules, re-tested for data efficiency (Lecture 11, slides 61 and 78, ≈38:13, ≈54:23).
 
 ## Compute
 

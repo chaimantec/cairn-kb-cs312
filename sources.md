@@ -32,7 +32,7 @@ reveals the answer key with a short explanation of each answer; only the keys of
 | Thu 11/5 | Lecture 9: Architecture 2 (depth vs. width, realized expressivity, transformer bottlenecks) | [13](https://www.youtube.com/watch?v=yKqgZnT3OSk) | [slides](https://deep-learning-alchemy.github.io/assets/slides/lecture_09.pdf) | [wiki](wiki/13-depth-vs-width-transformer-bottlenecks.md), [slide text](raw/slides/13-depth-vs-width-transformer-bottlenecks.md), [transcript](raw/transcripts/13-depth-vs-width-transformer-bottlenecks.md) |
 | Tue 11/10 | Quiz: Architecture 2 | [14](https://www.youtube.com/watch?v=EtQ5aZvzEew) | [quiz](https://deep-learning-alchemy.github.io/assets/quizzes/capacity_prediction_quiz.pdf), [answer slides](https://deep-learning-alchemy.github.io/assets/quizzes/capacity_answer_slides.pdf), [interactive quiz](https://deep-learning-alchemy.github.io/quiz-capacity.html) | [wiki](wiki/14-depth-width-looped-transformers-moe-quiz.md), [answer slides](raw/slides/14-depth-width-looped-transformers-moe-quiz.md), [quiz paper and answer key](raw/quizzes/14-capacity-quiz.md), [transcript](raw/transcripts/14-depth-width-looped-transformers-moe-quiz.md) |
 | Thu 11/12 | Lecture 10: Generalization | [15](https://www.youtube.com/watch?v=cCh44Igvlro) | [slides](https://deep-learning-alchemy.github.io/assets/slides/lecture_10.pdf) | [wiki](wiki/15-regularization-fine-tuning-limited-data.md), [slide text](raw/slides/15-regularization-fine-tuning-limited-data.md), [transcript](raw/transcripts/15-regularization-fine-tuning-limited-data.md) |
-| Tue 11/17 | Lecture 11: Generalization | [16](https://www.youtube.com/watch?v=OonbF37KGXA) | [slides](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf) | link only |
+| Tue 11/17 | Lecture 11: Generalization | [16](https://www.youtube.com/watch?v=OonbF37KGXA) | [slides](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf) | [wiki](wiki/16-compression-description-length-generalization.md), [slide text](raw/slides/16-compression-description-length-generalization.md), [transcript](raw/transcripts/16-compression-description-length-generalization.md) |
 | Thu 11/19 | Quiz: Generalization | [17](https://www.youtube.com/watch?v=PNyhoHuoVSo) | [quiz](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_prediction_quiz.pdf), [answer slides](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_answer_slides.pdf), [interactive quiz](https://deep-learning-alchemy.github.io/quiz-generalization.html) | link only |
 | Tue 12/1 | Lecture 12: Exotic (the video's title: reinforcement learning, deep policy gradients) | [18](https://www.youtube.com/watch?v=k-8TGrhPOWY) | [slides](https://deep-learning-alchemy.github.io/assets/slides/lecture_12.pdf) | link only |
 | Thu 12/3 | Quiz: Exotic | none in the catalog | [answer slides](https://deep-learning-alchemy.github.io/assets/quizzes/reinforcement_learning_answer_slides.pdf) | link only |
@@ -53,7 +53,7 @@ All link only.
 
 ## Readings the schedule lists
 
-All link only, as the site gives them. Lecture 1 has none.
+All link only, as the site gives them. Lectures 1 and 11 have none.
 
 | Session | Readings |
 | --- | --- |

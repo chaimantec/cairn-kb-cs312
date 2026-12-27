@@ -12,7 +12,8 @@ Other Cairn knowledge bases that bear on CS312. Each entry gives the repo URL to
 - **MIT 6.7960 — Deep Learning** (Phillip Isola, Sara Beery and Jeremy Bernstein, Fall 2024).
   KB: `https://github.com/chaimantec/cairn-kb-mit-6-7960` — pass this as `kb` to `kb_read` / `kb_list`.
   A more theoretical treatment of the same questions, including a lecture on scaling rules for optimization, close to Lecture 4's subject, and
-  a topic page on normalization layers, a subject of Lecture 7. All 24 of its lectures are covered. Start at
+  a topic page on normalization layers, a subject of Lecture 7, and
+  a fuller treatment of contrastive learning and of augmentation against invariant architectures, which Lecture 11 covers briefly. All 24 of its lectures are covered. Start at
   [INDEX](https://raw.githubusercontent.com/chaimantec/cairn-kb-mit-6-7960/main/INDEX.md).
 - **CS224N — Natural Language Processing with Deep Learning** (Stanford, Christopher Manning, Spring 2024).
   KB: `https://github.com/chaimantec/cairn-kb-cs224n` — pass this as `kb` to `kb_read` / `kb_list`.

@@ -135,8 +135,9 @@ gave a much sharper model, 11.5 against 6.0 and 3.0 (Quiz 3 review, slide 36); s
   as models grow (Lecture 10, slides 37–39). Whether that is regularization or the effective-learning-rate effect above, Kotha does not
   know; the generalization assignment asks it (Lecture 10, slide 45, ≈28:37–30:09). See
   [pre-training with limited data](data-constrained-pretraining.md).
+- Weight decay also has a compression reading: the squared norm is the cost of encoding the weights with a Gaussian of fixed width, so loss plus weight decay is a crude [description length](minimum-description-length.md) (Van Camp and Hinton 1993; Lecture 11, slide 48, ≈31:16–32:03).
 
 ## Related pages
 
-[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) · [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) · [Hyperball](hyperball.md) · [Optimizers](optimizers.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Debugging training](debugging-training.md) ·
+[Lecture 11](16-compression-description-length-generalization.md) · [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) · [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) · [Hyperball](hyperball.md) · [Optimizers](optimizers.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Debugging training](debugging-training.md) ·
 [Muon](muon.md#what-large-runs-add), which also needs weight decay at scale

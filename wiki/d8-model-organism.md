@@ -102,7 +102,7 @@ The default 1% warmup turned out to be shorter than the best for this model, abo
 The text is DCLM, curated from web crawls (Lecture 1, slide 47, ≈47:09). The figure reproduced there shows how much curation that is:
 only 1.4% of the original documents survive into DCLM-Baseline, after heuristic cleaning (19.9% left),
 deduplication (13.7% left) and a model-based filter. For the course the text is encoded with 4096 tokens,
-concatenated and cut into 1024-token sequences. Assignments almost never change the data (≈47:56). The exception is the generalization assignment, which trains on 30M tokens of DNA ([Lecture 10](15-regularization-fine-tuning-limited-data.md), ≈22:29–23:15).
+concatenated and cut into 1024-token sequences. Assignments almost never change the data (≈47:56). The exception is the generalization assignment, which trains on 30M tokens of DNA ([Lecture 10](15-regularization-fine-tuning-limited-data.md), ≈22:29–23:15). Whether such heavy filtering is right when data is scarce is a subject of [Lecture 11](16-compression-description-length-generalization.md); see [data filtering and augmentation](data-filtering-and-augmentation.md).
 
 ![Slide 47 — Default data (fixed)](../raw/images/01-intro-deep-learning-by-prediction/slide-47.jpg)
 

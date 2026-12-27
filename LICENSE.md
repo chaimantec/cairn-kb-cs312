@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7, 8 and 9 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27, and of Quiz 5 and the deck of Lecture 10, checked on 2026-12-28), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7, 8 and 9 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27, and of Quiz 5 and the decks of Lectures 10 and 11, checked on 2026-12-28), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -308,6 +308,34 @@ Deck: [lecture_10.pdf](https://deep-learning-alchemy.github.io/assets/slides/lec
 | 22, 45, 103–105 | No third-party image identified: the course's own charts and diagrams. |
 
 Not rendered, but transcribed in the slide file: slide 17 (a proposition and proof, not credited), slide 101 (a results table of Kim et al. 2025, with the Meta logo) and slide 7 (stock icons).
+
+### Lecture 11 — Compression, Description Length & Generalization
+
+Deck: [lecture_11.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf). Rendered: 30 slides, in
+`raw/images/16-compression-description-length-generalization/`.
+
+| Slide | Third-party content (as identifiable from the slide or the lecture) |
+| --- | --- |
+| 57 | Two charts from Chen et al. (2026), arXiv 2609.19107. |
+| 60 | Figure 1 of Jha et al. (2026), arXiv 2609.11917. |
+| 63 | Charts from a blog post by Chai (2026), linked on the slide. |
+| 64 | A diagram and a bar chart from Goyal et al. (2024), arXiv 2310.02226. |
+| 65 | The Quiet-STaR diagram of Zelikman et al. (2024), arXiv 2403.09629. |
+| 69 | Figures 1 and 2 of Hochreiter and Schmidhuber (1997). |
+| 71 | Two crops of a sketch from Keskar et al. (2016), shown whole on slide 67. |
+| 72 | A quantization illustration. Not credited on the slide. |
+| 76 | Figure 2 of Keskar et al. (2016), arXiv 1609.04836. |
+| 77 | A chart from Marek et al. (2025), arXiv 2507.07101, and one cited as "Min, 2026" without a link. |
+| 84 | Figure 2 of Goyal et al. (2025), arXiv 2404.07177, and Figure 1 of Mohri et al. (2026), arXiv 2605.19407. |
+| 88 | An augmentation chart and a chart titled "Quality Self-Improvement". Neither is credited on the slide. |
+| 89 | Photographs of a red panda and a koala, on a slide citing Zhang et al. (2018). Their source is not given. |
+| 90 | An AutoAugment diagram and example images, on a slide citing Cubuk et al. (2018), arXiv 1805.09501. |
+| 92 | Charts from Ngo et al. (2025), arXiv 2510.09768, and a message-passing diagram, not separately credited. |
+| 93 | Figure 1 of Tai et al. (2019), arXiv 1901.11399. |
+| 98, 101 | Equations pasted from HaoChen et al., arXiv 2106.04156. |
+| 10, 26, 34, 53, 55, 58, 62, 70, 73, 75, 95, 99 | No third-party image identified: the course's own diagrams. |
+
+Not rendered, but transcribed or described in the slide file: slide 6 (a screenshot of a Simons Institute video), slide 48 (a paragraph of Van Camp and Hinton 1993), slide 68 (values from Jiang et al. 2019) and slide 79 (two tables from the SAM paper).
 
 ### Quiz 1 review — Basic Hyperparameter Tuning and Scaling Predictions
 

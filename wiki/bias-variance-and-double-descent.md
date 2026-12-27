@@ -62,7 +62,7 @@ monotonically in $p$; too strong a penalty ($\lambda = 100$) is worse everywhere
 
 ## The two lessons for deep learning
 
-For real data the right complexity measure is unknown (slide 25, ≈20:56–21:43). Still:
+For real data the right complexity measure is unknown (slide 25, ≈20:56–21:43). [Lecture 11](16-compression-description-length-generalization.md) proposes one, the [description length](minimum-description-length.md) of the function. Still:
 
 1. Training may have an inductive bias that minimizes the right kind of complexity and improves generalization.
 2. Look for explicit regularizers that improve both the loss and the cleanness of scaling.
@@ -72,5 +72,5 @@ power law; see [pre-training with limited data](data-constrained-pretraining.md)
 
 ## Related pages
 
-[Lecture 10](15-regularization-fine-tuning-limited-data.md) · [Pre-training with limited data](data-constrained-pretraining.md) ·
+[Lecture 11](16-compression-description-length-generalization.md) · [Lecture 10](15-regularization-fine-tuning-limited-data.md) · [Pre-training with limited data](data-constrained-pretraining.md) ·
 [Realized expressivity](realized-expressivity.md), on the simplicity bias of trained networks · [Flat minima and SAM](flat-minima-and-sam.md)

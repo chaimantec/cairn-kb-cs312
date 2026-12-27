@@ -1,8 +1,8 @@
 # Flat minima, generalization and sharpness-aware minimization
 
-Do models in flat regions of the loss generalize better? The idea is old, the evidence is mixed, and it has still led to a useful optimizer. Source: [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), slides 58–70, ≈56:58–1:10:52; slide numbers are PDF pages. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) adds measurements on the course's model, always labelled "Quiz 3 review"; other slides and times are Lecture 6's.
+Do models in flat regions of the loss generalize better? The idea is old, the evidence is mixed, and it has still led to a useful optimizer. Source: [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), slides 58–70, ≈56:58–1:10:52; slide numbers are PDF pages. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) adds measurements on the course's model, always labelled "Quiz 3 review", and Lecture 11 is named where it is the source; other slides and times are Lecture 6's.
 
-## Two reasons to want low sharpness
+## Three reasons to want low sharpness
 
 *Sharpness* is the largest eigenvalue of the [Hessian](hessian-and-curvature.md).
 
@@ -12,6 +12,12 @@ Do models in flat regions of the loss generalize better? The idea is old, the ev
 ![Lecture 6, slide 60 — Generalization](../raw/images/08-sharpness-edge-of-stability-flat-minima/slide-60.jpg)
 
 *Lecture 6, slide 60 — the same shift between training (black) and test (red dashed) loss costs little at the wide minimum and much at the narrow one. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pdf)*
+
+- **Description length.** [Lecture 11](16-compression-description-length-generalization.md) adds the original argument for flat minima (Hochreiter and Schmidhuber 1997): a weight in a wide valley can be specified with fewer bits, so a flat solution has a shorter description, and by the [minimum description length](minimum-description-length.md) principle it should generalize better (Lecture 11, slides 69–73, ≈47:25–51:14).
+
+![Lecture 11, slide 73 — Motivating sharpness - MDL](../raw/images/16-compression-description-length-generalization/slide-73.png)
+
+*Lecture 11, slide 73 — at every tolerated error the flat minimum (cyan) needs a shorter description than the sharp one (purple). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf)*
 
 ## The evidence
 
@@ -33,7 +39,12 @@ Weight decay on the head but not the gains pushes the model along that symmetry:
 
 ## Getting low sharpness
 
-**Indirectly**: a high learning rate, since sharpness settles near $2/\eta$, or a small batch (Lecture 6, slide 64, ≈1:01:36–1:02:23).
+**Indirectly**: a high learning rate, since sharpness settles near $2/\eta$, or a small batch (Lecture 6, slide 64, ≈1:01:36–1:02:23). Small batches do generalize better in the studies [Lecture 11](16-compression-description-length-generalization.md) shows. In Keskar et al. (2016), large batches nearly catch up on training accuracy but stay about 3 to 4 points behind on test accuracy (Lecture 11, slide 76, ≈51:59–52:45).
+In one-pass language-model training, loss is lowest at batch size 1 for all four optimizers tested. With repeated data there is an optimum, 64 sequences in one study, though Adam's $\beta_2$ has to be re-tuned with the batch size (Lecture 11, slide 77, ≈52:45–53:32). Learning-rate schedules that do not decay are a further way to stay flat, left to the assignment (Lecture 11, slide 78).
+
+![Lecture 11, slide 76 — Batch size empirics](../raw/images/16-compression-description-length-generalization/slide-76.jpg)
+
+*Lecture 11, slide 76 — small (blue) against large (red) batches: training accuracy (dashed) converges, test accuracy (solid) does not. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf)*
 
 **Directly**: *sharpness-aware minimization* (SAM, Foret et al. 2020) minimizes the worst loss within a distance $\rho$ of the weights (Lecture 6, slide 65, ≈1:02:23–1:03:08):
 
@@ -65,8 +76,8 @@ The practical lesson is that pre-training loss does not tell you everything abou
 
 ## How far to trust it
 
-Kotha calls sharpness probably one of the softest mental models in the course, and warns that obeying it like a theorem will lead you badly wrong (≈1:08:32–1:09:18). It is best used as a source of ideas to test.
+Kotha calls sharpness probably one of the softest mental models in the course, and warns that obeying it like a theorem will lead you badly wrong (≈1:08:32–1:09:18). It is best used as a source of ideas to test. He repeats the warning in Lecture 11: sharpness is "not the end all, be all" (Lecture 11, slide 80, ≈56:06).
 
 ## Related pages
 
-[Realized expressivity](realized-expressivity.md) · [Edge of stability](edge-of-stability.md) · [Adaptive step sizes](adaptive-step-sizes.md) · [The Hessian and curvature](hessian-and-curvature.md) · [Weight averaging and basins](weight-averaging-and-basins.md) · [Critical points](critical-points.md)
+[Lecture 11](16-compression-description-length-generalization.md) · [Minimum description length](minimum-description-length.md) · [Realized expressivity](realized-expressivity.md) · [Edge of stability](edge-of-stability.md) · [Adaptive step sizes](adaptive-step-sizes.md) · [The Hessian and curvature](hessian-and-curvature.md) · [Weight averaging and basins](weight-averaging-and-basins.md) · [Critical points](critical-points.md)

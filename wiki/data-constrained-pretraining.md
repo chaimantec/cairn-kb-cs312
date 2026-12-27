@@ -2,7 +2,7 @@
 
 What should you do when the data is fixed and compute is not? Until the generalization unit, the course trained on unlimited fresh
 data, where every sample is new, training loss equals test loss and overfitting cannot happen. This page collects what
-[Lecture 10](15-regularization-fine-tuning-limited-data.md) shows about the opposite regime. Slide numbers and times are Lecture 10's,
+[Lecture 10](15-regularization-fine-tuning-limited-data.md) shows about the opposite regime, with one section from [Lecture 11](16-compression-description-length-generalization.md). Slide numbers and times are Lecture 10's unless Lecture 11 is named,
 and slide N is PDF page N. The results are from *Pre-training under infinite compute*, of which Suhas Kotha is an author, and its follow-ups, on
 language models of 150M to 1.4B parameters trained on about 200M tokens of DCLM text, not on the course's
 [d8 model](d8-model-organism.md). Its numbers are specific to that setting.
@@ -96,6 +96,28 @@ real to three parts synthetic (slide 78, ≈42:42–43:28, ≈49:38).
 Dropout zeroes a random fraction of activations at each step, an old attempt to get an ensemble's benefit from one run (slide 53,
 ≈35:34–36:21). The assignment compares it with ensembling, and the composition test above tells whether the two are the same benefit.
 
+## Architecture, optimizer and data, revisited
+
+[Lecture 11](16-compression-description-length-generalization.md) asks which other choices change when data, not compute, is the limit. It reasons from [description length](minimum-description-length.md); the slide numbers in this section are Lecture 11's.
+
+| Choice | One pass over fresh data | Data repeated many times | Source |
+| --- | --- | --- | --- |
+| Looping a layer | hurts | can beat unique layers at high compute, by 2.2 times in compute at equal loss | slides 56–57 |
+| [Mixture of experts](mixture-of-experts.md) | helps | sparser models overfit sooner; strong dropout may prevent it | slides 59–60 |
+| Vocabulary size | large (128K) is best | 32K beats 128K beyond about 8 passes | slide 63 |
+| Batch size | smallest is best | an optimum, at 64 sequences for a 153M model | slide 77 |
+| [Data filtering](data-filtering-and-augmentation.md) | keep the best | keep everything, for models of 330M or more | slide 84 |
+
+![Lecture 11, slide 57 — Looping](../raw/images/16-compression-description-length-generalization/slide-57.jpg)
+
+*Lecture 11, slide 57 — repeated data: one loop (black, top) turns back up while higher loop counts keep falling. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf)*
+
+![Lecture 11, slide 77 — Batch size empirics](../raw/images/16-compression-description-length-generalization/slide-77.jpg)
+
+*Lecture 11, slide 77 — batch size in one pass (left, four optimizers) and with repeated data (right), where the best batch is 64. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf)*
+
+These are single studies, some of them weak by Kotha's own account (Lecture 11, ≈38:13–39:45), and the assignment re-tests looping, experts and learning-rate schedules on the course's setting (Lecture 11, slides 61 and 78).
+
 ## Does lower loss mean a better model?
 
 In this setting, the recipes' order on validation loss largely matches their order on average error over ARC Easy, PiQA and SciQ
@@ -106,10 +128,10 @@ members do a little better on benchmarks than their losses suggest (≈54:13–5
 
 "A lot of the algorithms we developed for compute-efficient training may need to be reworked for the data-efficient setting" (slide
 90). Lecture 10 ends by listing what the next week revisits: optimizers (sharpness), architectures (description length) and data
-(slide 116).
+(slide 116). [Lecture 11](16-compression-description-length-generalization.md) does so; see above.
 
 ## Related pages
 
-[Lecture 10](15-regularization-fine-tuning-limited-data.md) · [Bias, variance and double descent](bias-variance-and-double-descent.md), the statistics behind it ·
+[Lecture 11](16-compression-description-length-generalization.md) · [Minimum description length](minimum-description-length.md) · [Data filtering and augmentation](data-filtering-and-augmentation.md) · [Lecture 10](15-regularization-fine-tuning-limited-data.md) · [Bias, variance and double descent](bias-variance-and-double-descent.md), the statistics behind it ·
 [Fine-tuning](fine-tuning.md) · [Scaling laws](scaling-laws.md) · [Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) ·
 [Training stochasticity](training-stochasticity.md) · [Weight averaging and basins](weight-averaging-and-basins.md) · [Hyperparameter tuning](hyperparameter-tuning.md)
