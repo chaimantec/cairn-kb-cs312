@@ -1,7 +1,7 @@
 # Optimizers for deep learning: SGD to AdamW and Muon
 
 What the parts of an optimizer do, how AdamW combines them, and why deep learning's optimizers differ from those of
-classical theory. Sources: [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), [Lecture 4](05-mup-muon-scaling-optimizers.md) for Muon, and [Lecture 1](01-intro-deep-learning-by-prediction.md)
+classical theory. Sources: [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), [Lecture 4](05-mup-muon-scaling-optimizers.md) for Muon, [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md) for what adaptivity does, and [Lecture 1](01-intro-deep-learning-by-prediction.md)
 for the course's default; slide numbers are PDF pages.
 
 ## The parts
@@ -54,6 +54,9 @@ $\beta_2$.)
 - **It behaves somewhat like sign descent.** With a constant gradient the fraction becomes $\pm 1$, whatever the gradient's size (≈11:51–12:37).
 - **The W is for decoupled weight decay.** Decay acts on the weights directly, without passing through $m$ and $v$ (≈12:37).
 
+**What the division by $\sqrt{v}$ achieves.** Lecture 6 studies RMSProp, which is Adam without momentum. It holds the step near the largest stable size for the current curvature, without measuring the curvature, and its oscillations push the run toward flatter regions, where larger steps are possible (Lecture 6,
+slides 43–45). See [adaptive step sizes](adaptive-step-sizes.md).
+
 The course's default uses $\beta_1 = 0.9$, $\beta_2 = 0.95$ and weight decay 0.1; see [the d8 model organism](d8-model-organism.md).
 
 ## Muon
@@ -66,6 +69,10 @@ FLOPs (Lecture 4, slide 43, ≈59:37). Learning rates may also need to differ be
 
 SGD, AdamW and Muon use gradients only. Newton's method also uses curvature, by multiplying the gradient by the inverse Hessian. Its safer relative, Gauss–Newton, reached a target loss in about 50 steps where AdamW needed over 3,000, but each step costs far
 more, which is why first-order methods are used in practice ([Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md#second-order-optimizers), slides 33–37, ≈28:33–33:58). See [the Hessian and curvature](hessian-and-curvature.md).
+
+## Sharpness-aware minimization
+
+SAM looks for weights whose whole neighbourhood has a low loss, by taking the gradient at a nearby bad point. It costs extra compute and helps most when labels are noisy (Lecture 6, slides 64–66). See [flat minima and SAM](flat-minima-and-sam.md).
 
 ## Why not use the optimal algorithms of convex theory?
 
@@ -99,4 +106,4 @@ Claims that a new optimizer beats AdamW have often come down to an under-tuned A
 ## Related pages
 
 [Noisy quadratic model](noisy-quadratic-model.md) · [Momentum and preconditioning](momentum-and-preconditioning.md) ·
-[Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [Hyperball](hyperball.md) · [Muon](muon.md) · [µP and width scaling](mup-and-width-scaling.md) · [The Hessian and curvature](hessian-and-curvature.md)
+[Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [Hyperball](hyperball.md) · [Muon](muon.md) · [µP and width scaling](mup-and-width-scaling.md) · [Adaptive step sizes](adaptive-step-sizes.md) · [Edge of stability](edge-of-stability.md) · [The Hessian and curvature](hessian-and-curvature.md)

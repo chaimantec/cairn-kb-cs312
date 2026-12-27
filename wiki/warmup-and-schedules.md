@@ -72,6 +72,8 @@ matches three separate cosine runs (Lecture 5, slide 45, ≈44:49). That gives t
 learning rate falls with longer horizons, the WSqD schedule also lowers the stable rate, as the inverse square root of the step. It ends below WSD at all four horizons shown, by 0.003 to 0.02
 (Lecture 5, slides 49–50, ≈49:27–50:14). Assignment 3 tests such schedules on the course's model; the results are not in this knowledge base.
 
+**A decay also sharpens the landscape** (Lecture 6). Sharpness settles near $2/\eta$, so lowering the learning rate $\eta$ shrinks the oscillation but also lets the run move into sharper regions (Lecture 6 ≈27:13–28:01); see [edge of stability](edge-of-stability.md).
+
 **The alternative to decaying** is to average the weights along the run (Lecture 5, slides 41 and 46, ≈39:27–40:13, ≈45:35); see [the river valley](river-valley.md#the-theory-behind-it).
 
 ## Schedules and the rest of the model

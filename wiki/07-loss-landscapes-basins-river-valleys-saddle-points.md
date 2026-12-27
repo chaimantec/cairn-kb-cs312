@@ -13,7 +13,7 @@ between steep walls while drifting along a gently sloping river, and the progres
 averaged. **Critical points**: in high dimensions, bad local minima are rare and gradient descent does not get stuck at saddle points. In between comes a short
 tutorial on the **Hessian**, the matrix of curvatures behind the last two pictures. The three run from mostly empirical to mostly theoretical.
 
-This is the course's Lecture 5 and the seventh recording in the catalog. It opens the second optimization unit, and Lecture 6 continues it. The deck prints no slide
+This is the course's Lecture 5 and the seventh recording in the catalog. It opens the second optimization unit, and [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md) continues it. The deck prints no slide
 numbers, so "slide N" means PDF page N. Timestamps (≈M:SS) point into the video and the
 [transcript](../raw/transcripts/07-loss-landscapes-basins-river-valleys-saddle-points.md). Most results are from published papers with other models;
 those run on the course's own model are marked.
@@ -462,7 +462,7 @@ Slide 65 (≈1:10:19–1:11:06):
 - **River valley**: optimization proceeds by noisy oscillation, so it needs a learning-rate decay or weight averaging within the run.
 - **Critical points**: local minima and saddles are less scary than intuition suggests.
 
-Lecture 6 is about *sharpness*, the largest eigenvalue of the Hessian: how it changes during training, and how training stays stable. (The slide says "Next week"; the lecture was two days later.) It is not yet in this knowledge base.
+Lecture 6 is about *sharpness*, the largest eigenvalue of the Hessian: how it changes during training, and how training stays stable. (The slide says "Next week"; the lecture was two days later.) See [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md).
 
 ## Questions from the class
 
@@ -484,7 +484,7 @@ Lecture 6 is about *sharpness*, the largest eigenvalue of the Hessian: how it ch
 
 **Is that plot about fewer steps or a better optimum?** (≈36:18–37:06) With unlimited data the two are the same question. Steps are what matter if you can parallelize each step.
 
-**Why should the river get deeper while you bounce around the top?** (≈51:02–53:20) Kotha offers a picture, a river that slopes down between level walls, and says the real explanation is for the next lecture.
+**Why should the river get deeper while you bounce around the top?** (≈51:02–53:20) Kotha offers a picture, a river that slopes down between level walls, and says the real explanation is for the next lecture ([Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), on the central flow).
 
 **Do odd things happen beyond two dimensions?** (≈53:20–54:05) The noisy quadratic model is already high-dimensional, since you can add as many independent directions as you like. In general such intuition is hard to build.
 
@@ -501,5 +501,5 @@ Lecture 6 is about *sharpness*, the largest eigenvalue of the Hessian: how it ch
 ## Related pages
 
 [Weight averaging and basins](weight-averaging-and-basins.md) · [The river valley](river-valley.md) · [The Hessian and curvature](hessian-and-curvature.md) ·
-[Critical points](critical-points.md) · [Noisy quadratic model](noisy-quadratic-model.md) · [Warmup and learning-rate schedules](warmup-and-schedules.md) ·
+[Critical points](critical-points.md) · [Edge of stability](edge-of-stability.md) · [Noisy quadratic model](noisy-quadratic-model.md) · [Warmup and learning-rate schedules](warmup-and-schedules.md) ·
 [Training stochasticity](training-stochasticity.md) · [Optimizers](optimizers.md)

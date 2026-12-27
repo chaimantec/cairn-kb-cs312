@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4 and 5 and the papers and answer slides of Quizzes 1 and 2, checked on 2026-12-27), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5 and 6 and the papers and answer slides of Quizzes 1 and 2, checked on 2026-12-27), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -172,6 +172,25 @@ Deck: [lecture_05.pdf](https://deep-learning-alchemy.github.io/assets/slides/lec
 | 61 | Jin et al. (2017), "How to Escape Saddle Points Efficiently". |
 | 63 | "Saddle-to-Saddle Dynamics in Deep Linear Networks: Small Initialization Training, Symmetry, and Sparsity", Figure 1. |
 | 2, 3, 7, 8, 12 | No third-party content identified: the course's own charts and diagrams. |
+
+### Lecture 6 — Sharpness, Edge of Stability & Flat Minima
+
+Deck: [lecture_06.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pdf). Rendered: 37 slides, in
+`raw/images/08-sharpness-edge-of-stability-flat-minima/`. For the 24 slides with animations, the last frame comes from the course's
+[.pptx](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pptx).
+
+| Slide | Third-party content (as identifiable from the slide or the lecture) |
+| --- | --- |
+| 4–12, 16 | Credited in the footer to "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability"; the lecture says it closely follows the tutorial by Jeremy Cohen and Alex Damian at <https://centralflows.github.io>. |
+| 18, 19, 23–27, 36–40, 42, 45, 48–50, 54 | "Understanding Optimization in Deep Learning with Central Flows", and the same tutorial. |
+| 28 | Loss curves on six architectures. Not credited on the slide; same style as the central-flow figures. |
+| 33 | "Momentum Further Constrains Sharpness at the Edge of Stochastic Stability", Figure 1 (Andreyev et al. 2026). |
+| 59 | "Scaling Repeated-Data Pretraining: Batch Size, Regularization, and GPU-Time Tradeoffs". |
+| 60 | "On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima", Figure 1. |
+| 62 | Andriushchenko et al. (2023), "A Modern Look at the Relationship between Sharpness and Generalization". |
+| 63 | Dinh et al. (2017), "Sharp Minima Can Generalize For Deep Nets". |
+| 64, 67 | Foret et al. (2020), "Sharpness-Aware Minimization for Efficiently Improving Generalization"; slide 67's boxed formula is not separately credited. |
+| 68 | "Sharpness-Aware Pretraining Mitigates Catastrophic Forgetting". |
 
 ### Quiz 1 review — Basic Hyperparameter Tuning and Scaling Predictions
 

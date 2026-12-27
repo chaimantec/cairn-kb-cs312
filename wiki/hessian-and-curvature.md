@@ -1,14 +1,14 @@
 # The Hessian and curvature
 
 The gradient tells you which way is down. The *Hessian*, the matrix of second derivatives, tells you how the slope itself changes, and so how large a step is safe. Source:
-[Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md), ≈26:14–38:41; slide numbers are PDF pages.
+[Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md), ≈26:14–38:41, and [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md) where named; slide numbers are PDF pages, and times without a source are from Lecture 5.
 
 ## Definition and how to read it
 
 For a loss $L$ with $p$ parameters, $H$ is a $p \times p$ matrix with entries $\partial^2 L / \partial\theta_i \partial\theta_j$ (Lecture 5, slide 31, ≈26:14). It gives the local quadratic approximation of the loss. Along each eigenvector, the eigenvalue describes the shape
 (Lecture 5, slide 32, ≈26:14–28:33):
 
-- **Size:** large means sharp, near zero means flat. The largest one is called the *sharpness*, and it is the subject of Lecture 6, which is not yet in this knowledge base.
+- **Size:** large means sharp, near zero means flat. The largest one is called the *sharpness*, and it is the subject of [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md).
 - **Sign:** positive curves upward, negative curves downward.
 
 ![Lecture 5, slide 32 — Hessian](../raw/images/07-loss-landscapes-basins-river-valleys-saddle-points/slide-32.jpg)
@@ -58,8 +58,11 @@ The chart does not settle whether noisier training ends up with fewer negative e
 ## Why it matters for the mental models
 
 - [River valley](river-valley.md): oscillation happens in the directions with large eigenvalues, and progress in those with small ones (Lecture 5, slide 38, ≈37:54).
+- [Edge of stability](edge-of-stability.md): in training, the largest eigenvalue rises until it reaches $2/\eta$, set by the learning rate $\eta$, and hovers there (Lecture 6, slides 7–12).
+- [Adaptive step sizes](adaptive-step-sizes.md): RMSProp's settled preconditioner is a diagonal solution to a problem whose unrestricted answer would be $\frac{1}{2}H$, plus a term that slows it down (Lecture 6, slides 51–54).
+- [Flat minima](flat-minima-and-sam.md): the largest eigenvalue depends on how the weights are parametrized, which limits it as a predictor of generalization (Lecture 6, slide 63).
 - [Critical points](critical-points.md): the share of negative eigenvalues tells saddles from minima.
 
 ## Related pages
 
-[Optimizers](optimizers.md) · [Momentum and preconditioning](momentum-and-preconditioning.md) · [Noisy quadratic model](noisy-quadratic-model.md) · [Muon](muon.md)
+[Edge of stability](edge-of-stability.md) · [Flat minima and SAM](flat-minima-and-sam.md) · [Optimizers](optimizers.md) · [Momentum and preconditioning](momentum-and-preconditioning.md) · [Noisy quadratic model](noisy-quadratic-model.md) · [Muon](muon.md)

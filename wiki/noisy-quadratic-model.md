@@ -51,7 +51,7 @@ To reach a target loss in the fewest steps, use the highest learning rate allowe
 
 - **The noise wall.** Above it, the steady state exceeds the target. It moves right in proportion to $B$, so the best learning rate grows
   **linearly with batch size** and the number of steps falls in proportion.
-- **The stability wall**, at $\alpha = 2/h$ for the largest curvature $h$. Above it, descent diverges even with no noise. It does not move.
+- **The stability wall**, at $\alpha = 2/h$ for the largest curvature $h$. Above it, descent diverges even with no noise. It does not move. (A real network does not diverge there; it [hovers at that threshold](edge-of-stability.md).)
 
 When the noise wall reaches the stability wall, larger batches reduce noise that no longer limits anything. This is the **critical batch size**, a gradual bend and not a
 hard limit (≈52:48). Adding noise on purpose cannot help, because the limit at large batches is stability (≈52:02–53:34).
@@ -97,5 +97,5 @@ diagrams (≈36:31).
 ## Related pages
 
 [Momentum and preconditioning](momentum-and-preconditioning.md) · [Optimizers](optimizers.md) · [Scaling laws](scaling-laws.md) ·
-[Hyperparameter tuning](hyperparameter-tuning.md) · [Training stochasticity](training-stochasticity.md) · [The Hessian and curvature](hessian-and-curvature.md) ·
+[Hyperparameter tuning](hyperparameter-tuning.md) · [Training stochasticity](training-stochasticity.md) · [Edge of stability](edge-of-stability.md) · [The Hessian and curvature](hessian-and-curvature.md) ·
 [µP and width scaling](mup-and-width-scaling.md), the course's other toy model of scaling

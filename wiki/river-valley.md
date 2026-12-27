@@ -1,7 +1,7 @@
 # The river valley: why training oscillates
 
 At a high learning rate, training does not slide smoothly downhill. It bounces between the steep walls of a valley while drifting along the river at the bottom. This picture explains why loss curves plunge when the learning rate drops, and why averaging
-weights helps. Sources: [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md) and the [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md); slide numbers are PDF pages, and times without a source are from Lecture 5.
+weights helps. Sources: [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md), [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md) and the [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md); slide numbers are PDF pages, and times without a source are from Lecture 5.
 
 ## The picture
 
@@ -65,12 +65,24 @@ A checkpoint from the middle of a run understates the model, so the naive way to
 
 *Lecture 5, slide 50 — a flat stable phase (WSD) against one that shrinks as the inverse square root of the step (WSqD), which ends slightly lower at all four horizons. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_05.pdf)*
 
+## The central flow: an equation for the river
+
+Lecture 6 makes the picture quantitative. The *central flow* is an equation for the averaged path, the one along the river, and it predicts real training well (Lecture 6, slides 19–26). It also explains the gap between the two heights: the oscillation adds a known amount to the loss, so the
+flow can recover both the loss at the river and the higher loss you measure (Lecture 6, slide 26, Lecture 6 ≈23:17–24:49). See [edge of stability](edge-of-stability.md#the-central-flow).
+
+![Lecture 6, slide 26 — River valley predictions](../raw/images/08-sharpness-edge-of-stability-flat-minima/slide-26.jpg)
+
+*Lecture 6, slide 26 — middle: the loss at the river (solid black) against the measured loss (blue) and its predicted average (dashed). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pdf)*
+
+The walls are not fixed either. The valley's sharpness rises and falls around $2/\eta$, where $\eta$ is the learning rate, so a run moves up and down the walls as well as across (Lecture 6, slide 27, Lecture 6 ≈25:34). When the learning rate is lowered, two things happen: the swings shrink, which brings the run closer to the
+river, and the landscape gets sharper, because the threshold rises (Lecture 6 ≈27:13–28:01).
+
 ## What the picture leaves open
 
-Why does the river get *deeper* while you bounce around at the top? A student asked, and Kotha deferred the answer to the next lecture (≈52:35–53:20). And averaging within a run does not capture everything that averaging can do: see
+Why does the river get *deeper* while you bounce around at the top? A student asked in Lecture 5, and Kotha deferred the answer to the next lecture (≈52:35–53:20). Lecture 6 predicts the descent with the central flow, but the reason why sharpness tends to rise in the first place is unknown (Lecture 6, slide 56). And averaging within a run does not capture everything that averaging can do: see
 [weight averaging and basins](weight-averaging-and-basins.md#averaging-along-one-run-is-a-different-effect).
 
 ## Related pages
 
 [Warmup and learning-rate schedules](warmup-and-schedules.md) · [Noisy quadratic model](noisy-quadratic-model.md) · [The Hessian and curvature](hessian-and-curvature.md) ·
-[Weight averaging and basins](weight-averaging-and-basins.md) · [Debugging training](debugging-training.md)
+[Edge of stability](edge-of-stability.md) · [Weight averaging and basins](weight-averaging-and-basins.md) · [Debugging training](debugging-training.md)

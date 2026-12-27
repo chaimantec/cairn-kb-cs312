@@ -76,4 +76,4 @@ and does not give it.
 
 ## Related pages
 
-[The river valley](river-valley.md) · [Training stochasticity](training-stochasticity.md) · [Critical points](critical-points.md) · [The d8 model organism](d8-model-organism.md)
+[The river valley](river-valley.md) · [Training stochasticity](training-stochasticity.md) · [Critical points](critical-points.md) · [Flat minima and SAM](flat-minima-and-sam.md), on flat pre-training and fine-tuning · [The d8 model organism](d8-model-organism.md)

@@ -58,5 +58,5 @@ A familiar special case is initialization. With all-zero weights every gradient 
 
 ## Related pages
 
-[The Hessian and curvature](hessian-and-curvature.md) · [Weight averaging and basins](weight-averaging-and-basins.md) · [The river valley](river-valley.md) ·
+[Flat minima and SAM](flat-minima-and-sam.md) · [The Hessian and curvature](hessian-and-curvature.md) · [Weight averaging and basins](weight-averaging-and-basins.md) · [The river valley](river-valley.md) ·
 [µP and width scaling](mup-and-width-scaling.md), another argument from random matrices

@@ -63,7 +63,7 @@ The [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) measured the
 
 Full-batch gradient descent samples nothing, yet at a high learning rate its loss spikes irregularly (Lecture 2, slide 41, ≈48:11–48:58; shown again in
 Lecture 3, slide 31, ≈49:44). At a low rate the same network trains almost smoothly. Lecture 3 adds that a quadratic loss cannot do this, so it is
-one of the limits of the [noisy quadratic model](noisy-quadratic-model.md#limits). Lecture 5 gives a picture of what happens, bouncing between the walls of a [river valley](river-valley.md), and leaves the details to Lecture 6, which is not yet here.
+one of the limits of the [noisy quadratic model](noisy-quadratic-model.md#limits). Lecture 5 gives a picture of what happens, bouncing between the walls of a [river valley](river-valley.md), and [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md) explains the spikes: sharpness climbs until steps become unstable, the weights oscillate, and the oscillation brings the sharpness back down (Lecture 6, slides 7–10). See [edge of stability](edge-of-stability.md).
 
 ![Lecture 2, slide 41 — Slight spoilers: ‘stochastic’ behavior in deterministic training](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-41.jpg)
 

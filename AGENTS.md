@@ -84,7 +84,7 @@ printed slips, which slides were rendered and why) goes in
   code from the PDF at higher zoom. The Opus parent then checks the chart and table pages against the
   same renders.
 - **A PDF can hide part of a slide.** Animations export as their first frame, and shapes used to reveal a figure in class stay on
-  top of it. If the site also has a `.pptx`, take the finished animation from it (`ppt/media/`, frames with ffmpeg); if a page looks half
+  top of it. If the site also has a `.pptx`, take the finished animation from it (`ppt/media/`, frames with ffmpeg; overlay the last frames on a copy of the PDF first and transcribe from that); if a page looks half
   empty, look at the image embedded in the PDF. Describe the full figure in the slide file, render it in place, and say so in both.
 - **Check each axis by its tick spacing, not by its numbers.** Accuracy and loss axes in paper figures are often stretched or logarithmic although
   the labels look evenly stepped, and values interpolated as if linear come out wrong.
@@ -113,6 +113,7 @@ printed slips, which slides were rendered and why) goes in
 | 5 µP and Muon (course Lecture 4) | 16 of 49 pages | every slide with a chart or diagram of its own; tables and the constraint derivation are transcribed instead |
 | 6 Quiz 2 (Optimization 1) review | 23 of 36 pages | every answer slide with a chart of its own; pasted question text and the table of slide 7 are transcribed |
 | 7 Loss landscapes (course Lecture 5) | 38 of 65 pages | every slide with a chart or diagram of its own; the table and equations are transcribed, and slide 11 repeats a Lecture 2 chart |
+| 8 Sharpness (course Lecture 6) | 37 of 70 pages | every slide with a chart or diagram of its own; 24 show the last frame of an animation; equations and tables are transcribed instead |
 
 ## Provenance
 

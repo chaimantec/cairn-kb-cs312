@@ -2,7 +2,7 @@
 
 Momentum and preconditioning are the two additions that turn SGD into Adam. The surprising result here is that at very small batch sizes they gain
 you little. This page explains why, using the [noisy quadratic model](noisy-quadratic-model.md), and gives the evidence. Source:
-[Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), ≈30:20–48:57; slide numbers are PDF pages.
+[Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), ≈30:20–48:57, and [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md) where named; slide numbers are PDF pages.
 
 ## Momentum and the effective learning rate
 
@@ -84,6 +84,13 @@ with no momentum to 2.9701 at 0.9 and climbs steeply after, to 3.1257 at 0.99. I
 batch 8 and 0.25 at batch 256 (Quiz 2 review, slide 24), "a truly catastrophic number" (Quiz 2 review, ≈10:56). See the
 [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md#q4-batch-size-and-momentum).
 
+## On real networks: the edge of stability
+
+Lecture 6 finds the same split in where [sharpness](edge-of-stability.md), the largest curvature, settles. With full batches, successive gradients point in opposite directions, so momentum $\beta$ partly cancels them and the stable level *rises* by a factor of $1+\beta$. With small batches they are nearly independent, so momentum
+adds them up and the level *falls*, by about $1-\beta$ (Lecture 6, slides 31–32, Lecture 6 ≈31:07–35:02). On a small network at a learning rate of 0.004 it went from about 500 to 976 at $\beta = 0.95$ with full batches, and from about 533 to 46 at $\beta = 0.9$ with batch size 8 (Lecture 6, slide 33).
+
+For preconditioning, Lecture 6 works out which diagonal matrix RMSProp settles on: [adaptive step sizes](adaptive-step-sizes.md#one-step-size-per-parameter).
+
 ## What this means in practice
 
 - Sophisticated optimizers mainly **push the usable batch size higher**. That matters because large batches can be spread over many machines (≈43:32).
@@ -92,5 +99,5 @@ batch 8 and 0.25 at batch 256 (Quiz 2 review, slide 24), "a truly catastrophic n
 
 ## Related pages
 
-[Noisy quadratic model](noisy-quadratic-model.md) · [Optimizers](optimizers.md) · [Hyperparameter tuning](hyperparameter-tuning.md) ·
+[Noisy quadratic model](noisy-quadratic-model.md) · [Edge of stability](edge-of-stability.md) · [Adaptive step sizes](adaptive-step-sizes.md) · [Optimizers](optimizers.md) · [Hyperparameter tuning](hyperparameter-tuning.md) ·
 [The Hessian and curvature](hessian-and-curvature.md) · [Muon](muon.md), a preconditioner that acts on whole matrices

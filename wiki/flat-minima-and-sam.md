@@ -1,0 +1,64 @@
+# Flat minima, generalization and sharpness-aware minimization
+
+Do models in flat regions of the loss generalize better? The idea is old, the evidence is mixed, and it has still led to a useful optimizer. Source: [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), slides 58–70, ≈56:58–1:10:52; slide numbers are PDF pages.
+
+## Two reasons to want low sharpness
+
+*Sharpness* is the largest eigenvalue of the [Hessian](hessian-and-curvature.md).
+
+- **Speed.** Flat regions allow larger stable steps. This is well supported; see [edge of stability](edge-of-stability.md) and [adaptive step sizes](adaptive-step-sizes.md).
+- **Generalization.** Test loss is a slightly shifted copy of training loss, and a shift costs less in a wide minimum (Lecture 6, slide 60, ≈58:31–59:17). This matters when data is limited and gets repeated, so that training and validation loss part ways (Lecture 6, slide 59, ≈57:45). The course's own runs never repeat data.
+
+![Lecture 6, slide 60 — Generalization](../raw/images/08-sharpness-edge-of-stability-flat-minima/slide-60.jpg)
+
+*Lecture 6, slide 60 — the same shift between training (black) and test (red dashed) loss costs little at the wide minimum and much at the narrow one. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pdf)*
+
+## The evidence
+
+| Finding | Source |
+| --- | --- |
+| Over 2,187 models, a sharpness measure correlated best with generalization among those shown (0.516) | Jiang et al. 2019; Lecture 6, slide 61 |
+| Correlation is weak for ResNets ($\tau$ of 0.30 and 0.18) and negative for vision transformers (−0.20 and −0.23) | Andriushchenko et al. 2023; Lecture 6, slide 62 |
+| Rewriting the weights without changing the function can make a global minimum as sharp as you like | Dinh et al. 2017; Lecture 6, slide 63 |
+
+The last point is a flaw in the measure itself: sharpness is not invariant to how the model is parametrized (≈1:00:48–1:01:36).
+
+![Lecture 6, slide 62 — Fantastic Generalization?](../raw/images/08-sharpness-edge-of-stability-flat-minima/slide-62.jpg)
+
+*Lecture 6, slide 62 — test error against sharpness: loosely rising for ResNets (left pair), falling for vision transformers (right pair). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pdf)*
+
+## Getting low sharpness
+
+**Indirectly**: a high learning rate, since sharpness settles near $2/\eta$, or a small batch (Lecture 6, slide 64, ≈1:01:36–1:02:23).
+
+**Directly**: *sharpness-aware minimization* (SAM, Foret et al. 2020) minimizes the worst loss within a distance $\rho$ of the weights (Lecture 6, slide 65, ≈1:02:23–1:03:08):
+
+$$\min_{w} \enspace \max_{\Vert \epsilon \Vert_p \le \rho} L_S(w + \epsilon) + \lambda \Vert w \Vert_2^2$$
+
+where $L_S$ is the loss on the training set, $\epsilon$ a perturbation of the weights and $\lambda$ the weight decay. The worst point is estimated with one gradient step, which costs extra compute. A wide ResNet's error drops from 3.5% to 2.7% on CIFAR-10. With 80% of the labels corrupted, test accuracy is 77.9% against 26.2% for
+SGD (Lecture 6, slide 66, ≈1:03:08–1:03:56).
+
+**Its success may not be about sharpness.** SAM works best when the perturbation is computed on very few examples, and with a single example it provably minimizes the *average* loss under random perturbations, not the worst case (Lecture 6, slide 67, ≈1:03:56–1:04:42).
+
+![Lecture 6, slide 67 — Sharpness Aware Minimization](../raw/images/08-sharpness-edge-of-stability-flat-minima/slide-67.jpg)
+
+*Lecture 6, slide 67 — error against neighbourhood size ρ for perturbation batches of 1 to 256: the smallest batches reach the lowest error. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pdf)*
+
+## Flat pre-training helps fine-tuning
+
+A model in a flat region should be damaged less when it is changed afterwards. In "Sharpness-Aware Pretraining" (Lecture 6, slide 68, ≈1:06:15–1:08:32), models pre-trained with SAM forgot 22% to 35% less on three of four fine-tuning datasets, with no gain on the fourth, and lost 40% less from 4-bit quantization. Raising the pre-training learning
+rate had a similar effect: a worse base model, but mostly a better trade-off after fine-tuning.
+
+![Lecture 6, slide 68 — Application: Sharpness Aware Pretraining](../raw/images/08-sharpness-edge-of-stability-flat-minima/slide-68.jpg)
+
+*Lecture 6, slide 68 — left, SAM (pink) keeps more of its pre-training accuracy than the baseline (blue); right, the highest pre-training learning rate (light orange) gives a worse base model but better fine-tuning. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pdf)*
+
+The practical lesson is that pre-training loss does not tell you everything about a model you intend to fine-tune. How to average fine-tuned models is on [weight averaging and basins](weight-averaging-and-basins.md).
+
+## How far to trust it
+
+Kotha calls sharpness probably one of the softest mental models in the course, and warns that obeying it like a theorem will lead you badly wrong (≈1:08:32–1:09:18). It is best used as a source of ideas to test.
+
+## Related pages
+
+[Edge of stability](edge-of-stability.md) · [Adaptive step sizes](adaptive-step-sizes.md) · [The Hessian and curvature](hessian-and-curvature.md) · [Weight averaging and basins](weight-averaging-and-basins.md) · [Critical points](critical-points.md)

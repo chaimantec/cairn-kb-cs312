@@ -1,6 +1,6 @@
 # Course logistics — CS312, Fall 2026
 
-How the course was run, from Lecture 1 (≈14:47–33:17 and its logistics slides), the logistics slides of Lectures 2, 4 and 5, and the
+How the course was run, from Lecture 1 (≈14:47–33:17 and its logistics slides), the logistics slides of Lectures 2, 4, 5 and 6, and the
 [course website](https://deep-learning-alchemy.github.io/). Enrolled students should treat the website as
 authoritative. Slide numbers are PDF pages.
 
@@ -38,6 +38,9 @@ Links to every handout and code release are in [sources](../sources.md).
 students who did the work themselves were in effect penalized (≈17:05). Grading assignments at zero removes that
 incentive and allows a permissive policy: use AI however you like, because "Claude Code is not taking the
 quiz, you are" (≈17:51).
+
+**How to use AI on them** (Lecture 6, slide 2; not discussed in the recording). Do not ask a chatbot to do the whole report: the experiments come out worse and you retain less. Plan the experiments yourself in plain language, with the hyperparameters and the plots you want, and leave implementation and job monitoring to models.
+Always write down the outcome you expect before running, because "every experiment you run is now free practice".
 
 **Why do them, then?** They are the main signal of what will be on a quiz, they are what you cite for partial
 credit, and tutorials discuss them (Lecture 1, slide 15, ≈17:51–18:37).
@@ -78,7 +81,7 @@ To prepare, run a broad range of experiments, understand them well enough to cit
 Thirty-minute discussions between four students and one staff member, starting in week three. They cover the
 last assignment and quiz. Running code without understanding it earns a fail; a high pass needs some
 generalization beyond the assignment (Lecture 1, slide 21, ≈25:34–27:07). At the end of the Quiz 2 review, Hashimoto announces that
-tutorials are starting and asks students to fill out the survey used to assign them. The bonus questions submitted with the homework had
+tutorials are starting and asks students to fill out the survey used to assign them. The first set was on the evening of Lecture 6, October 15, and covered Assignment 2 and Quiz 2 (Lecture 6, ≈0:05). The bonus questions submitted with the homework had
 not been used yet, but probably would be in tutorials, with bonus points awarded the same way (Quiz 2 review, ≈20:17).
 
 ## Compute
