@@ -7,13 +7,13 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 13 of the 18 recordings in the catalog.** **Lectures 1 to 9** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1"), Quiz 3 ("Optimization 2") and Quiz 4 ("Architecture 1")** are here,
+> **Coverage: 14 of the 18 recordings in the catalog.** **Lectures 1 to 9** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1"), Quiz 3 ("Optimization 2"), Quiz 4 ("Architecture 1") and Quiz 5 ("Architecture 2")** are here,
 > each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 10–12, the
-> other two quiz reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
+> last quiz review, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
 > **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4, 5, 6, 7, 8 and 9 are the catalog's fourth, fifth, seventh, eighth, tenth, eleventh and thirteenth videos**, and
-> their files start with `04-`, `05-`, `07-`, `08-`, `10-`, `11-` and `13-`. The third, sixth, ninth and twelfth videos are the reviews of the first, second, third and fourth quizzes, and their files start with `03-`, `06-`, `09-` and `12-`.
+> their files start with `04-`, `05-`, `07-`, `08-`, `10-`, `11-` and `13-`. The third, sixth, ninth, twelfth and fourteenth videos are the reviews of the first five quizzes, and their files start with `03-`, `06-`, `09-`, `12-` and `14-`.
 > The ninth video's title calls its quiz "Quiz 2"; its slides, its paper and this knowledge base call it **Quiz 3** (Optimization 2).
 
 ## How to read this knowledge base
@@ -23,22 +23,22 @@ generalization, and a final unit in a different setting. The course website is
 - The **slide file** in `raw/slides/` has the full text of every slide, with figures described in prose. Prefer
   it for exact numbers, equations and code. The decks print no slide numbers, so slide N is PDF page N.
 - For the quiz reviews, the **quiz paper** itself is in `raw/quizzes/` as text, and its answer slides are the slide file. For Quiz 3
-  the course also published typeset **solutions** with tables of measured values, and for Quiz 4 the site's interactive quiz page
-  gives an **answer key** with a short explanation of each answer; each is in the same quiz file.
+  the course also published typeset **solutions** with tables of measured values, and for Quizzes 4 and 5 the site's interactive quiz
+  page gives an **answer key** with a short explanation of each answer; each is in the same quiz file.
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
-- Loss values are specific to the model and run shown. Many results in Lectures 2 to 9 and the Quiz 1 review come from published papers
+- Loss values are specific to the model and run shown. Many results in Lectures 2 to 9 and the Quiz 1 and Quiz 5 reviews come from published papers
   with other models, not from the course's small default model. Values not printed on a
   chart were read by eye and are marked approximate.
 
 ### Images
 
-Lectures 1 to 9 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59, 30 of 56 and 32 of 51. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36, 27 of Quiz 3's 39 and 26 of Quiz 4's 41.
+Lectures 1 to 9 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59, 30 of 56 and 32 of 51. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36, 27 of Quiz 3's 39, 26 of Quiz 4's 41 and 25 of Quiz 5's 43.
 Each is shown under its `## Slide N` heading in the slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md),
 [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md), [Quiz 1](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md),
 [3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md),
-[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md), [Quiz 4](raw/slides/12-architecture-stability-depth-time-quiz.md), [9](raw/slides/13-depth-vs-width-transformer-bottlenecks.md)), and in wiki passages that cite it.
+[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md), [Quiz 4](raw/slides/12-architecture-stability-depth-time-quiz.md), [9](raw/slides/13-depth-vs-width-transformer-bottlenecks.md), [Quiz 5](raw/slides/14-depth-width-looped-transformers-moe-quiz.md)), and in wiki passages that cite it.
 No other lecture or quiz review has any.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame. In Lecture 6, 24 slides are animations, and every image of them shows the last frame.
 
@@ -119,6 +119,13 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   compute (automata, shortcuts, complexity classes, chain of thought), and the class's questions.
   ([transcript](raw/transcripts/13-depth-vs-width-transformer-bottlenecks.md),
   [slides](raw/slides/13-depth-vs-width-transformer-bottlenecks.md))
+- [Quiz 5 review — Depth vs. Width, Looped Transformers & MoE Routing Predictions](wiki/14-depth-width-looped-transformers-moe-quiz.md): the six questions of the
+  Architecture 2 quiz ("Capacity"), each with its measured answer and the reasoning behind it: seven shapes of the same size, from one layer
+  to 62 (much deeper costs little, much wider a lot); looped models at more passes than trained and grown into dense ones; Sigsoftmax,
+  mixture of softmaxes and CPLM against the output layer's rank bottleneck; random, frozen and learned MoE routers and four balancing fixes;
+  router load and confidence layer by layer; and whether to trade layers for experts at fixed memory and compute.
+  ([transcript](raw/transcripts/14-depth-width-looped-transformers-moe-quiz.md),
+  [answer slides](raw/slides/14-depth-width-looped-transformers-moe-quiz.md), [quiz paper and answer key](raw/quizzes/14-capacity-quiz.md))
 
 ## Topic pages
 
@@ -193,9 +200,9 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   sink tokens, sigmoid attention, gated attention).
 - [Linear attention and state space models](wiki/linear-attention-and-state-space-models.md): attention at linear cost, its recurrent form, RetNet, Mamba-2, DeltaNet and Gated DeltaNet compared, long-context retrieval results, and hybrids.
 - [Memory capacity of sequence models](wiki/sequence-memory-capacity.md): vector, matrix and KV-cache states, signal against interference, how many key–value pairs fit, copying and recall tests (MQAR), and how such tests mislead.
-- [Depth versus width](wiki/depth-versus-width.md): should a network be deep or wide? The exponential advantage of depth in theory, the wide range of shapes that work equally well in language and vision models, and practical advice.
-- [Mixture of experts](wiki/mixture-of-experts.md): more parameters at the same compute: how routing works, why training the router is hard, the load-balancing loss, and what more experts gain.
-- [Rank bottlenecks](wiki/rank-bottlenecks.md): the softmax bottleneck at the output, its effect on gradients and loss, the low rank of attention scores, and why the first matters more than the second.
+- [Depth versus width](wiki/depth-versus-width.md): should a network be deep or wide? The exponential advantage of depth in theory, the wide range of shapes that work equally well in language and vision models, seven shapes measured on the course's model (much deeper costs little, much wider costs a lot), the cost of looping shared layers, and practical advice.
+- [Mixture of experts](wiki/mixture-of-experts.md): more parameters at the same compute: how routing works, why training the router is hard, the load-balancing loss, and what more experts gain; on the course's model, frozen against learned and random routing, four balancing fixes, load and router confidence layer by layer, and experts against shared layers at fixed memory.
+- [Rank bottlenecks](wiki/rank-bottlenecks.md): the softmax bottleneck at the output, its effect on gradients and loss, the low rank of attention scores, and why the first matters more than the second; and three remedies for the first (Sigsoftmax, mixture of softmaxes, CPLM) measured on the course's model.
 
 **Expressivity**
 

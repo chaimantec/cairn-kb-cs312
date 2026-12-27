@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7, 8 and 9 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7, 8 and 9 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27, and of Quiz 5, checked on 2026-12-28), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -335,3 +335,19 @@ key of the site's [interactive quiz page](https://deep-learning-alchemy.github.i
 | 4 | A drawing of a three-block residual network and its "unraveled view", not credited on the slide. Lecture 7's slide 15 shows the same kind of drawing beside the heading of Veit et al., "Residual Networks Behave Like Ensembles of Relatively Shallow Networks". |
 | 14 | A diagram of a recurrent network folded and unfolded in time, not credited on the slide; it does not appear to be the course's own. |
 | 3, 5, 8, 9, 11, 12, 15, 17, 18, 20, 21, 23–25, 27–30, 32, 33, 35, 38–40 | No third-party content identified: the course's own charts, from Assignment 4 and the quiz's key runs, and figures from its own quiz paper. |
+
+### Quiz 5 review — Depth vs. Width, Looped Transformers & MoE Routing Predictions
+
+Deck: [capacity_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/capacity_answer_slides.pdf).
+Rendered: 25 slides, in `raw/images/14-depth-width-looped-transformers-moe-quiz/`. The quiz paper,
+[capacity_prediction_quiz.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/capacity_prediction_quiz.pdf), and the answer
+key of the site's [interactive quiz page](https://deep-learning-alchemy.github.io/quiz-capacity.html) are transcribed as text in
+`raw/quizzes/` and not rendered.
+
+| Slide | Third-party content (as identifiable from the slide or the review) |
+| --- | --- |
+| 24 | "Figure 1: Overview of the Hash Layer", from Roller et al. (2021), linked on the slide as "Roller 2021" (arXiv 2106.04426). |
+| 41 | Three charts of efficiency leverage from Tian et al. (2025), linked on the slide as "Tian et al, 2025" (arXiv 2507.17702). |
+| 3–6, 9, 10, 12, 13, 19, 20, 22, 26, 27, 29, 30, 32–34, 36, 38–40, 42 | No third-party content identified: the course's own charts, from Assignment 5 and the quiz's key runs, and figures from its own quiz paper. |
+
+Not rendered, but transcribed in the slide file: slide 23 (a results table of Fan et al. 2024, arXiv 2402.13089).

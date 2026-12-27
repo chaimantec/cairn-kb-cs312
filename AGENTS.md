@@ -91,6 +91,8 @@ printed slips, which slides were rendered and why) goes in
 - **A PDF can hide part of a slide.** Animations export as their first frame, and shapes used to reveal a figure in class stay on
   top of it. If the site also has a `.pptx`, take the finished animation from it (`ppt/media/`, frames with ffmpeg; overlay the last frames on a copy of the PDF first and transcribe from that); if a page looks half
   empty, look at the image embedded in the PDF. Describe the full figure in the slide file, render it in place, and say so in both.
+- **Check eye-read values against printed ones first.** An answer key's measured values, or a table of the same runs' means and maxima,
+  checks a chart reading by arithmetic; spend the render audit on what nothing printed constrains.
 - **Check each axis by its tick spacing, not by its numbers.** Accuracy and loss axes in paper figures are often stretched or logarithmic although
   the labels look evenly stepped, and values interpolated as if linear come out wrong.
 - Record a printed slip under its slide, and write the corrected form in `wiki/`, saying so.
@@ -124,6 +126,7 @@ printed slips, which slides were rendered and why) goes in
 | 11 Time mixing (course Lecture 8) | 30 of 56 pages | every slide with a chart or diagram of its own; tables, equations and abstracts are transcribed; slides 3 and 4 repeat Lecture 7 figures |
 | 12 Quiz 4 (Architecture 1) review | 26 of 41 pages | every answer slide with a chart, heatmap or diagram of its own; pasted question text, equations and a table are transcribed; slides 13, 16 and 36 repeat the figure before them, 19 is 20 without its ellipses, 34 shows two of 35's panels, and 2's figure is shown larger on 3 and 5 |
 | 13 Depth vs. width (course Lecture 9) | 32 of 51 pages | every slide with a chart or diagram of its own; equations and abstracts are transcribed; slides 25, 39 and 42 repeat other figures |
+| 14 Quiz 5 (Architecture 2) review | 25 of 43 pages | every answer slide with a chart or diagram of its own; pasted question text and tables are transcribed; slides 14-17 repeat 13's chart and 18 is 19 without the answer's additions |
 
 ## Provenance
 

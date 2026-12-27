@@ -1,6 +1,6 @@
 # Rank bottlenecks: the softmax and attention
 
-A matrix product can never have a higher rank than its narrowest dimension. A transformer has two places where that bites: the output layer and the attention scores. The first is a serious limit in practice, and the second much less so. Source: [Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), part 3.
+A matrix product can never have a higher rank than its narrowest dimension. A transformer has two places where that bites: the output layer and the attention scores. The first is a serious limit in practice, and the second much less so. Source: [Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), part 3. The measurements of remedies on the course's own model come from the [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md), and their citations name it.
 
 ## Where they are
 
@@ -53,10 +53,33 @@ The idea has not had much influence on production models (≈1:00:30). The reaso
 
 *Lecture 9, slide 41 — how well a head of a given size can match three target patterns; only the diffuse one (green) needs a large head. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_09.pdf)*
 
+## Remedies, measured on the course's model
+
+The [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md#q3-the-rank-bottleneck-of-the-vocabulary-head) tested three remedies
+from Assignment 5: **Sigsoftmax**, which puts a sigmoid into the softmax of the output layer; **MoS-4**, a mixture of four softmaxes;
+and **CPLM**, the copy-paste language model, whose copy branch is not limited by the rank (Quiz 5 review, ≈5:26; quiz paper, page 5).
+On the course's default model, at output ranks from 32 to 512 (Quiz 5 review, slide 13):
+
+- Sigsoftmax does nothing: "adding a nonlinearity doesn't remove the actual softmax bottleneck from the model" (Quiz 5 review, slide 14).
+- MoS-4 helps most at low rank and stops helping where there is no bottleneck: it "can be thought of as an effective rank multiplier"
+  (Quiz 5 review, slide 15). Its four softmaxes buy about twice the rank, not four times: at each rank its loss matches plain Softmax at
+  about double the rank (Quiz 5 review, slide 20).
+- CPLM helps at every rank, so its benefit goes beyond the bottleneck (Quiz 5 review, slide 16).
+
+![Slide 20](../raw/images/14-depth-width-looped-transformers-moe-quiz/slide-20.jpg)
+
+*Quiz 5 review, slide 20 — the assignment's chart of loss against output rank, with arrows from each MoS point to the Softmax curve at the same loss: each lands near twice the rank. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/capacity_answer_slides.pdf)*
+
+The quiz repeated this on a one-layer model of width 1,280 (Quiz 5 review, slide 12). With a rank-64 bottleneck, MoS-4 improved the loss from
+3.6619 to 3.5514, close to plain Softmax at rank 128 (3.5658), and CPLM to 3.3988; at full rank, MoS-4 gave nothing (3.4428 against 3.4325)
+and CPLM still gained 0.19 (3.2415). Sigsoftmax was within 0.006 of Softmax at both ranks (Quiz 5 review, slides 12 and 19, and the
+quiz's answer key). The review's advice is to use such results diagnostically: a method that helps only when the rank is small is curing
+the bottleneck, and one that helps everywhere is doing something else as well (Quiz 5 review, slide 17).
+
 ## The method
 
 First list the low-rank products, then ask what each one costs the task at hand (≈1:02:47). The same upper bound can be a hard limit in one place and harmless in another.
 
 ## Related pages
 
-[Attention and attention sinks](attention-and-attention-sinks.md) · [Memory capacity of sequence models](sequence-memory-capacity.md), a related limit on recurrent states · [Depth versus width](depth-versus-width.md) · [µP and width scaling](mup-and-width-scaling.md) · [The d8 model](d8-model-organism.md)
+[Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md) · [Attention and attention sinks](attention-and-attention-sinks.md) · [Memory capacity of sequence models](sequence-memory-capacity.md), a related limit on recurrent states · [Depth versus width](depth-versus-width.md) · [µP and width scaling](mup-and-width-scaling.md) · [The d8 model](d8-model-organism.md)

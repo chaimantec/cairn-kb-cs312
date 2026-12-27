@@ -400,4 +400,4 @@ finding them takes experiments (slide 51, ≈1:17:28–1:18:16).
 
 [Depth versus width](depth-versus-width.md) · [Realized expressivity](realized-expressivity.md) · [Mixture of experts](mixture-of-experts.md) · [Rank bottlenecks](rank-bottlenecks.md) ·
 [What sequence models can compute](what-sequence-models-can-compute.md) · [Scaling laws](scaling-laws.md) · [Memory capacity of sequence models](sequence-memory-capacity.md) · [Signal propagation](signal-propagation.md) ·
-[Lecture 7](10-signal-propagation-residual-connections.md) · [Lecture 8](11-time-mixing-lstms-attention-ssms.md)
+[Lecture 7](10-signal-propagation-residual-connections.md) · [Lecture 8](11-time-mixing-lstms-attention-ssms.md) · [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md), which tests depth against width, looping, the softmax bottleneck and MoE routing on the course's model

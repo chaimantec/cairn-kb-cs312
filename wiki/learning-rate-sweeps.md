@@ -64,6 +64,11 @@ ablation", and each method should get "the same search budget" (Lecture 1, slide
 
 *Slide 52 — a sample report page with plots, observation, interpretation and limitations. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_01.pdf)*
 
+The [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md#b-improving-the-router) shows how far apart the best rates can be. Four changes to a mixture-of-experts
+router, each swept over seven rates, had their best runs at .003, .0045, .006 and .009; the winner, an auxiliary balancing loss, was
+still improving at .009, where the other three had already turned up. At the baseline's .003 alone it would still have come first,
+but by about 0.006 instead of 0.025 (Quiz 5 review, slide 27, values at .003 read from the chart; see [mixture of experts](mixture-of-experts.md#on-the-courses-model)).
+
 A second reason to use more than one rate is to see whether a conclusion is robust. In the
 [residual-connection](residual-connections.md) experiments, the ranking of two noise levels flips between
 0.003 and 0.03 (≈57:48).

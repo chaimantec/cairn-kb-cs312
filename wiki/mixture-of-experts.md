@@ -1,7 +1,7 @@
 # Mixture of experts
 
 A mixture of experts (MoE) gives a model more parameters without more compute per token. It matters in this course because loss depends mostly on the total number of parameters ([depth versus width](depth-versus-width.md)). Lecture 9 gives a short overview (≈24:08–31:50). Hashimoto points to CS336 for a fuller treatment; [SEE_ALSO](../SEE_ALSO.md) says how to reach that
-course's knowledge base. Source: [Lecture 9](13-depth-vs-width-transformer-bottlenecks.md).
+course's knowledge base. Source: [Lecture 9](13-depth-vs-width-transformer-bottlenecks.md). The measurements on the course's own model come from the [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md), and their citations name it.
 
 ## The idea
 
@@ -37,6 +37,47 @@ where $f_i$ is the fraction of tokens that were actually sent to expert $i$ and 
 
 This is "a very heuristic process for the most part", but it works well in practice (≈31:04).
 
+## On the course's model
+
+Assignment 5 replaces every MLP of the [d8 model](d8-model-organism.md) with four full-size experts and top-1 routing, the chosen expert's
+output multiplied by four times its router probability. That stores 100.7M parameters against d8's 34.6M at about the same compute per
+token, and lowers the loss from 2.9318 to 2.8916 at learning rate .003 (Quiz 5 review, slide 40). The
+[Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md#q4-moe-routing-methods) asked what the router contributes to that.
+
+**A frozen router is as good as a learned one; a random one is much worse.** With the router matrix fixed at its random initialization,
+the loss is 2.8917, against 2.8916 for the learned router; routing every token to a fresh random expert gives 3.0818, worse than dense
+(Quiz 5 review, slide 22). Random routing fails because the experts cannot specialize and each receives only a quarter of the gradient
+(Quiz 5 review, slide 23). A frozen router still sends the same inputs to the same expert, like the hash layers of Roller et al. (2021),
+and it still reads the embeddings, so "Even if router is frozen, model can adapt embeddings to match router" (Quiz 5 review, slide 24).
+Fan et al. (2024) found the same in a multilingual model (Quiz 5 review, slide 23).
+
+**The balancing loss above wins.** Four fixes to the learned router were each tuned over seven learning rates: an auxiliary balancing loss of
+the form above with coefficient .01 reached 2.8690, quantile balancing (per-expert biases reset after every step to equalize the load)
+2.8940, starting all experts from the same weights 2.9140, and dropping the router probability from the combine weight 2.9456 (Quiz 5
+review, slide 26; quiz paper, appendix A.4). The auxiliary loss is a softer penalty that lets the model find its own allocation, while
+quantile balancing enforces it and is the safer choice when routing is unstable; "Marin uses QB" (Quiz 5 review, slide 28, ≈11:32–12:18).
+
+**Without balancing, the load is erratic across layers.** The coefficient of variation of the experts' load (0 for an even load, 1.73 when
+every token goes to one expert) is 1.730, 0.152, 0.706, 1.604, 1.284, 1.640, 0.824 and 1.732 over the eight layers of the unbalanced
+router: the first and last layers have nearly collapsed onto one expert, and there is no trend (Quiz 5 review, slide 30). With either
+balancing method it stays below about 0.16 in every layer (Quiz 5 review, slide 31). Some MoE models make the first layer a dense MLP to
+stabilize training (Quiz 5 review, ≈15:29).
+
+![Slide 32](../raw/images/14-depth-width-looped-transformers-moe-quiz/slide-32.jpg)
+
+*Quiz 5 review, slide 32 — load imbalance by layer: the unbalanced router (thick red) and cloned experts (purple) swing between layers, while auxiliary (green) and quantile (blue) balancing stay near zero. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/capacity_answer_slides.pdf)*
+
+**Routers grow more confident with depth.** The normalized entropy of the unbalanced router's probabilities stays between about 0.6 and
+0.8 for the first four layers and falls to 0.13 at the eighth (Quiz 5 review, slide 34), and every trained router shows the same fall
+(Quiz 5 review, slide 36): "Later layers have more available information from better embeddings, so they can make more confident
+predictions about routing" (Quiz 5 review, slide 35).
+
+**Experts do not pay for shared layers.** At d8's memory and compute, a model can loop a shared core of blocks and spend the saved
+parameters on experts. On the course's recipes the plain dense model still wins, 2.9324 against 2.9555 for the best looped MoE (Quiz 5
+review, slide 38): looping costs about 0.02 per pass, while each doubling of the experts gains about 0.02 (Quiz 5 review, slides 39 and
+40). Tian et al. (2025) measure how much compute a dense model needs to match an MoE, and find the advantage growing as fewer experts are
+active per token (Quiz 5 review, slide 41). With better recipes the gap shrinks to under 0.005 but does not close (Quiz 5 review, slide 42).
+
 ## Related pages
 
-[Depth versus width](depth-versus-width.md) · [Scaling laws](scaling-laws.md) · [Rank bottlenecks](rank-bottlenecks.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md), tested on an MoE model · [The d8 model](d8-model-organism.md), which is dense
+[Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md) · [Depth versus width](depth-versus-width.md) · [Scaling laws](scaling-laws.md) · [Rank bottlenecks](rank-bottlenecks.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md), tested on an MoE model · [The d8 model](d8-model-organism.md), which is dense

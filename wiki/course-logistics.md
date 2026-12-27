@@ -81,6 +81,9 @@ yours is selected for a quiz, and more if it tricks many classmates (≈19:26).
   [Quiz 4 review](12-architecture-stability-depth-time-quiz.md)). The format is that of the third, and each question is labelled Easy,
   Medium or Hard. The course site also has an interactive version of it, which grades the choices in the browser without sending them to the
   staff, and then reveals the answer key with a short explanation of each answer (quiz page; quiz paper, page 1).
+- **The fifth quiz** (Architecture 2, titled "Capacity" on the paper: six questions, 90 points, 40 minutes;
+  [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md)). The format is that of the fourth, with "The final answer submission is now four pages instead of the usual
+  two", and again an interactive version on the site with its answer key (quiz paper, page 1; quiz page).
 
 To prepare, run a broad range of experiments, understand them well enough to cite, and come to tutorials (≈22:30).
 
@@ -96,6 +99,7 @@ Lecture 7's logistics slide says that the first round is done and that expectati
 Assignment 4 (transformers against RNNs) and the next quiz on October 29 (Lecture 7, slide 2; not presented in the recording).
 Lecture 8 repeats those dates, with the assignment due at 1pm (Lecture 8, slide 2; not presented either). In that lecture Hashimoto says that the assignment includes a lot of RNN training, the GRU, and gated attention ([Lecture 8](11-time-mixing-lstms-attention-ssms.md), ≈7:46, ≈27:05 and ≈48:55).
 Lecture 9's reminders give Assignment 5 (capacity) as due on November 10 at 1pm, with a quiz in class that day, and ask students to put their rationales and citations in each subpart of a quiz question ([Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), slide 2; not presented in the recording).
+The last slide of the [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md) announces the Generalization assignment, released that night and due at the next quiz on Thursday, November 19, and after it "our (final) Exotic assignment, which is currently planned to be RL" (Quiz 5 review, slide 43; not presented in the recording).
 
 ## Compute
 
