@@ -17,7 +17,7 @@ around 3,300 on the course's model, and its lasting cost is set by the *area* of
 sharpness is moved by things that leave the loss nearly unchanged: weight decay pushes it up through a rescaling symmetry with the RMSNorm
 gains, deeper networks reach the edge of stability sooner, and the edge itself sits above $2/\eta$ at a large step size.
 
-This is the ninth recording in the catalog. It comes after the course's Lecture 6 and before Lecture 7, and it is not a lecture: its
+This is the ninth recording in the catalog. It comes after the course's Lecture 6 and before [Lecture 7](10-signal-propagation-residual-connections.md), and it is not a lecture: its
 slides are the quiz's answer slides. **Naming:** the slides call this "Quiz 3 solutions", the quiz paper "Outcome Prediction Quiz:
 Optimization 2" and the course site "Quiz: Optimization 2"; the video's title calls it "Quiz 2 Review". It is the course's third quiz,
 after [Quiz 1](03-basic-hyperparameter-tuning-scaling-quiz.md) (Basics) and [Quiz 2](06-optimization-hyperparameter-invariants-quiz.md)

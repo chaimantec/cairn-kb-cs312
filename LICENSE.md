@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5 and 6 and the papers and answer slides of Quizzes 1 and 2, and the paper, solutions and answer slides of Quiz 3, checked on 2026-12-27), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6 and 7 and the papers and answer slides of Quizzes 1 and 2, and the paper, solutions and answer slides of Quiz 3, checked on 2026-12-27), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -191,6 +191,36 @@ Deck: [lecture_06.pdf](https://deep-learning-alchemy.github.io/assets/slides/lec
 | 63 | Dinh et al. (2017), "Sharp Minima Can Generalize For Deep Nets". |
 | 64, 67 | Foret et al. (2020), "Sharpness-Aware Minimization for Efficiently Improving Generalization"; slide 67's boxed formula is not separately credited. |
 | 68 | "Sharpness-Aware Pretraining Mitigates Catastrophic Forgetting". |
+
+### Lecture 7 — Signal Propagation & Residual Connections
+
+Deck: [lecture_07.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_07.pdf). Rendered: 37 slides, in
+`raw/images/10-signal-propagation-residual-connections/`.
+
+| Slide | Third-party content (as identifiable from the slide or the lecture) |
+| --- | --- |
+| 4 | "Glorot & Bengio 2010". |
+| 5 | Hinton, Osindero and Teh, as named on the slide. |
+| 6, 38 | Activation histograms credited on the slide to "glorot"; the three-row orthogonal-initialization figure is not credited on the slide (the lecture names Andrew Saxe, Surya Ganguli and Jay McClelland). |
+| 7, 8, 14 | Training curves and layer-response charts, not credited on the slide; the lecture attributes slide 7 to Kaiming He's ResNet paper and slide 14 to Kaiming He's work. |
+| 10, 11, 13 | He, Zhang, Ren and Sun (2016), "Identity Mappings in Deep Residual Networks". |
+| 15, 16 | Veit, Wilber and Belongie, "Residual Networks Behave Like Ensembles of Relatively Shallow Networks". |
+| 17, 30 | Sun et al. (2025), "The Curse of Depth in Large Language Models", Figures 2 and 3. |
+| 23, 24 | Phase-diagram and trainable-depth figures, not credited on the slides; slide 20 introduces this part with Schoenholz et al. (2017), "Deep Information Propagation". |
+| 26 | De and Smith, "Batch Normalization Biases Residual Blocks Towards the Identity Function in Deep Networks". |
+| 28, 29 | Transformer diagrams, not credited; gradient charts from "Xiong et al". Slide 28's line chart appears to be the course's own. |
+| 31 | Kim et al., "Peri-LN: Revisiting Normalization Layer in the Transformer Architecture". |
+| 32 | A Fixup chart and, as said in the lecture, histograms from the ReZero paper. |
+| 37 | Figure 7 of a paper not credited on the slide (Andrew Saxe's, as said in the lecture). |
+| 39 | Pennington, Schoenholz and Ganguli, "The Emergence of Spectral Universality in Deep Networks". |
+| 41 | Figure 2 and accuracy charts, not credited there; slide 36 introduces Xiao et al., "Dynamical Isometry and a Mean Field Theory of CNNs: How to Train 10,000-Layer Vanilla Convolutional Neural Networks". |
+| 43 | Dong, Cordonnier and Loukas, "Attention is not all you need: pure attention loses rank doubly exponentially with depth". |
+| 45–47 | Not credited there; slide 36 introduces He et al. (2023), "Deep Transformers without Shortcuts: Modifying Self-attention for Faithful Signal Propagation". |
+| 50, 52 | Zhu et al. (2025), "Hyper-Connections". |
+| 53, 55 | Xie et al. (DeepSeek-AI), "mHC: Manifold-Constrained Hyper-Connections". |
+| 56 | Scaling charts of the mHC paper, as the slide says, and a passage from the DeepSeek-V4 report. |
+| 57, 58 | Kimi Team, "Attention Residuals". |
+| 22, 25 | No third-party content identified: apparently the course's own charts. |
 
 ### Quiz 1 review — Basic Hyperparameter Tuning and Scaling Predictions
 

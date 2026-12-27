@@ -120,7 +120,7 @@ evidence agrees: with independent blocks depth-µP had the lowest loss after fiv
 
 - It counts orders of growth and assumes that leading terms do not cancel, which is not proved (Lecture 4, slide 27, ≈37:56–38:42).
 - It ignores constant factors and nonlinearities, and treats Adam as sign descent.
-- It covers width only. The lecture does not derive rules for depth or training length; the Quiz 2 review uses depth rules from the assignment (above).
+- It covers width only. The lecture does not derive rules for depth or training length; the Quiz 2 review uses depth rules from the assignment (above). Lecture 7 uses the same kind of calculation for depth, asking which initializations can be trained and not which learning rate to use: see [signal propagation](signal-propagation.md).
 - µP is not the best performer in every comparison (≈47:12).
 
 Hashimoto's summary is that rough order-of-magnitude calculation is the right tool here, for the same reason as in the [noisy quadratic model](noisy-quadratic-model.md): the aim is the large-scale behaviour of the system (Lecture 4, slide 35, ≈46:26).
@@ -128,4 +128,4 @@ Hashimoto's summary is that rough order-of-magnitude calculation is the right to
 ## Related pages
 
 [Muon](muon.md) reaches the same goal by constraining the update. [Hyperball](hyperball.md) gets better transfer by fixing the weight norm. See also [hyperparameter tuning](hyperparameter-tuning.md),
-[learning-rate sweeps](learning-rate-sweeps.md) and [debugging training](debugging-training.md), which covers Xavier initialization. The [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) works through these questions on the course's model.
+[learning-rate sweeps](learning-rate-sweeps.md) and [debugging training](debugging-training.md), which covers Xavier initialization, and [signal propagation](signal-propagation.md), its counterpart for depth. The [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) works through these questions on the course's model.

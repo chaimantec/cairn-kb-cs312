@@ -73,3 +73,7 @@ rule is on [learning-rate sweeps](learning-rate-sweeps.md#tune-every-method-not-
 ![Slide 52 — Example report part (a)](../raw/images/01-intro-deep-learning-by-prediction/slide-52.jpg)
 
 *Slide 52 — a sample report page with plots, observation, interpretation and limitations. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_01.pdf)*
+
+## Related pages
+
+[Residual connections](residual-connections.md) · [Norm placement](normalization-placement.md), on what prenorm does and why it helps depth (Lecture 7) · [Signal propagation](signal-propagation.md) · [Learning-rate sweeps](learning-rate-sweeps.md)

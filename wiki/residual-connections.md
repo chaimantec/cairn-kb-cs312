@@ -3,7 +3,8 @@
 A *residual* (or skip) connection adds a layer's input to its output, so each layer only has to contribute an
 update to a running state, the *residual stream*. Lecture 1 uses it as the example of how to probe one component
 in depth. The finding has two halves: **removing residuals is fatal, but modifying them is often harmless.**
-Source: [Lecture 1](01-intro-deep-learning-by-prediction.md); slide numbers are PDF pages.
+In much deeper networks modifying them is not harmless: almost any change to the skip path hurts.
+Sources: [Lecture 1](01-intro-deep-learning-by-prediction.md), for the course's own model, and [Lecture 7](10-signal-propagation-residual-connections.md), for why residuals work and what they cost; slide numbers are PDF pages.
 
 ## The default
 
@@ -75,13 +76,45 @@ training curves are almost indistinguishable (Lecture 1, slide 63).
 **How you could have predicted it.** The noise experiment showed that the pathway survives large disturbances.
 Kotha's summary is that such changes do not matter much "as long as you get the relative magnitude of the
 residuals" right (≈1:07:05). The averaged skip keeps its two weights summing to one, and halving the skip, which does
-not, is what hurt. The lecture does not explain why doubling it was nearly harmless.
+not, is what hurt. Lecture 1 does not explain why doubling it was nearly harmless.
 
 Lecture 3 names residual connections among the changes adopted because they make the loss easier to optimize (Lecture 3, slide 13,
 ≈18:01); see [optimizers](optimizers.md). Lecture 5 shows the loss surfaces of a network without and with skip connections (Li et al. 2018): the first is jagged, the second one smooth bowl
-([Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md#why-a-landscape-is-hard-to-picture), slide 4, ≈2:24). Lecture 7 of the course covers signal propagation and residual connections; it is not yet in this knowledge base.
+([Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md#why-a-landscape-is-hard-to-picture), slide 4, ≈2:24).
+
+## Why they work
+
+Before residual connections, making a plain network deeper made its *training* error worse: 56 layers did worse than 20 (Lecture 7, slide 7, ≈5:33). The skip gives activations a straight way forward and gradients a straight way back, so depth no longer destroys the signal. The best form puts nothing at all on the main path, so that the stream is a
+pure sum, $x_L = x_l + \sum F(x_i)$. Moving the ReLU off that path cut a 1,001-layer ResNet's error from 7.61% to 4.92% (Lecture 7, slide 10, ≈9:24–10:09). The theory is on [signal propagation](signal-propagation.md).
+
+## In deep networks, any change to the skip hurts
+
+On a 110-layer ResNet with an error of 6.61%, scaling the skip by 0.5 or putting dropout on it made training fail, and a $1 \times 1$ convolution on it gave 12.22%. Gates came close only when they started fully open (Lecture 7, slide 11, ≈11:40–13:13). A factor of 0.5 per block compounds: after $k$ blocks the signal is multiplied by $0.5^k$.
+
+![Slide 11 — What happens if we mess with the shortcuts?](../raw/images/10-signal-propagation-residual-connections/slide-11.jpg)
+
+*Lecture 7, slide 11 — six versions of the shortcut and their errors; only the untouched one (a) trains well. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_07.pdf)*
+
+**Why the course's model is more forgiving.** Hashimoto's answer is mainly depth: He et al.'s networks are "much, much deeper than ours", and language and vision may differ too (Lecture 7, ≈13:58). Noise is harmless where dropout is not, because dropout sets some gradients to zero on the way back, while noise only makes
+them noisier (Lecture 7, ≈14:45).
+
+## Many layers do little
+
+The straight path has a cost. A residual network can be unrolled into many paths of different lengths, and nearly all the gradient comes through the short ones, of about 5 to 15 blocks in a 54-block network (Lecture 7, slide 16, ≈20:57). Deleting one block of a trained ResNet usually changes almost nothing (slide 15, ≈20:11). In DeepSeek-7B, Qwen3-8B and LLaMa2-13B,
+deleting one layer after about the 18th barely moves the MMLU score (slide 17, ≈21:43).
+
+![Slide 17 — The same experiment on a 2025 LLM](../raw/images/10-signal-propagation-residual-connections/slide-17.jpg)
+
+*Lecture 7, slide 17 — top row, points lost by deleting each layer: large for a few early layers, near zero for most late ones in (b), (c) and (d). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_07.pdf)*
+
+That does not mean you should train a shallow network. Pruning a trained network works, but training the pruned one from the start is harder, and language models have an optimal balance of width and depth (Lecture 7, ≈25:39–26:25). Which layers go idle depends on where the norms are: see [norm placement](normalization-placement.md).
+
+## Improving on them
+
+[Hyper-connections](hyper-connections-and-attention-residuals.md) carry several streams with learned mixing, and attention residuals let each layer average all earlier ones. Both do better than the plain skip in the results shown (Lecture 7, slides 49–58, ≈1:12:07–1:18:22).
 
 ## Related pages
 
+[Signal propagation](signal-propagation.md) · [Norm placement](normalization-placement.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) ·
 [Component ablations](component-ablations.md) · [Learning-rate sweeps](learning-rate-sweeps.md) ·
 [Prediction as understanding](prediction-as-understanding.md)

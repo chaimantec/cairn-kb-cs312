@@ -109,4 +109,4 @@ the updates.
 
 [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Training stochasticity](training-stochasticity.md) · [Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) ·
 [Hyperparameter tuning](hyperparameter-tuning.md) · [Component ablations](component-ablations.md) ·
-[µP and width scaling](mup-and-width-scaling.md), which derives stable initializations
+[µP and width scaling](mup-and-width-scaling.md), which derives stable initializations · [Signal propagation](signal-propagation.md), the theory of keeping signals stable across depth · [Norm placement](normalization-placement.md)

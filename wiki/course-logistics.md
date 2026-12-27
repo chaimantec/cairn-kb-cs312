@@ -88,6 +88,9 @@ generalization beyond the assignment (Lecture 1, slide 21, ≈25:34–27:07). At
 tutorials are starting and asks students to fill out the survey used to assign them. The first set was on the evening of Lecture 6, October 15, and covered Assignment 2 and Quiz 2 (Lecture 6, ≈0:05). The bonus questions submitted with the homework had
 not been used yet, but probably would be in tutorials, with bonus points awarded the same way (Quiz 2 review, ≈20:17).
 
+Lecture 7's logistics slide says that the first round is done and that expectations will rise during the course: know your quiz and assignment, have thoughts on the major concepts, brush up on basics you are unsure of, and take part in the discussion. The same slide announces
+Assignment 4 (transformers against RNNs) and the next quiz on October 29 (Lecture 7, slide 2; not presented in the recording).
+
 ## Compute
 
 Modal sponsored the compute. Credits are for coursework only: runs are monitored, and research use is referred to

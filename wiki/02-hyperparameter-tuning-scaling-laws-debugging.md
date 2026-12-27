@@ -377,7 +377,7 @@ the network predicts and cotangents are how it learns, so both should keep a sta
 **Gradients: pre-norm.** With layer norm placed after each block, on the residual stream, gradients at initialization
 grow with depth. With the norm moved to the front of each block they are roughly flat (slide 51, ≈1:05:12–1:05:57).
 The principle is general: we want deep and wide networks, so nothing should grow or shrink
-uncontrollably with depth or width (≈1:06:43).
+uncontrollably with depth or width (≈1:06:43). Lecture 7 explains why the placement matters: see [norm placement](normalization-placement.md).
 
 ![Slide 51 — Pre-norm layer norms](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-51.jpg)
 

@@ -91,6 +91,6 @@ learning rate removed, an instant return to the peak beats a gradual one, and fi
 
 ## Related pages
 
-[Hyperparameter tuning](hyperparameter-tuning.md) · [Learning-rate sweeps](learning-rate-sweeps.md) ·
+[Norm placement](normalization-placement.md), on why early post-norm transformers needed warmup (Lecture 7) · [Hyperparameter tuning](hyperparameter-tuning.md) · [Learning-rate sweeps](learning-rate-sweeps.md) ·
 [Debugging training](debugging-training.md) · [The d8 model organism](d8-model-organism.md) ·
 [Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [The river valley](river-valley.md)

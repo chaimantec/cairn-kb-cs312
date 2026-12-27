@@ -50,6 +50,7 @@ printed slips, which slides were rendered and why) goes in
 - **Transcripts keep notation as spoken.** Reconstructing it in LaTeX belongs in `wiki/`.
 - **No bare dollar amounts** in any file: a dollar sign opens a math span. Write "0.50 dollars".
 - **No `<` or `>` in inline math** (`\lt`, `\gt`), and a space after an underscore that follows `}` or `)`.
+- **GitHub strips a backslash before punctuation in math**, so write `\thinspace`, `\cr` and `\ast` for `\,`, `\\` and `*`. Put this in the slide transcriber's prompt too.
 - **Never rank lectures against each other**, and use names, not gendered pronouns, for staff.
 - **Mark what a number depends on.** Losses here are specific to one run and one learning-rate
   grid, and the same configuration can appear with slightly different values on different slides.
@@ -117,6 +118,7 @@ printed slips, which slides were rendered and why) goes in
 | 7 Loss landscapes (course Lecture 5) | 38 of 65 pages | every slide with a chart or diagram of its own; the table and equations are transcribed, and slide 11 repeats a Lecture 2 chart |
 | 8 Sharpness (course Lecture 6) | 37 of 70 pages | every slide with a chart or diagram of its own; 24 show the last frame of an animation; equations and tables are transcribed instead |
 | 9 Quiz 3 (Optimization 2) review | 27 of 39 pages | every answer slide with a chart, schedule or answer sketches of its own; pasted question text, tables, an abstract and a paper's paragraph are transcribed |
+| 10 Signal propagation (course Lecture 7) | 37 of 59 pages | every slide with a chart or diagram of its own; tables, equations and paper headings are transcribed; slides 12, 40 and 49 repeat other charts |
 
 ## Provenance
 
