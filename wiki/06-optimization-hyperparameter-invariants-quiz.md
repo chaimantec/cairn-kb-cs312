@@ -24,8 +24,8 @@ numbers, so "slide N" means PDF page N. Timestamps (≈M:SS) point into the vide
 transcribed in [the quiz file](../raw/quizzes/06-hyperparameter-scaling-quiz.md).
 
 > **Provenance flag.** Claude Opus 5.6 fetched the materials for this build, rendered every page of the answer slides and viewed all of
-> them, with most of their charts at full resolution. The session's model then changed to Claude Opus 5.5, which wrote this page, the
-> slide file, the quiz file and the edited transcript in the same session, from the same images. No separate figure audit was run on this
+> them, with most of their charts at full resolution. Its safeguards then flagged the session, with the category `[frontier_llm]`, and
+> Claude Opus 5.5 wrote this page, the slide file, the quiz file and the edited transcript in the same session, from the same images. No separate figure audit was run on this
 > deck. The full record is in [BUILD_LOG.md](../BUILD_LOG.md).
 
 ## Contents

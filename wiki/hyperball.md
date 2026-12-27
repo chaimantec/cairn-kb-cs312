@@ -2,7 +2,7 @@
 
 *Hyperball* wraps an existing optimizer so that each weight matrix keeps a constant norm throughout training. It is the practical payoff of the argument on
 [weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md): if a drifting norm steals control of the learning rate, do not let it drift.
-Source: [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), ≈1:08:17–1:15:58; slide numbers are PDF pages. The method is from Kaiyue Wen and others,
+Sources: [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), ≈1:08:17–1:15:58, and the [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md), questions 3 and 6; slide numbers are PDF pages of each deck. The method is from Kaiyue Wen and others,
 "Fantastic Pretraining Optimizers and Where to Find Them II".
 
 ## The idea
@@ -65,6 +65,23 @@ MuonH's loss is higher than AdamW's until about step 26,000 and lower after that
 **Replication.** Hägele and others at EPFL found that putting Adam or Muon on the sphere lowers the best loss in their sweep, by a clear margin for Adam and a very small one for Muon. Their own variant, which also
 learns the magnitudes, does better still (Lecture 3, slide 47, ≈1:14:26–1:15:11). When Hashimoto points to the dark red and dark blue curves as Muon and Adam
 "on the sphere", those are the group's own variant by the chart's legend (MuonMD and AdamMD); the plain sphere versions are the orange and mid-blue ones.
+
+## On the course's model
+
+The [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) tests Assignment 2's Hyperball: every linear-layer matrix, the
+readout included, takes an Adam-direction step and is projected back to its initial Frobenius norm; embeddings and normalization gains use
+Adam at .1041 times the Hyperball learning rate; no weight decay (quiz paper, Q3 and Q6). Unlike Lecture 3's version, the readout is
+normalized too.
+
+**Across token budgets** its best learning rate falls almost along a straight line on log–log axes, from about .0137 at 0.154B tokens to
+about .0078 at about 4.9B, while AdamW's rises and then falls (Quiz 2 review, slide 18). So the line can be extended. At 2.4576B tokens the
+measured optimum, 0.00877, is a little below the straight-line prediction of 0.0096 (Quiz 2 review, slide 19), and at 9.83B tokens using the
+predicted learning rate costs about 0.0007 in loss (Quiz 2 review, slide 18). "You can (roughly) extend the line on hyperball."
+
+**Across widths**, in the course's baseline parametrization (not µP), its best learning rate scales as $n^p$ with $p$ between −0.56 and −0.37
+over three seeds, against −0.96 for AdamW (Quiz 2 review, slide 31). The slide's reasoning is that Hyperball's step goes as one over the square root of the
+width multiplier, where AdamW needed one over the multiplier. Reusing width 512's best learning rate at width 1024 costs 0.033 to 0.050,
+against 0.127 for AdamW (Quiz 2 review, slide 32). So the transfer is better than AdamW's but not as good as µP's.
 
 ## Relatives
 

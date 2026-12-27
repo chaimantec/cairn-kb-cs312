@@ -5,7 +5,7 @@ catalog_position: 6
 video: https://www.youtube.com/watch?v=hpkd9OYyrXU
 speakers: Tatsunori Hashimoto (named in the video's title), with students
 source: YouTube captions, lightly copy-edited against the answer slides and the quiz paper
-provenance: "Edited by Claude Opus 5.5, by a script of anchored replacements, after the session's model changed from Claude Opus 5.6; see BUILD_LOG.md, run 5."
+provenance: "Edited by Claude Opus 5.5, by a script of anchored replacements, after Claude Opus 5.6's safeguards flagged this session with the category [frontier_llm], and Claude Opus 5.5 answered from then on; see BUILD_LOG.md, run 5."
 ---
 
 # Quiz 2 review — Optimization Hyperparameter Invariants Predictions — transcript

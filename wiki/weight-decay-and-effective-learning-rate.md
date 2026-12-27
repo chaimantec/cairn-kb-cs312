@@ -97,6 +97,27 @@ $$\lambda_t = \lambda \frac{\alpha_t}{\alpha_{\max}}$$
 The heading over that last chart says weight decay "improves loss in one pass SGD". In the chart, the run without decay is lowest until about iteration 36,000. After about 46,000 it is the highest,
 but only just: the three settings end between about 3.28 and 3.30. Use it as evidence about the *mechanism*, not about how much decay gains.
 
+## The product of learning rate and weight decay, on the course's model
+
+The [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) turns this into two working rules for the course's d8 model.
+
+**Keep the product.** In Assignment 2's joint sweeps the loss contours over learning rate $\eta$ and weight decay $\lambda$ are ellipses
+tilted along lines of constant $\eta\lambda$, so moving along such a line costs little and moving across it costs a lot (Quiz 2 review,
+slide 12, ≈4:44–5:31). The extra loss grows roughly as the square of how many doublings the product is off:
+
+$$\text{excess loss} \approx k \left( \log_2 \frac{\eta\lambda}{(\eta\lambda)^\ast} \right)^2$$
+
+with $(\eta\lambda)^\ast$ the best product and $k$ about 0.007 to 0.009 at budgets from 0.3B to 1.2B tokens, and 0.024 at 0.15B
+(Quiz 2 review, slide 15). On a cosine-decay grid at 1.2288B tokens it predicted a cell four times off the best product to within about
+0.002 (Quiz 2 review, slide 16). It is rough: the cell a quarter of the best product came out well below the rule, and points with the right product but
+an unusual split between $\eta$ and $\lambda$ sit above it (Quiz 2 review, slides 15 and 16). The best product itself falls as the token budget
+grows (Quiz 2 review, slide 15).
+
+**At large batch, raise the weight decay.** Fitted against batch size, the best weight decay follows one power law from batch 8 to 256,
+while the best learning rate stops following its power law above batch 64 (Quiz 2 review, slide 34). At batch 512, multiplying the weight
+decay by 8 beat multiplying the learning rate by 8, or both by $\sqrt{8}$, at every seed, though all three have the same product (Quiz 2
+review, slides 35 and 36, ≈17:14–18:46). Keeping the batch-64 pair, a product eight times too small, cost 0.07 to 0.11.
+
 ## In practice
 
 - Tuning weight decay is partly tuning the learning rate, so the two can be traded against each other (≈1:16:43).
@@ -106,5 +127,5 @@ but only just: the three settings end between about 3.28 and 3.30. Use it as evi
 
 ## Related pages
 
-[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Hyperball](hyperball.md) · [Optimizers](optimizers.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Debugging training](debugging-training.md) ·
+[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) · [Hyperball](hyperball.md) · [Optimizers](optimizers.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Debugging training](debugging-training.md) ·
 [Muon](muon.md#what-large-runs-add), which also needs weight decay at scale

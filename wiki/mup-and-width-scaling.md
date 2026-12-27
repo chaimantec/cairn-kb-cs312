@@ -1,7 +1,7 @@
 # µP and width scaling (the abc parametrization)
 
 How to choose output multipliers, initialization scales and per-layer learning rates so that a network behaves the same way at every width. Also
-written *muP* or *mu P*. (The letters stand for "maximal update parametrization", which the lecture does not spell out.) Source: [Lecture 4](05-mup-muon-scaling-optimizers.md), ≈0:05–48:44; slide numbers are PDF pages.
+written *muP* or *mu P*. (The letters stand for "maximal update parametrization", which the lecture does not spell out.) Sources: [Lecture 4](05-mup-muon-scaling-optimizers.md), ≈0:05–48:44, and the [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md), questions 1 and 5; slide numbers are PDF pages of each deck.
 The derivation follows Everett et al., "Scaling Exponents Across Parameterizations and Optimizers"; µP itself is from Greg Yang and others.
 
 ## The problem
@@ -95,11 +95,32 @@ NTK is a partial exception: per-layer rates alone make it slightly worse, 2.592 
 
 *Lecture 4, slide 32 — measured alignment over training for four families: every curve starts at 0.5, and the readout layer (orange) rises highest during warmup. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_04.pdf)*
 
+## Depth and the readout, on the course's model
+
+The [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) uses Assignment 2's version of these ideas. Its µP, for width
+multiplier $m = n/512$, initializes the embedding as $G/512$ instead of $G/n$ and the readout as $G/\sqrt{512}$, multiplies the readout by
+$1/m$ and gives hidden matrices the learning rate $\eta/m$, where $G$ is a fixed Gaussian matrix (quiz paper, Q5).
+
+**Width.** On the course model at 153.6M tokens, the baseline's best learning rate falls roughly as one over the width while µP's stays flat
+(Quiz 2 review, slides 26 and 30). Fitted across widths 128 to 1024, the baseline's exponent is −0.96 (Quiz 2 review, slide 31).
+
+**The readout.** *Almost-µP* takes µP but keeps the baseline's readout initialization and multiplier. At width 1024 its best learning rate
+is 0.87 times the width-512 one, against 0.96 for µP and 0.44 for the baseline, and reusing the width-512 rate costs 0.0175 in loss against
+µP's 0.0135 (Quiz 2 review, slides 27 and 28). "The readout is actually a very small contribution relative to the rest of the network" (Quiz 2 review, ≈11:41).
+
+**Depth.** Assignment 2's depth stress test multiplies each residual branch by $c_L$ and scales the blocks' learning rate and Adam
+$\epsilon$ with the depth ratio $r = L/2$: *depth-µP* uses $r^{-1/2}$ for all three, *CompleteP* uses $r^{-1}$ for the multiplier and
+$\epsilon$ and leaves the learning rate alone (quiz paper, Q1). The choice is the alignment question of
+[the rule behind every step](#the-rule-behind-every-step), counted over depth. Independent random blocks add like random terms, which
+depth-µP's square root corrects; one block copied at every depth is fully aligned, which CompleteP's $1/r$ corrects (Quiz 2 review, ≈3:11–3:58). The
+evidence agrees: with independent blocks depth-µP had the lowest loss after five updates at depths 100 and 1,000, and CompleteP
+"overcorrected" (Quiz 2 review, slides 5 and 9); with one shared block, CompleteP beat standard µP at all eight seeds tested (Quiz 2 review, slide 10).
+
 ## How far to trust it
 
 - It counts orders of growth and assumes that leading terms do not cancel, which is not proved (Lecture 4, slide 27, ≈37:56–38:42).
 - It ignores constant factors and nonlinearities, and treats Adam as sign descent.
-- It covers width only. The lecture does not derive rules for depth or training length.
+- It covers width only. The lecture does not derive rules for depth or training length; the Quiz 2 review uses depth rules from the assignment (above).
 - µP is not the best performer in every comparison (≈47:12).
 
 Hashimoto's summary is that rough order-of-magnitude calculation is the right tool here, for the same reason as in the [noisy quadratic model](noisy-quadratic-model.md): the aim is the large-scale behaviour of the system (Lecture 4, slide 35, ≈46:26).
@@ -107,4 +128,4 @@ Hashimoto's summary is that rough order-of-magnitude calculation is the right to
 ## Related pages
 
 [Muon](muon.md) reaches the same goal by constraining the update. [Hyperball](hyperball.md) gets better transfer by fixing the weight norm. See also [hyperparameter tuning](hyperparameter-tuning.md),
-[learning-rate sweeps](learning-rate-sweeps.md) and [debugging training](debugging-training.md), which covers Xavier initialization.
+[learning-rate sweeps](learning-rate-sweeps.md) and [debugging training](debugging-training.md), which covers Xavier initialization. The [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) works through these questions on the course's model.

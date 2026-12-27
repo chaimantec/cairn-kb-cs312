@@ -65,6 +65,10 @@ yours is selected for a quiz, and more if it tricks many classmates (≈19:26).
   staff calibrate: the instructors, without running assignment-specific experiments, scored about 70%, and so did Opus; Opus with the experiments
   and the report scored about 100% (Quiz 1 review, slide 3). Each answer comes with the experiment behind it, papers on the topic, and "potential
   mental model updates" that the slides call likely flawed (slide 4).
+- **The second quiz** (Optimization 1, titled "Hyperparameter Scaling" on the paper: seven questions, 20 points each, 140 points, 40
+  minutes; [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md)). It has the new format: each question restates the assignment setting it starts from and lists every change, an
+  adjacent interval earns half the points, and three rationale fields per question (problem cited, what it showed with numbers, why it
+  implies the answer) "can return 75% of missed points" (quiz paper, page 1; Quiz 2 review, slide 2).
 
 To prepare, run a broad range of experiments, understand them well enough to cite, and come to tutorials (≈22:30).
 
@@ -72,7 +76,9 @@ To prepare, run a broad range of experiments, understand them well enough to cit
 
 Thirty-minute discussions between four students and one staff member, starting in week three. They cover the
 last assignment and quiz. Running code without understanding it earns a fail; a high pass needs some
-generalization beyond the assignment (Lecture 1, slide 21, ≈25:34–27:07).
+generalization beyond the assignment (Lecture 1, slide 21, ≈25:34–27:07). At the end of the Quiz 2 review, Hashimoto announces that
+tutorials are starting and asks students to fill out the survey used to assign them. The bonus questions submitted with the homework had
+not been used yet, but probably would be in tutorials, with bonus points awarded the same way (Quiz 2 review, ≈20:17).
 
 ## Compute
 

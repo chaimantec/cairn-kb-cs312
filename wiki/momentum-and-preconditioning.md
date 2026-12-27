@@ -77,6 +77,12 @@ fan out as the batch grows (Lecture 3, slides 26 and 29, ≈41:11–42:45, ≈48
 which Hashimoto finds "a little bit crazy" (Lecture 3, slide 27, ≈43:32–44:17). Two qualifications from the slide: properly tuned Adam at batch size
 1 did better than both, and SGD's loss climbs steeply as soon as the batch grows, from 3.80 at batch 1 to about 5.06 at batch 64.
 
+**On the course's own model.** Assignment 2's momentum sweep at 614.4M tokens shows the same split (Quiz 2 review, slide 21). At batch 8
+the loss barely moves with $\beta_1$: 2.9725 with no momentum, 2.9316 at its best, $\beta_1 = 0.98$. At batch 256 it falls from 3.2327
+with no momentum to 2.9701 at 0.9 and climbs steeply after, to 3.1257 at 0.99. In the quiz's own runs, removing momentum cost 0.028 at
+batch 8 and 0.25 at batch 256 (Quiz 2 review, slide 24), "a truly catastrophic number" (Quiz 2 review, ≈10:56). See the
+[Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md#q4-batch-size-and-momentum).
+
 ## What this means in practice
 
 - Sophisticated optimizers mainly **push the usable batch size higher**. That matters because large batches can be spread over many machines (≈43:32).

@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do Lecture 4's deck and Quiz 1's paper and answer slides, checked on 2026-12-27), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do Lecture 4's deck and the papers and answer slides of Quizzes 1 and 2, checked on 2026-12-27), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -153,3 +153,14 @@ Deck: [basics_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/
 | 30 | A chart from Wortsman et al. (2023). |
 | 35 | Figure 1 of Defazio (2025), "AdamC". |
 | 6, 8–11, 13, 14, 18, 20–22, 27–29, 36–39, 42, 43, 45, 48–50 | No third-party content identified: the course's own charts and diagram. |
+
+### Quiz 2 review — Optimization Hyperparameter Invariants Predictions
+
+Deck: [hyperparameter_scaling_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_answer_slides.pdf).
+Rendered: 23 slides, in `raw/images/06-optimization-hyperparameter-invariants-quiz/`. The quiz paper,
+[hyperparameter_scaling_prediction_quiz.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_prediction_quiz.pdf),
+is transcribed as text in `raw/quizzes/` and not rendered.
+
+| Slide | Third-party content (as identifiable from the slide or the review) |
+| --- | --- |
+| 5, 6, 9, 10, 12, 13, 15–19, 21, 22, 24, 26–28, 30–32, 34–36 | No third-party content identified: the course's own charts, from its playtest of Assignment 2 and the quiz's key runs, and question text pasted from its own quiz paper. |

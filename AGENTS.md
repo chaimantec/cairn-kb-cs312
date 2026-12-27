@@ -109,6 +109,7 @@ printed slips, which slides were rendered and why) goes in
 | 3 Quiz 1 (Basics) review | 29 of 52 pages | every answer slide with a chart, photograph or diagram of its own; tables are transcribed, and crops of slides 18 and 36 are not rendered again |
 | 4 Noisy quadratic model (course Lecture 3) | 30 of 50 pages | every slide with a chart or diagram of its own; eleven show a later frame of an animation, the last one except on slide 12 |
 | 5 µP and Muon (course Lecture 4) | 16 of 49 pages | every slide with a chart or diagram of its own; tables and the constraint derivation are transcribed instead |
+| 6 Quiz 2 (Optimization 1) review | 23 of 36 pages | every answer slide with a chart of its own; pasted question text and the table of slide 7 are transcribed |
 
 ## Provenance
 

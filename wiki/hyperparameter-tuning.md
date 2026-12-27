@@ -91,6 +91,11 @@ Treat them as one group's fit. The same slide lists six other published rules, a
 (Lecture 2, ≈38:47). There are two ways out of re-tuning at every size: find a scaling rule that holds in your setting, or
 change the training so that the optimum stays put. Lecture 3's [Hyperball](hyperball.md) is an example of the second.
 
+On the course's d8 model, Assignment 2 found the same kind of bend. Fitted against batch size, the best learning rate follows a power law
+from batch 8 to 64 and then falls below it, so the extrapolated rate costs 0.130 in loss at batch 256, while the best weight decay keeps
+to its own power law (Quiz 2 review, slide 34). At batch 512 the better way to adapt was to scale the weight decay, not the learning rate
+(Quiz 2 review, slide 35); see [weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md#the-product-of-learning-rate-and-weight-decay-on-the-courses-model).
+
 ## Affording it
 
 - **Make the optimum stay put.** With the right multipliers, initializations and per-layer learning rates, one base learning rate can be tuned on a small model and reused on a wider
@@ -107,5 +112,5 @@ change the training so that the optimum stays put. Lecture 3's [Hyperball](hyper
 
 ## Related pages
 
-[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Scaling laws](scaling-laws.md) · [Training stochasticity](training-stochasticity.md) ·
+[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Scaling laws](scaling-laws.md) · [Training stochasticity](training-stochasticity.md) ·
 [The d8 model organism](d8-model-organism.md) · [Noisy quadratic model](noisy-quadratic-model.md) · [µP and width scaling](mup-and-width-scaling.md)

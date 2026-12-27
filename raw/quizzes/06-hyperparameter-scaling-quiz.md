@@ -4,7 +4,7 @@ catalog_position: 6
 pages: 14
 source_pdf: https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_prediction_quiz.pdf
 method: "transcribed from the PDF's text layer, which is clean typeset text apart from a diagonal watermark ('DO NOT ANSWER HERE', split into letters) on the question pages; the reference chart on page 4 is described in prose; the appendix code is reduced to the runs it launches, and the answer sheet (pages S1-S2) is summarized"
-transcribed_by: "Claude Opus 5.5, from the text layer extracted under Claude Opus 5.6 in the same session (see BUILD_LOG.md, run 5)"
+transcribed_by: "Claude Opus 5.5, from the text layer extracted by Claude Opus 5.6 in the same session, before Claude Opus 5.6's safeguards flagged this session with the category [frontier_llm], and Claude Opus 5.5 answered from then on (see BUILD_LOG.md, run 5)"
 ---
 
 # Outcome Prediction Quiz: Hyperparameter Scaling — question paper

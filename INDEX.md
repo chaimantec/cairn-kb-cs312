@@ -7,13 +7,13 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 5 of the 18 recordings in the catalog.** **Lectures 1, 2, 3 and 4** and the **review of Quiz 1 ("Basics")** are here,
+> **Coverage: 6 of the 18 recordings in the catalog.** **Lectures 1, 2, 3 and 4** and the **reviews of Quiz 1 ("Basics") and Quiz 2 ("Optimization 1")** are here,
 > each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 5–12, the
-> other five quiz reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
+> other four quiz reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
 > **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3 and 4 are the catalog's fourth and fifth videos**, and
-> their files start with `04-` and `05-`. The third video is the review of the first quiz, and its files start with `03-`.
+> their files start with `04-` and `05-`. The third and sixth videos are the reviews of the first and second quizzes, and their files start with `03-` and `06-`.
 
 ## How to read this knowledge base
 
@@ -21,7 +21,7 @@ generalization, and a final unit in a different setting. The course website is
   their claims, and link to each other.
 - The **slide file** in `raw/slides/` has the full text of every slide, with figures described in prose. Prefer
   it for exact numbers, equations and code. The decks print no slide numbers, so slide N is PDF page N.
-- For the quiz review, the **quiz paper** itself is in `raw/quizzes/` as text, and its answer slides are the slide file.
+- For the quiz reviews, the **quiz paper** itself is in `raw/quizzes/` as text, and its answer slides are the slide file.
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
@@ -31,10 +31,11 @@ generalization, and a final unit in a different setting. The course website is
 
 ### Images
 
-Lectures 1, 2, 3 and 4 have images: 22 of 64 slides, 38 of 57, 30 of 50 and 16 of 49. So does the Quiz 1 review: 29 of its 52 answer slides.
+Lectures 1, 2, 3 and 4 have images: 22 of 64 slides, 38 of 57, 30 of 50 and 16 of 49. So do the quiz reviews: 29 of Quiz 1's 52 answer slides and 23 of Quiz 2's 36.
 Each is shown under its `## Slide N` heading in the slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md),
 [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md), [Quiz 1](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md),
-[3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md)), and in wiki passages that cite it.
+[3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md),
+[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md)), and in wiki passages that cite it.
 No other lecture or quiz review has any.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame.
 
@@ -71,6 +72,12 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   parametrization, µP); then Muon, from idea to large-scale use, the evidence against its neat explanation, and the class's questions.
   ([transcript](raw/transcripts/05-mup-muon-scaling-optimizers.md),
   [slides](raw/slides/05-mup-muon-scaling-optimizers.md))
+- [Quiz 2 review — Optimization Hyperparameter Invariants Predictions](wiki/06-optimization-hyperparameter-invariants-quiz.md): the seven questions of the
+  Optimization 1 quiz ("Hyperparameter Scaling"), each with its measured answer and the reasoning behind it: a block shared across 1,000
+  layers under µP, depth-µP and CompleteP; the learning-rate-times-weight-decay product and a quadratic rule for being off it; extrapolating
+  Hyperball's best learning rate; momentum at batch 8 and 256; "almost-µP" and the readout; Hyperball across widths; and scaling learning rate
+  or weight decay to batch 512. ([transcript](raw/transcripts/06-optimization-hyperparameter-invariants-quiz.md),
+  [answer slides](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [quiz paper](raw/quizzes/06-hyperparameter-scaling-quiz.md))
 
 ## Topic pages
 
@@ -106,12 +113,14 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   deep learning does not use the optimal algorithms of convex theory.
 - [The noisy quadratic model](wiki/noisy-quadratic-model.md): definition, the two-term loss formula, the critical batch size, and the model's limits.
 - [Momentum and preconditioning](wiki/momentum-and-preconditioning.md): effective learning rate, over- and underdamping, and why both tools pay
-  off only with large batches, with the evidence.
+  off only with large batches, with the evidence, including the course model's momentum sweep.
 - [Weight decay and the effective learning rate](wiki/weight-decay-and-effective-learning-rate.md): scale invariance, why norms grow, the
-  equilibrium norm, and weight decay as a control on the learning rate.
-- [Hyperball](wiki/hyperball.md): the algorithm that fixes weight norms (AdamH, MuonH), which weights to leave alone, and its results.
+  equilibrium norm, weight decay as a control on the learning rate, and on the course model the learning-rate-times-weight-decay product rule
+  and why to raise weight decay at large batch.
+- [Hyperball](wiki/hyperball.md): the algorithm that fixes weight norms (AdamH, MuonH), which weights to leave alone, its results, and how its best
+  learning rate moves with tokens and width on the course model.
 - [µP and width scaling](wiki/mup-and-width-scaling.md): how to scale multipliers, initialization and per-layer learning rates with width; the constraints for Adam, a worked check
-  of one table entry, the standard, NTK, µP and mean-field recipes, and how well they transfer.
+  of one table entry, the standard, NTK, µP and mean-field recipes, how well they transfer, and depth-µP, CompleteP and the readout on the course model.
 - [Muon](wiki/muon.md): the algorithm, its operator-norm motivation, Newton–Schulz iteration, results, patches for large runs, and why its success is not fully explained.
 
 **Experiments on the course's model**

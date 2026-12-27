@@ -22,6 +22,7 @@ every build follows, and each lesson in general form, are in
 | 3 The Noisy Quadratic Model, Momentum & Weight Decay (catalog position 4) | Run 2 (2026-12-26) |
 | 4 µP & Muon: Scaling Optimizers to Infinite Width (catalog position 5) | Run 3 (2026-12-27) |
 | Quiz 1 (Basics) review (catalog position 3) | Run 4 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
+| Quiz 2 (Optimization 1) review (catalog position 6) | Run 5 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
 
 ## Runs
 
