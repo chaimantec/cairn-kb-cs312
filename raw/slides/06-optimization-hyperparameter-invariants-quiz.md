@@ -313,9 +313,9 @@ near −0.4.
 
 Top right, the text of part (b) and its four options, as on slide 14.
 
-**This "rule of thumb" give us ~ 0.03, which resolves to option 4 (≥=0.25)**
+**This "rule of thumb" give us ~ 0.03, which resolves to option 4 (>=0.25)**
 
-*Printed slip: the boundary of option 4 is .025, not 0.25. The text layer has the sign as "≥", followed by "=".*
+*Printed slip: the boundary of option 4 is .025, not 0.25. The text layer reads ">=0.25"; on the page the first character shows as a placeholder glyph.*
 
 **Figure** (the right panel of the image whose left panel is on slide 15; a fragment of the left panel's title, ")²", shows at the page's
 left edge): "Applied to Q2: cosine 1.2288B grid (points = measured)". y "excess over reference" from 0 to about 0.045; x "LR×WD relative
@@ -746,9 +746,9 @@ We are 2^3 less on the LR*WD product.
 **We know this should be a decent bit worse, but how much worse?**
 
 - One way – 0.15 is much worse! As bad as just naively scaling batch linearly. (0.13)
-- We had that each doubling costs ~ 0.01 so log_2(8)^2 * 0.01 \approx. 0.082
+- We had that each doubling costs ~ 0.01 so `log_2(8)^2 * 0.01 \approx. 0.082`
 
-*As printed, with "\approx" as raw LaTeX. The arithmetic as written gives 9 × 0.01 = 0.09.*
+*As printed, with `\approx` as raw LaTeX. The arithmetic as written gives 9 × 0.01 = 0.09.*
 
 **Figure, left**, "Q7(b) cost of keeping the B=64 pair (key: option 3, [.05, .15))": "L_A − min(L_A..L_E)" from 0 to 0.200, dashed lines
 at .02, .05 and .15. Bars: seed 42, 0.106; seed 43, 0.072; seed 44, 0.084.

@@ -13,8 +13,8 @@ Same settings as runs 1-4 (public repo, `chaimantec <nantapon@chaimantec.com>`, 
 - [x] raw/slides/06 — answer slides transcribed from page images, headings verified
 - [x] raw/quizzes/06 — quiz paper from its text layer
 - [x] raw/transcripts/06 — edited, checked against `original/`
-- [ ] raw/images/06 — rendered, embedded
-- [ ] wiki/06 page
+- [x] raw/images/06 — rendered, embedded
+- [x] wiki/06 page
 - [ ] Topic pages updated
 - [ ] sources.md, INDEX.md, AGENTS.md, LICENSE.md, kb.json, BUILD_LOG.md
 - [ ] verify_kb.py clean, review section read

@@ -145,7 +145,7 @@ $L_A \lt L_C \lt L_B$ · Option 4: $L_B \lt L_C \lt L_A$. Choose one option for 
 
 *From the assignment (reference only).* Recall that we studied width scaling at 153.6M tokens, with hidden width $n$ ($n/64$ heads),
 $n_0 = 512$, $m = n/n_0$ and peak base LR $\eta$. $G$ is one fixed matrix of standard Gaussian draws (entries truncated at ±3), shared by
-the embedding and the readout; "$G/n$" means those draws divided by $n$, so its entries have standard deviation about $1/n$. For reference,
+the embedding and the readout; the notation $G/n$ means those draws divided by $n$, so its entries have standard deviation about $1/n$. For reference,
 here are the scaling rules for both the course baseline and µP.
 
 | Setting | Course baseline | µP |
