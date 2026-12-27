@@ -1,7 +1,7 @@
 # The Hessian and curvature
 
 The gradient tells you which way is down. The *Hessian*, the matrix of second derivatives, tells you how the slope itself changes, and so how large a step is safe. Source:
-[Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md), ≈26:14–38:41, and [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md) where named; slide numbers are PDF pages, and times without a source are from Lecture 5.
+[Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md), ≈26:14–38:41, [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md) and the [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) where named; slide numbers are PDF pages, and times without a source are from Lecture 5.
 
 ## Definition and how to read it
 
@@ -62,6 +62,7 @@ The chart does not settle whether noisier training ends up with fewer negative e
 - [Adaptive step sizes](adaptive-step-sizes.md): RMSProp's settled preconditioner is a diagonal solution to a problem whose unrestricted answer would be $\frac{1}{2}H$, plus a term that slows it down (Lecture 6, slides 51–54).
 - [Flat minima](flat-minima-and-sam.md): the largest eigenvalue depends on how the weights are parametrized, which limits it as a predictor of generalization (Lecture 6, slide 63).
 - [Critical points](critical-points.md): the share of negative eigenvalues tells saddles from minima.
+- On the course's model, the top-10 eigendirections carry little useful descent: removing them from each SGD-with-momentum update costs nothing over 300 steps, and keeping only them makes no progress ([Quiz 3 review](09-optimization-loss-landscapes-quiz.md#q7-training-in-the-top-subspace), slide 38).
 
 ## Related pages
 

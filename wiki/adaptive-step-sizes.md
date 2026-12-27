@@ -1,6 +1,6 @@
 # Adaptive step sizes: what RMSProp and Adam are doing
 
-Adam divides each step by a running average of gradient sizes. This page explains what that achieves, using the [edge of stability](edge-of-stability.md). Source: [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), slides 34–55, ≈36:35–55:28; slide numbers are PDF pages. The analysis is of
+Adam divides each step by a running average of gradient sizes. This page explains what that achieves, using the [edge of stability](edge-of-stability.md). Source: [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), slides 34–55, ≈36:35–55:28; slide numbers are PDF pages. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) adds one measurement on the course's model, labelled as such. The analysis is of
 RMSProp, which is [Adam](optimizers.md#adamw) without momentum, trained with full batches.
 
 ## Effective step size and effective sharpness
@@ -43,6 +43,12 @@ $$\min_{P \text{ diagonal}, \thinspace P \succeq 0} \enspace \mathrm{trace}(P) +
 *Lecture 6, slide 54 — optimization speed on a log scale: the first term alone (orange) is faster than RMSProp's own preconditioner (blue) almost throughout. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pdf)*
 
 So RMSProp is as close to a second-order method as a diagonal matrix can get, plus a term that holds it back. Kotha suggests this could inspire a better algorithm (≈54:40).
+
+## Normalization amplifies whatever it is fed
+
+The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md#q7-training-in-the-top-subspace) shows the other side of dividing by gradient size. On the course's model, feeding AdamW only the component of each gradient in the top-10
+eigenspace of the Hessian, a small part of it, sent the validation loss from 3.32 to 6.86 in 300 steps. Adam "will divide it by the second-moment normalizer and make it basically unit-sized" (Quiz 3 review, slide 39, ≈21:57), so
+tiny, unhelpful gradients become full-size steps.
 
 ## Limits
 

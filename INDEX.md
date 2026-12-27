@@ -7,13 +7,14 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 8 of the 18 recordings in the catalog.** **Lectures 1, 2, 3, 4, 5 and 6** and the **reviews of Quiz 1 ("Basics") and Quiz 2 ("Optimization 1")** are here,
+> **Coverage: 9 of the 18 recordings in the catalog.** **Lectures 1, 2, 3, 4, 5 and 6** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1") and Quiz 3 ("Optimization 2")** are here,
 > each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 7–12, the
-> other four quiz reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
+> other three quiz reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
 > **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4, 5 and 6 are the catalog's fourth, fifth, seventh and eighth videos**, and
-> their files start with `04-`, `05-`, `07-` and `08-`. The third and sixth videos are the reviews of the first and second quizzes, and their files start with `03-` and `06-`.
+> their files start with `04-`, `05-`, `07-` and `08-`. The third, sixth and ninth videos are the reviews of the first, second and third quizzes, and their files start with `03-`, `06-` and `09-`.
+> The ninth video's title calls its quiz "Quiz 2"; its slides, its paper and this knowledge base call it **Quiz 3** (Optimization 2).
 
 ## How to read this knowledge base
 
@@ -21,7 +22,8 @@ generalization, and a final unit in a different setting. The course website is
   their claims, and link to each other.
 - The **slide file** in `raw/slides/` has the full text of every slide, with figures described in prose. Prefer
   it for exact numbers, equations and code. The decks print no slide numbers, so slide N is PDF page N.
-- For the quiz reviews, the **quiz paper** itself is in `raw/quizzes/` as text, and its answer slides are the slide file.
+- For the quiz reviews, the **quiz paper** itself is in `raw/quizzes/` as text, and its answer slides are the slide file. For Quiz 3
+  the course also published typeset **solutions** with tables of measured values; they are in the same quiz file.
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
@@ -31,11 +33,11 @@ generalization, and a final unit in a different setting. The course website is
 
 ### Images
 
-Lectures 1, 2, 3, 4, 5 and 6 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65 and 37 of 70. So do the quiz reviews: 29 of Quiz 1's 52 answer slides and 23 of Quiz 2's 36.
+Lectures 1, 2, 3, 4, 5 and 6 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65 and 37 of 70. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36 and 27 of Quiz 3's 39.
 Each is shown under its `## Slide N` heading in the slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md),
 [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md), [Quiz 1](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md),
 [3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md),
-[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md)), and in wiki passages that cite it.
+[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md)), and in wiki passages that cite it.
 No other lecture or quiz review has any.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame. In Lecture 6, 24 slides are animations, and every image of them shows the last frame.
 
@@ -88,6 +90,13 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   whether flat minima generalize better, sharpness-aware minimization (SAM), and the class's questions.
   ([transcript](raw/transcripts/08-sharpness-edge-of-stability-flat-minima.md),
   [slides](raw/slides/08-sharpness-edge-of-stability-flat-minima.md))
+- [Quiz 3 review — Optimization Loss Landscapes Predictions](wiki/09-optimization-loss-landscapes-quiz.md): the seven questions of the
+  Optimization 2 quiz, each with its measured answer and the reasoning behind it: when forked runs can still be weight-averaged at a higher
+  learning rate or with less shared training; fixing a peak learning rate set too high or too low mid-run; an EMA of the weights at constant
+  learning rate and in a cooldown; dips and rewarms and the learning-rate area they remove; full-batch training above the edge of stability
+  and at different depths; weight decay as a knob on sharpness; and AdamW fed only the top Hessian directions.
+  ([transcript](raw/transcripts/09-optimization-loss-landscapes-quiz.md),
+  [answer slides](raw/slides/09-optimization-loss-landscapes-quiz.md), [quiz paper and solutions](raw/quizzes/09-optimization2-quiz.md))
 
 ## Topic pages
 
@@ -136,9 +145,9 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 **Loss landscapes**
 
 - [Weight averaging, ensembling and basins](wiki/weight-averaging-and-basins.md): when averaging two models' weights gives a better one, a table of where it works and fails, model soups,
-  task vectors, neuron matching, and how much shared training is needed.
-- [The river valley](wiki/river-valley.md): evidence that training oscillates, hidden progress, why loss drops when the learning rate decays, rewarming, averaging iterates, and estimating
-  the loss at many token budgets from one run.
+  task vectors, neuron matching, and how much shared training is needed, measured on the course's model.
+- [The river valley](wiki/river-valley.md): evidence that training oscillates, hidden progress, why loss drops when the learning rate decays, rewarming, averaging iterates, estimating
+  the loss at many token budgets from one run, and on the course's model the transients and lasting costs that changes of learning rate leave.
 - [Edge of stability](wiki/edge-of-stability.md): progressive sharpening, why sharpness settles near 2 divided by the learning rate, self-stabilization, gradient flow against the central flow, and a table of
   where the threshold sits with momentum, small batches and RMSProp.
 - [Adaptive step sizes](wiki/adaptive-step-sizes.md): what RMSProp and Adam achieve by dividing by gradient size: effective sharpness, automatic step sizes, flatter regions, what their learning rate really does, and

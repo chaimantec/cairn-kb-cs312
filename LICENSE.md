@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5 and 6 and the papers and answer slides of Quizzes 1 and 2, checked on 2026-12-27), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5 and 6 and the papers and answer slides of Quizzes 1 and 2, and the paper, solutions and answer slides of Quiz 3, checked on 2026-12-27), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -218,3 +218,22 @@ is transcribed as text in `raw/quizzes/` and not rendered.
 | Slide | Third-party content (as identifiable from the slide or the review) |
 | --- | --- |
 | 5, 6, 9, 10, 12, 13, 15–19, 21, 22, 24, 26–28, 30–32, 34–36 | No third-party content identified: the course's own charts, from its playtest of Assignment 2 and the quiz's key runs, and question text pasted from its own quiz paper. |
+
+### Quiz 3 review — Optimization Loss Landscapes Predictions
+
+Deck: [optimization2_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/optimization2_answer_slides.pdf).
+Rendered: 27 slides, in `raw/images/09-optimization-loss-landscapes-quiz/`. The quiz paper,
+[optimization2_prediction_quiz.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/optimization2_prediction_quiz.pdf), and its
+[solutions](https://deep-learning-alchemy.github.io/assets/quizzes/optimization2_solutions.pdf) are transcribed as text in `raw/quizzes/`
+and not rendered.
+
+| Slide | Third-party content (as identifiable from the slide or the review) |
+| --- | --- |
+| 17 | Figure 10 and the title block of Hägele et al., "Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations". |
+| 22 | Equation (1), its explanation and three figure panels of Tissue et al., "Scaling Law with Learning Rate Annealing" (arXiv 2408.11029). |
+| 27 | Figure 31 and the title block of Cohen et al., "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability". |
+| 3, 4, 6–10, 12, 13, 15, 16, 18–21, 23, 24, 26, 28, 30, 34, 36, 38, 39 | No third-party content identified: the course's own charts, from Assignment 3 and the quiz's key runs, and question text and sketches pasted from its own quiz paper. |
+
+Not rendered, but transcribed or quoted in the slide file: slide 5 (the abstract and Table 2 of Altıntaş et al., "Disentangling Linear
+Mode Connectivity", arXiv 2312.09832), slide 11 (equation (18) of arXiv 2305.17212, credited on the slide to "Konsson et al") and slide 31
+(a paragraph of appendix D of Cohen et al.).

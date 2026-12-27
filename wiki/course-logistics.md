@@ -73,6 +73,10 @@ yours is selected for a quiz, and more if it tricks many classmates (≈19:26).
   adjacent interval earns half the points, and three rationale fields per question (problem cited, what it showed with numbers, why it
   implies the answer) "can return 75% of missed points" (quiz paper, page 1; Quiz 2 review, slide 2).
 - **Second quiz results** (Lecture 5, slide 2, out of 140; not discussed in the recording). Random guessing averages 55.1. The 18 students without an assignment averaged 80.7. The 84 with one averaged 83.3 on exam marks alone and 107.6 with rationale credit.
+- **The third quiz** (Optimization 2: seven questions, 130 points, 20 for each of the first six and 10 for the last;
+  [Quiz 3 review](09-optimization-loss-landscapes-quiz.md)). The format adds a third part to each question: "the diff", the exact code patch to the released assignment
+  starter that produced the answer key, printed in an appendix. Options may be sketches, judged on their shape. The course also published
+  typeset solutions with the measured values (quiz paper, page 1). The slides call it "Quiz 3"; the video's title calls it "Quiz 2".
 
 To prepare, run a broad range of experiments, understand them well enough to cite, and come to tutorials (≈22:30).
 

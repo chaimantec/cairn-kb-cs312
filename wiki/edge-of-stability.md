@@ -1,7 +1,7 @@
 # The edge of stability
 
 Why does a network's sharpness rise during training and then stop at a value set by the learning rate? This page explains the effect, the mechanism that causes it, and the *central flow*, an equation that predicts the smoothed course of training. Source:
-[Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), which follows the tutorial at <https://centralflows.github.io>; slide numbers are PDF pages.
+[Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), which follows the tutorial at <https://centralflows.github.io>; slide numbers are PDF pages. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) adds measurements on the course's model, always labelled "Quiz 3 review"; other slides and times are Lecture 6's.
 
 ## The effect
 
@@ -64,7 +64,10 @@ With full batches successive gradients point in opposite directions, so momentum
 
 ## Limits
 
-The picture is less clean for cross-entropy loss, minibatches, full optimizers such as AdamW, and very high learning rates (Lecture 6, slide 56, ≈55:28–56:13). Assignment 3 has students measure it on the course's model; the results are not in this knowledge base.
+The picture is less clean for cross-entropy loss, minibatches, full optimizers such as AdamW, and very high learning rates (Lecture 6, slide 56, ≈55:28–56:13). Assignment 3 has students measure it on the course's model with full-batch gradient descent on a few sequences, and the [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) shows what they find
+(questions 5 and 6). Sharpness passes $2/\eta$ and overshoots it, by more at a larger step: with 256 sequences at $\eta$ = 0.2, $\eta\lambda_{\max}$ has a median of about 4.7, not 2, and the run does not diverge. Once the few
+sequences are memorized, sharpness falls off the edge, later with more data (Quiz 3 review, slides 26 and 28). Deeper networks reach the edge sooner: depth 16 at update 225, depth 8 at 375, depth 4 at 575 (Quiz 3 review,
+slide 30), as the original paper also reports. And weight decay moves sharpness at nearly fixed loss; see [flat minima and SAM](flat-minima-and-sam.md#the-evidence).
 
 ## Related pages
 

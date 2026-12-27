@@ -4,7 +4,7 @@ A learning-rate *schedule* says how the learning rate changes over a run. The co
 [d8 model](d8-model-organism.md), warms up linearly from zero to the peak over the first 1% of steps and then decays linearly to zero.
 This page collects what the course has measured about warmup and decay. Sources: the
 [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) (its answer slides are cited as "Quiz 1 review, slide N"),
-[Lecture 2](02-hyperparameter-tuning-scaling-laws-debugging.md), [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md) and
+[Lecture 2](02-hyperparameter-tuning-scaling-laws-debugging.md), [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), the [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) and
 [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md); slide numbers are PDF pages.
 
 ## The schedules in the course code
@@ -70,7 +70,9 @@ People use linear because it has one less hyperparameter to tune (≈17:47).
 **Rewarming and horizon-free schedules** (Lecture 5). If a high learning rate makes hidden progress, a run can decay, warm up again and continue at little cost. In Wen et al. (2024), one run with three decays roughly
 matches three separate cosine runs (Lecture 5, slide 45, ≈44:49). That gives the loss at several token budgets from one run. Another way is to branch short cooldowns off one stable phase. Since the best
 learning rate falls with longer horizons, the WSqD schedule also lowers the stable rate, as the inverse square root of the step. It ends below WSD at all four horizons shown, by 0.003 to 0.02
-(Lecture 5, slides 49–50, ≈49:27–50:14). Assignment 3 tests such schedules on the course's model; the results are not in this knowledge base.
+(Lecture 5, slides 49–50, ≈49:27–50:14). Assignment 3 tests such schedules on the course's model. Its dips and
+rewarms, and a run whose peak rate was set wrong and corrected mid-run, are in the [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) (questions 2 to 4): the lasting cost of a change follows the area of
+learning rate removed, an instant return to the peak beats a gradual one, and fixing a too-low rate late is worse than leaving it; see [the river valley](river-valley.md#on-the-courses-model).
 
 **A decay also sharpens the landscape** (Lecture 6). Sharpness settles near $2/\eta$, so lowering the learning rate $\eta$ shrinks the oscillation but also lets the run move into sharper regions (Lecture 6 ≈27:13–28:01); see [edge of stability](edge-of-stability.md).
 

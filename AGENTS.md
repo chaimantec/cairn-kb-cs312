@@ -66,6 +66,8 @@ printed slips, which slides were rendered and why) goes in
 - Quiz recordings pair with the quiz PDF and the answer-slides PDF, not with a lecture deck. The answer slides are the slide file
   (`raw/slides/NN-…`, images as for a deck); the quiz paper is typeset text, so transcribe it from its text layer into
   `raw/quizzes/NN-…`, reducing code diffs to the runs they launch. The wiki page quotes each question before its answer.
+- If the site also publishes typeset solutions for a quiz, transcribe them into the same quiz file after each question: they carry the
+  measured values the answer slides only plot. Name a quiz by its slides and paper; video titles can number it differently, so say so.
 
 ## Transcripts
 
@@ -114,6 +116,7 @@ printed slips, which slides were rendered and why) goes in
 | 6 Quiz 2 (Optimization 1) review | 23 of 36 pages | every answer slide with a chart of its own; pasted question text and the table of slide 7 are transcribed |
 | 7 Loss landscapes (course Lecture 5) | 38 of 65 pages | every slide with a chart or diagram of its own; the table and equations are transcribed, and slide 11 repeats a Lecture 2 chart |
 | 8 Sharpness (course Lecture 6) | 37 of 70 pages | every slide with a chart or diagram of its own; 24 show the last frame of an animation; equations and tables are transcribed instead |
+| 9 Quiz 3 (Optimization 2) review | 27 of 39 pages | every answer slide with a chart, schedule or answer sketches of its own; pasted question text, tables, an abstract and a paper's paragraph are transcribed |
 
 ## Provenance
 

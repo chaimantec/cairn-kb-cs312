@@ -2,7 +2,7 @@
 
 Weight decay is usually taught as a way to keep models simple. In a transformer trained once through its data, its main job is different: it keeps the size of the
 weights, and through that the *real* learning rate, under control. Source: [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md),
-≈55:04–1:09:49 and ≈1:16:43; slide numbers are PDF pages.
+≈55:04–1:09:49 and ≈1:16:43; slide numbers are PDF pages. Later sections add the Quiz 1, 2 and 3 reviews, labelled as such.
 
 ## Step 1: layer norm makes the loss ignore weight size
 
@@ -118,6 +118,13 @@ while the best learning rate stops following its power law above batch 64 (Quiz 
 decay by 8 beat multiplying the learning rate by 8, or both by $\sqrt{8}$, at every seed, though all three have the same product (Quiz 2
 review, slides 35 and 36, ≈17:14–18:46). Keeping the batch-64 pair, a product eight times too small, cost 0.07 to 0.11.
 
+## The weight-decay timescale, on the course's model
+
+The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) uses the same mechanism in time. A change of learning rate leaves a transient that fades over about $1/(\eta\lambda)$ updates, 3,333 at the defaults
+$\eta$ = .003 and $\lambda$ = .1 (Quiz 3 review, slide 9). A run launched at four times the right learning rate had weights twice as large, by root mean square, when the rate was corrected, and still 1.22 times as large when the
+cooldown began, so for a while the correct rate acted like a lower effective one (Quiz 3 review, slide 11). The product $\eta\lambda$ sets this timescale, but it does not set the sharpness: at the same product, higher weight decay
+gave a much sharper model, 11.5 against 6.0 and 3.0 (Quiz 3 review, slide 36); see [flat minima and SAM](flat-minima-and-sam.md#the-evidence).
+
 ## In practice
 
 - Tuning weight decay is partly tuning the learning rate, so the two can be traded against each other (≈1:16:43).
@@ -127,5 +134,5 @@ review, slides 35 and 36, ≈17:14–18:46). Keeping the batch-64 pair, a produc
 
 ## Related pages
 
-[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) · [Hyperball](hyperball.md) · [Optimizers](optimizers.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Debugging training](debugging-training.md) ·
+[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) · [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) · [Hyperball](hyperball.md) · [Optimizers](optimizers.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Debugging training](debugging-training.md) ·
 [Muon](muon.md#what-large-runs-add), which also needs weight decay at scale

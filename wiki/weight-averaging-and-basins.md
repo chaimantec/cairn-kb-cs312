@@ -1,7 +1,7 @@
 # Weight averaging, ensembling and basins
 
 When can you add up the weights of two trained networks, divide by two, and get a *better* network? The answer says something about the shape of
-the loss. Source: [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md); slide numbers are PDF pages.
+the loss. Source: [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md); slide numbers are PDF pages. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) adds measurements on the course's model, always labelled "Quiz 3 review"; other slides and times are Lecture 5's.
 
 ## Two ways to combine models
 
@@ -69,10 +69,18 @@ about 1.85, a little better than the two ends at 2.1. But ensembling the same tw
 Averaging the iterates of a *single* run (Polyak averaging or EMA) also helps, and the [river valley](river-valley.md) explains why: it cancels oscillation. That is not the same thing as averaging across a basin. In the WiSE-FT paper an EMA
 improved a fine-tune, and averaging that EMA model with the starting point improved it much more again (Lecture 5, slide 47, ≈46:21–47:55).
 
-## Open on the course's model
+## On the course's model
 
 Assignment 3 asks how weight averaging compares with ensembling, and how much training two forks of the d8 run must share before they can be averaged (≈13:15, ≈23:06). The lecture calls the answer "interesting and nuanced" (≈23:51)
-and does not give it.
+and does not give it. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) shows the assignment's results and extends them:
+
+- **The ensemble always wins.** In a grid of forks at a constant learning rate of .003, with a shared prefix of 0 to 1,000 updates and branches of 25 to 500, the ensemble beats the mean of the two branches by about 0.04 to 0.11
+  in every cell. The weight average beats them too, except for short prefixes with long branches, where there is a barrier of up to 0.66 (Quiz 3 review, slide 3).
+- **A higher learning rate raises the barrier.** At .01 the branches move 3.3 times further per step, and a cell that averaged well at .003 (prefix 100, branches 250) now averages *worse* than the better branch (Quiz 3 review,
+  slide 4).
+- **Two full runs need thousands of shared updates.** Forking a full run with linear decay, the average is 0.82 worse than the better run with 100 shared updates, 0.057 worse with 1,000, and only ties with 4,000. Even then it does
+  not beat it, because the decay has already removed the noise that averaging cancels (Quiz 3 review, slide 7; solutions, Q1). Two runs from the same initialization learn different features, and matching their neurons barely helps.
+- **An EMA under a decaying schedule** helps until very late in the cooldown (Quiz 3 review, slide 19); see [the river valley](river-valley.md#on-the-courses-model).
 
 ## Related pages
 

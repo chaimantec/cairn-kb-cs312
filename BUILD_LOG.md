@@ -25,6 +25,7 @@ every build follows, and each lesson in general form, are in
 | 6 Sharpness, Edge of Stability & Flat Minima (catalog position 8) | Run 7 (2026-12-27) |
 | Quiz 1 (Basics) review (catalog position 3) | Run 4 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
 | Quiz 2 (Optimization 1) review (catalog position 6) | Run 5 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
+| Quiz 3 (Optimization 2) review (catalog position 9) | Run 8 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
 
 ## Runs
 

@@ -1,6 +1,6 @@
 # Flat minima, generalization and sharpness-aware minimization
 
-Do models in flat regions of the loss generalize better? The idea is old, the evidence is mixed, and it has still led to a useful optimizer. Source: [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), slides 58–70, ≈56:58–1:10:52; slide numbers are PDF pages.
+Do models in flat regions of the loss generalize better? The idea is old, the evidence is mixed, and it has still led to a useful optimizer. Source: [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), slides 58–70, ≈56:58–1:10:52; slide numbers are PDF pages. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) adds measurements on the course's model, always labelled "Quiz 3 review"; other slides and times are Lecture 6's.
 
 ## Two reasons to want low sharpness
 
@@ -22,6 +22,10 @@ Do models in flat regions of the loss generalize better? The idea is old, the ev
 | Rewriting the weights without changing the function can make a global minimum as sharp as you like | Dinh et al. 2017; Lecture 6, slide 63 |
 
 The last point is a flaw in the measure itself: sharpness is not invariant to how the model is parametrized (≈1:00:48–1:01:36).
+
+The course's own model shows it happening in training. The logits depend on the LM head and the final RMSNorm gain only through their product, so shrinking one and growing the other changes the sharpness and not the function.
+Weight decay on the head but not the gains pushes the model along that symmetry: weight decay 0, .1 and .3 give a final sharpness of about 2.5, 6 and 15 at nearly the same loss, and decaying the gains as well cuts it by about
+30% (Quiz 3 review, slides 33–34, ≈18:01–18:48; [Quiz 3 review](09-optimization-loss-landscapes-quiz.md#q6-weight-decay-as-a-sharpness-knob)).
 
 ![Lecture 6, slide 62 — Fantastic Generalization?](../raw/images/08-sharpness-edge-of-stability-flat-minima/slide-62.jpg)
 

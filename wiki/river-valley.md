@@ -1,7 +1,7 @@
 # The river valley: why training oscillates
 
 At a high learning rate, training does not slide smoothly downhill. It bounces between the steep walls of a valley while drifting along the river at the bottom. This picture explains why loss curves plunge when the learning rate drops, and why averaging
-weights helps. Sources: [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md), [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md) and the [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md); slide numbers are PDF pages, and times without a source are from Lecture 5.
+weights helps. Sources: [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md), [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), the [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) and the [Quiz 3 review](09-optimization-loss-landscapes-quiz.md); slide numbers are PDF pages, and times without a source are from Lecture 5.
 
 ## The picture
 
@@ -76,6 +76,19 @@ flow can recover both the loss at the river and the higher loss you measure (Lec
 
 The walls are not fixed either. The valley's sharpness rises and falls around $2/\eta$, where $\eta$ is the learning rate, so a run moves up and down the walls as well as across (Lecture 6, slide 27, Lecture 6 ≈25:34). When the learning rate is lowered, two things happen: the swings shrink, which brings the run closer to the
 river, and the landscape gets sharper, because the threshold rises (Lecture 6 ≈27:13–28:01).
+
+## On the course's model
+
+The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) measures these ideas on the [d8 model](d8-model-organism.md) with Assignment 3's experiments:
+
+- **A learning-rate change leaves a transient** that fades over about $1/(\eta\lambda)$ updates, with $\eta$ the learning rate and $\lambda$ the weight decay: about 3,300 at the defaults (Quiz 3 review, slide 9). A temporary
+  dip in the rate gives a large temporary gain, the run dropping down the walls, and after the rate returns the run is *behind* for thousands of updates.
+- **The lasting cost follows the area removed.** Two dips that remove the same area of learning rate, one deep and short and one shallow and long, have very different troughs but the same overshoot (Quiz 3 review, slide 21).
+  Assignment 3 fits about $4 \times 10^{-5}$ in loss per update of peak learning rate removed; a cooldown followed by a gradual ramp back up costs about 0.01 more than an instant jump back (Quiz 3 review, slide 24).
+- **A rate that was too high hides a deficit.** A run launched four times too high and corrected mid-run is *ahead* of the correct run for a while, because its larger weights make the corrected rate act like an early cooldown,
+  and then behind once the real cooldown comes (Quiz 3 review, slides 10–11). Raising a rate that was too low late in a run is worse than leaving it alone (Quiz 3 review, slide 13).
+- **Averaging against decaying.** At a constant rate an EMA of the weights closes about 73% of the gap to linear decay, and still prefers the lowest peak rate tried. Under a decay, the EMA stays ahead of the raw weights until the
+  rate is below about a tenth of its peak (Quiz 3 review, slides 15, 16 and 19).
 
 ## What the picture leaves open
 
