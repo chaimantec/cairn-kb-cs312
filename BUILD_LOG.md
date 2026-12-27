@@ -21,6 +21,7 @@ every build follows, and each lesson in general form, are in
 | 2 Hyperparameter Tuning, Scaling Laws & Debugging | Run 2 (2026-12-26), recheck of run 2 (2026-12-27) |
 | 3 The Noisy Quadratic Model, Momentum & Weight Decay (catalog position 4) | Run 2 (2026-12-26) |
 | 4 µP & Muon: Scaling Optimizers to Infinite Width (catalog position 5) | Run 3 (2026-12-27) |
+| 5 Loss Landscapes: Basins, River Valleys & Saddle Points (catalog position 7) | Run 6 (2026-12-27) |
 | Quiz 1 (Basics) review (catalog position 3) | Run 4 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
 | Quiz 2 (Optimization 1) review (catalog position 6) | Run 5 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
 
@@ -313,3 +314,35 @@ Same settings as runs 1-4 (public repo, `chaimantec <nantapon@chaimantec.com>`, 
   blank), 4, 8, 11, 14, 20, 23, 25, 29, 33 (pasted question text, transcribed), 7 (table). All 23 placed in the wiki page by
   `embed_slide_images.py`; slide 34's image moved by hand from Q4 to Q7, where its argument is; captions hand-written.
 - **Quotes.** 46 quotations and 37 citations on the wiki page match (`check_quotes.py`).
+
+## Run 6 — lecture 5 (catalog position 7, started 2026-12-27)
+
+Same settings as runs 1-5 (public repo, `chaimantec <nantapon@chaimantec.com>`, PDFs linked, figure slides
+rendered). Files are `07-loss-landscapes-basins-river-valleys-saddle-points`.
+
+- [x] raw/slides/07 — transcribed from page images, headings verified
+- [x] Figure audit, all 65 slides
+- [x] raw/transcripts/07 — edited, checked against `original/`
+- [x] raw/images/07 — rendered, embedded
+- [x] wiki/07 lecture page
+- [x] Topic pages: new ones, and existing ones updated
+- [x] sources.md, INDEX.md, AGENTS.md, LICENSE.md, kb.json
+- [x] verify_kb.py clean, review section read
+- [x] Commit and push
+
+### Record
+
+- **Deck.** `lecture_05.pdf`, 65 pages, no `.pptx` on the site (404). No printed slide numbers, so slide N = PDF page N; `slide_number_map.py --verify` passes. No licence notice.
+- **Transcription.** Claude Sonnet 5.6 from 1400px page renders. Claude Opus 5.6 compared all 65 slides with the renders, 20 charts at higher zoom. The printed text, equations and tables, including the table of slide 23, had no errors. Seven
+  slides corrected. Axis scales: the ImageNet axes of 14, 15, 17 and 47 are stretched to the right and slide 37's loss axis is logarithmic, all described as linear; values on 14, 15 and 47 were re-read by interpolating between ticks. Slide 21: the
+  four methods start at 77.55 for one model (79.5 came from a faint background line). Slide 28: the test barrier starts at about 0.8 (was 0.85).
+- **Transcript.** Edited by a script of 112 anchored replacements. 97 of 97 timestamps match; no number lost, 9 gained (two restored "8"s, the rest in `[Ed: …]` notes). Three paragraph ratios are above the band (34:44, 37:54 and 1:14:11, 1.12-1.14), all
+  from speaker labels and notes. Restorations are listed in the file's header. Two are readings the slides do not settle: "can't then move" (15:32) and "a distribution it obeys" (1:02:39).
+- **Not presented in the recording:** slides 14, 15, 16 and 27; also slide 2 (Quiz 2 results), which is on the logistics page. The wiki page says so.
+- **Printed slips.** 5 "its possible"; 21 "gets better performance may even be essential"; 22 "separate fine-tuned can be"; 27 "checkpoints is"; 28 "is share"; 29 "enter the same run" for basin; 32 "Lancsoz"; 36 and 37 "Gauss-Newtown"; 38 local minima
+  "(all negative)" for positive; 45 "rewarmup"; 47 a repeated clause; 49 "from have a shared"; 60 "matrix multiplication" for completion; 61 "have came up"; 62 "global minima" for local, corrected aloud; 65 "model can be", and "Next week" for
+  a lecture two days later.
+- **Talk and slide.** The talk repeats slide 38's slip (37:54, `[Ed: …]` note). Slide 63 says training ends at a global minimizer; the talk says a local minimum.
+- **Our note, not the lecture's:** slide 62 glosses "strict" saddles as having nonzero eigenvalues; the wiki adds the usual definition and marks it as ours.
+- **Images.** 38 rendered (4.7 MB): 2-5, 7-9, 12, 14-22, 25-28, 32, 36, 37, 41, 43-47, 49, 50, 54, 58-61, 63. The slide file's `images:` header says why the others were not. All but slide 2 are on the wiki page, placed by hand.
+- **Quotes.** 82 citations and 13 quotations on the lecture page match.
