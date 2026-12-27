@@ -410,6 +410,6 @@ Assignment 4 has students measure these quantities on the d8 model. An instructo
 
 ## Related pages
 
-[Signal propagation](signal-propagation.md) · [Residual connections](residual-connections.md) · [Norm placement](normalization-placement.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) ·
+[Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), on what depth adds in theory and in practice · [Signal propagation](signal-propagation.md) · [Residual connections](residual-connections.md) · [Norm placement](normalization-placement.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) ·
 [Recurrent networks](recurrent-networks.md) · [µP and width scaling](mup-and-width-scaling.md) · [Component ablations](component-ablations.md) · [Course logistics](course-logistics.md) ·
 [Quiz 4 review](12-architecture-stability-depth-time-quiz.md), whose questions test this lecture's norms and residual designs

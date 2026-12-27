@@ -53,4 +53,4 @@ gets rarer (slide 55). Hashimoto notes that a hybrid can sometimes even beat pur
 
 ## Related pages
 
-[Attention and attention sinks](attention-and-attention-sinks.md) · [Recurrent networks](recurrent-networks.md) · [Memory capacity of sequence models](sequence-memory-capacity.md) · [Signal propagation](signal-propagation.md)
+[What sequence models can compute](what-sequence-models-can-compute.md) · [Attention and attention sinks](attention-and-attention-sinks.md) · [Recurrent networks](recurrent-networks.md) · [Memory capacity of sequence models](sequence-memory-capacity.md) · [Signal propagation](signal-propagation.md)

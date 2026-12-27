@@ -121,5 +121,5 @@ measuring it is part of Assignment 1 (Lecture 2, ≈49:44).
 
 ## Related pages
 
-[Hyperparameter tuning](hyperparameter-tuning.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Residual connections](residual-connections.md) ·
+[Rank bottlenecks](rank-bottlenecks.md) · [Depth versus width](depth-versus-width.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Residual connections](residual-connections.md) ·
 [Prediction as understanding](prediction-as-understanding.md)

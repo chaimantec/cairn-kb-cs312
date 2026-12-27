@@ -127,5 +127,5 @@ Hashimoto's summary is that rough order-of-magnitude calculation is the right to
 
 ## Related pages
 
-[Muon](muon.md) reaches the same goal by constraining the update. [Hyperball](hyperball.md) gets better transfer by fixing the weight norm. See also [hyperparameter tuning](hyperparameter-tuning.md),
+[Depth versus width](depth-versus-width.md) asks what shape to scale. Widening a model also widens its output layer, which can help for a separate reason ([rank bottlenecks](rank-bottlenecks.md)). [Muon](muon.md) reaches the same goal by constraining the update. [Hyperball](hyperball.md) gets better transfer by fixing the weight norm. See also [hyperparameter tuning](hyperparameter-tuning.md),
 [learning-rate sweeps](learning-rate-sweeps.md) and [debugging training](debugging-training.md), which covers Xavier initialization, and [signal propagation](signal-propagation.md), its counterpart for depth. The [Quiz 2 review](06-optimization-hyperparameter-invariants-quiz.md) works through these questions on the course's model.

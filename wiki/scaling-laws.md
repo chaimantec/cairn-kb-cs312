@@ -47,6 +47,9 @@ $$\text{Error} = n^{-\alpha} + m^{-\beta} + C \quad \text{(Rosenfeld et al. 2020
 
 *Lecture 2, slide 29 — joint laws: loss against data for several model sizes, and an error surface over data and model size. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
+**Shape matters much less than size.** In Kaplan et al., models with a width-to-depth ratio anywhere from about 10 to 300 reach nearly the same loss, and only models with no layer or one layer fall off the common line ([Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), slide 15, ≈18:46–20:18). Counting all parameters of a [mixture of experts](mixture-of-experts.md), active or not, loss
+keeps falling as experts are added at the same compute (Lecture 9, slide 20). See [depth versus width](depth-versus-width.md).
+
 ## A short history
 
 | Year | Work | What it added | Slide (Lecture 2) |
@@ -93,6 +96,6 @@ size up (slide 43, ≈26:16). Interventions can also bend a ladder: without QK n
 
 ## Related pages
 
-[Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Pre-training](pretraining.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [The d8 model organism](d8-model-organism.md) ·
+[Depth versus width](depth-versus-width.md) · [Mixture of experts](mixture-of-experts.md) · [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Pre-training](pretraining.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [The d8 model organism](d8-model-organism.md) ·
 [µP and width scaling](mup-and-width-scaling.md), which derives how the learning rate should scale instead of fitting it ·
 [Noisy quadratic model](noisy-quadratic-model.md)

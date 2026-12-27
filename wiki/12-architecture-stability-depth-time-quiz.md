@@ -477,7 +477,7 @@ is capacity: "how expressive is my model, how much capacity can we get for fixed
 
 ## Related pages
 
-[Lecture 7](10-signal-propagation-residual-connections.md) · [Lecture 8](11-time-mixing-lstms-attention-ssms.md) ·
+[Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), which opens the capacity unit · [Lecture 7](10-signal-propagation-residual-connections.md) · [Lecture 8](11-time-mixing-lstms-attention-ssms.md) ·
 [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) · [Signal propagation](signal-propagation.md) ·
 [Residual connections](residual-connections.md) · [Norm placement](normalization-placement.md) ·
 [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) ·

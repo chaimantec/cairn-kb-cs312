@@ -101,5 +101,5 @@ growth comes from the residual structure, not from attention (Quiz 4 review, sli
 
 ## Related pages
 
-[Residual connections](residual-connections.md) · [Norm placement](normalization-placement.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) · [µP and width scaling](mup-and-width-scaling.md) ·
+[Realized expressivity](realized-expressivity.md) · [Depth versus width](depth-versus-width.md) · [Residual connections](residual-connections.md) · [Norm placement](normalization-placement.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) · [µP and width scaling](mup-and-width-scaling.md) ·
 [Recurrent networks](recurrent-networks.md) · [Debugging training](debugging-training.md)

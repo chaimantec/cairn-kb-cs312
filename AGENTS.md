@@ -123,6 +123,7 @@ printed slips, which slides were rendered and why) goes in
 | 10 Signal propagation (course Lecture 7) | 37 of 59 pages | every slide with a chart or diagram of its own; tables, equations and paper headings are transcribed; slides 12, 40 and 49 repeat other charts |
 | 11 Time mixing (course Lecture 8) | 30 of 56 pages | every slide with a chart or diagram of its own; tables, equations and abstracts are transcribed; slides 3 and 4 repeat Lecture 7 figures |
 | 12 Quiz 4 (Architecture 1) review | 26 of 41 pages | every answer slide with a chart, heatmap or diagram of its own; pasted question text, equations and a table are transcribed; slides 13, 16 and 36 repeat the figure before them, 19 is 20 without its ellipses, 34 shows two of 35's panels, and 2's figure is shown larger on 3 and 5 |
+| 13 Depth vs. width (course Lecture 9) | 32 of 51 pages | every slide with a chart or diagram of its own; equations and abstracts are transcribed; slides 25, 39 and 42 repeat other figures |
 
 ## Provenance
 

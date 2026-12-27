@@ -81,4 +81,4 @@ decays to about $10^{-17}$ of its value at the last token (Quiz 4 review, slides
 
 ## Related pages
 
-[Attention and attention sinks](attention-and-attention-sinks.md) · [Linear attention and state space models](linear-attention-and-state-space-models.md) · [Memory capacity of sequence models](sequence-memory-capacity.md) · [Signal propagation](signal-propagation.md) · [Residual connections](residual-connections.md)
+[What sequence models can compute](what-sequence-models-can-compute.md) · [Attention and attention sinks](attention-and-attention-sinks.md) · [Linear attention and state space models](linear-attention-and-state-space-models.md) · [Memory capacity of sequence models](sequence-memory-capacity.md) · [Signal propagation](signal-propagation.md) · [Residual connections](residual-connections.md)

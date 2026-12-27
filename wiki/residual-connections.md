@@ -135,6 +135,6 @@ operation" (Quiz 4 review, ≈24:54).
 
 ## Related pages
 
-[Signal propagation](signal-propagation.md) · [Norm placement](normalization-placement.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) ·
+[Depth versus width](depth-versus-width.md) · [Signal propagation](signal-propagation.md) · [Norm placement](normalization-placement.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) ·
 [Recurrent networks](recurrent-networks.md) · [Component ablations](component-ablations.md) · [Learning-rate sweeps](learning-rate-sweeps.md) ·
 [Prediction as understanding](prediction-as-understanding.md)

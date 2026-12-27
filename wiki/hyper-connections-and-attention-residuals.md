@@ -88,4 +88,4 @@ Neither design ignores [signal propagation](signal-propagation.md). Hyper-connec
 
 ## Related pages
 
-[Residual connections](residual-connections.md) · [Signal propagation](signal-propagation.md) · [Norm placement](normalization-placement.md) · [Attention and attention sinks](attention-and-attention-sinks.md)
+[Mixture of experts](mixture-of-experts.md) · [Residual connections](residual-connections.md) · [Signal propagation](signal-propagation.md) · [Norm placement](normalization-placement.md) · [Attention and attention sinks](attention-and-attention-sinks.md)

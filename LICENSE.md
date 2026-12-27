@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7 and 8 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7, 8 and 9 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -251,6 +251,30 @@ Deck: [lecture_08.pdf](https://deep-learning-alchemy.github.io/assets/slides/lec
 | 54 | Qwen3-Next architecture and result charts, not credited on the slide beyond its title. |
 | 55 | Wang, Zhu et al., "A Systematic Analysis of Hybrid Linear Attention". |
 | 5, 8, 27, 40, 47, 50 | No third-party figure identified: apparently the course's own drawings and charts. Slide 50 takes its setup from a blog post by Wang (2026), and slide 40 cites the papers of the models it compares. |
+
+### Lecture 9 — Depth vs. Width & Transformer Bottlenecks
+
+Deck: [lecture_09.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_09.pdf). Rendered: 32 slides, in
+`raw/images/13-depth-vs-width-transformer-bottlenecks/`.
+
+| Slide | Third-party content (as identifiable from the slide or the lecture) |
+| --- | --- |
+| 12 | "Figure 1: f crosses more than g", credited to Telgarsky (2016). |
+| 13 | Folding and linear-region figures, credited to Montúfar, Pascanu, Cho and Bengio (2014). |
+| 15 | Charts from Kaplan et al. (2020). |
+| 17 | Figures 4 and 5 of Tay et al. (2022). |
+| 18 | A bar chart of the MobileLLM paper, named on the slide without a citation. |
+| 19, 20 | Figures of Fedus et al. (2022), the Switch Transformer. |
+| 26, 29 | Figures from Hanin and Rolnick (2019). |
+| 33 | The region picture of slide 29, the log-probability diagram of slide 37, and shortcut diagrams, not credited on the slide; slides 45 to 48 cite Liu et al. (2023) on that subject. |
+| 34 | Transformer diagrams. Not credited. |
+| 37, 38 | Godey and Artzi (2026). |
+| 40 | Two charts from Bhojanapalli et al. (2020). |
+| 44, 46 | Automaton and parity diagrams. Not credited on the slides; slide 45 cites Liu et al. (2023). |
+| 45, 47, 48 | Liu, Ash, Goel, Krishnamurthy and Zhang (2023). |
+| 5, 6, 11, 14, 16, 27, 28, 30, 35, 41, 43, 49, 50 | No third-party image identified: these look like the course's own charts and diagrams, drawn after the papers cited on them. |
+
+Not rendered, but transcribed in the slide file: slides 4 and 9 (abstracts of Cybenko 1988 and Telgarsky 2016), 21 (equations of Dai et al. 2024) and 22 (an excerpt of Fedus et al. 2022).
 
 ### Quiz 1 review — Basic Hyperparameter Tuning and Scaling Predictions
 

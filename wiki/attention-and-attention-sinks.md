@@ -1,6 +1,6 @@
 # Attention and attention sinks
 
-Attention lets every position read directly from every earlier one. It is very good at finding and averaging information and strangely bad at doing nothing, and that weakness explains the odd behaviour known as the *attention sink*. Source: [Lecture 8](11-time-mixing-lstms-attention-ssms.md).
+Attention lets every position read directly from every earlier one. It is very good at finding and averaging information and strangely bad at doing nothing, and that weakness explains the odd behaviour known as the *attention sink*. Sources: [Lecture 8](11-time-mixing-lstms-attention-ssms.md), to which the slides and times below belong unless another is named, and [Lecture 9](13-depth-vs-width-transformer-bottlenecks.md).
 
 ## What attention computes
 
@@ -23,6 +23,8 @@ The output $y_t$ is an average of the values $v_s$ of past positions, weighted b
 ![Slide 27 — What do we want to mix?](../raw/images/11-time-mixing-lstms-attention-ssms/slide-27.png)
 
 *Lecture 8, slide 27 — softmax can produce the first two patterns but not the empty third one, because its weights must sum to 1. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_08.pdf)*
+
+**The scores have low rank.** Each head's score matrix has rank at most the head size, 64 in the d8 model. That is plenty for pointing at one or two positions, and too little only for random, diffuse patterns (Lecture 9, slide 41, ≈1:01:15–1:02:01). See [rank bottlenecks](rank-bottlenecks.md#attention-low-rank-small-harm).
 
 ## The sink
 
@@ -56,4 +58,4 @@ It is the normalization. A softmax gives a sink, and so does a sigmoid divided b
 
 ## Related pages
 
-[Linear attention and state space models](linear-attention-and-state-space-models.md) · [Recurrent networks](recurrent-networks.md) · [Memory capacity of sequence models](sequence-memory-capacity.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) · [Component ablations](component-ablations.md)
+[Rank bottlenecks](rank-bottlenecks.md) · [What sequence models can compute](what-sequence-models-can-compute.md) · [Linear attention and state space models](linear-attention-and-state-space-models.md) · [Recurrent networks](recurrent-networks.md) · [Memory capacity of sequence models](sequence-memory-capacity.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) · [Component ablations](component-ablations.md)

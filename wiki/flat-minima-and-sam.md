@@ -65,4 +65,4 @@ Kotha calls sharpness probably one of the softest mental models in the course, a
 
 ## Related pages
 
-[Edge of stability](edge-of-stability.md) · [Adaptive step sizes](adaptive-step-sizes.md) · [The Hessian and curvature](hessian-and-curvature.md) · [Weight averaging and basins](weight-averaging-and-basins.md) · [Critical points](critical-points.md)
+[Realized expressivity](realized-expressivity.md) · [Edge of stability](edge-of-stability.md) · [Adaptive step sizes](adaptive-step-sizes.md) · [The Hessian and curvature](hessian-and-curvature.md) · [Weight averaging and basins](weight-averaging-and-basins.md) · [Critical points](critical-points.md)

@@ -444,6 +444,6 @@ trade-offs are set by hardware: attention mixes and remembers better, state-base
 
 ## Related pages
 
-[Recurrent networks](recurrent-networks.md) · [Attention and attention sinks](attention-and-attention-sinks.md) · [Linear attention and state space models](linear-attention-and-state-space-models.md) · [Memory capacity of sequence models](sequence-memory-capacity.md) ·
+[Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), which asks what these models can compute in principle · [Recurrent networks](recurrent-networks.md) · [Attention and attention sinks](attention-and-attention-sinks.md) · [Linear attention and state space models](linear-attention-and-state-space-models.md) · [Memory capacity of sequence models](sequence-memory-capacity.md) ·
 [Signal propagation](signal-propagation.md) · [Residual connections](residual-connections.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) · [Learning-rate sweeps](learning-rate-sweeps.md) ·
 [Quiz 4 review](12-architecture-stability-depth-time-quiz.md), whose questions test RNNs, GRUs and transformers across time

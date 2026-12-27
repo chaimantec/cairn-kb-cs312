@@ -1,6 +1,6 @@
 # Course logistics — CS312, Fall 2026
 
-How the course was run, from Lecture 1 (≈14:47–33:17 and its logistics slides), the logistics slides of Lectures 2, 4, 5 and 6, and the
+How the course was run, from Lecture 1 (≈14:47–33:17 and its logistics slides), the logistics slides of Lectures 2 and 4 to 9, and the
 [course website](https://deep-learning-alchemy.github.io/). Enrolled students should treat the website as
 authoritative. Slide numbers are PDF pages.
 
@@ -95,6 +95,7 @@ not been used yet, but probably would be in tutorials, with bonus points awarded
 Lecture 7's logistics slide says that the first round is done and that expectations will rise during the course: know your quiz and assignment, have thoughts on the major concepts, brush up on basics you are unsure of, and take part in the discussion. The same slide announces
 Assignment 4 (transformers against RNNs) and the next quiz on October 29 (Lecture 7, slide 2; not presented in the recording).
 Lecture 8 repeats those dates, with the assignment due at 1pm (Lecture 8, slide 2; not presented either). In that lecture Hashimoto says that the assignment includes a lot of RNN training, the GRU, and gated attention ([Lecture 8](11-time-mixing-lstms-attention-ssms.md), ≈7:46, ≈27:05 and ≈48:55).
+Lecture 9's reminders give Assignment 5 (capacity) as due on November 10 at 1pm, with a quiz in class that day, and ask students to put their rationales and citations in each subpart of a quiz question ([Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), slide 2; not presented in the recording).
 
 ## Compute
 

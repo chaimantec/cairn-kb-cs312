@@ -1,6 +1,6 @@
 # Memory capacity of sequence models
 
-How much of what a model has read can it still use? Attention keeps everything. A recurrent model has a state of fixed size and must compress. This page collects what Lecture 8 says about the limits. Hashimoto calls it the fuzziest and least formalized part of the subject (≈1:16:48). Source: [Lecture 8](11-time-mixing-lstms-attention-ssms.md).
+How much of what a model has read can it still use? Attention keeps everything. A recurrent model has a state of fixed size and must compress. This page collects what Lecture 8 says about the limits. Hashimoto calls it the fuzziest and least formalized part of the subject (≈1:16:48). Sources: [Lecture 8](11-time-mixing-lstms-attention-ssms.md), to which the slides and times below belong unless another is named, and [Lecture 9](13-depth-vs-width-transformer-bottlenecks.md).
 
 ## Three kinds of memory
 
@@ -42,6 +42,11 @@ every pair, so the comparison counts pairs and not bytes.
 
 *Lecture 8, slide 51 — recall accuracy against state size in bytes (log scale), with the task and the model types explained below. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_08.pdf)*
 
+## What can be proved
+
+Lecture 9 adds the theory (slide 43, ≈1:04:19–1:05:52). To average $q$ items that are named only at the end of a sequence of length $N$, a recurrent model needs $\Omega(N)$ bits of state, because any item might be asked for. Attention needs only a rank of about $q \log N$. Repeating a string is the same story: attention looks it up, and a recurrent
+model must have stored all of it. More on [what sequence models can compute](what-sequence-models-can-compute.md).
+
 ## Two cautions
 
 - **Tune the learning rate finely.** On MQAR with sequence length 512, attention trains over a wide range, while Mamba at width 512 succeeds only at 0.0002 and 0.0003. A coarse grid would report that it cannot do the task. Capacity should mean the best result (slide 52, ≈1:16:01–1:16:48). This is the course's standard warning about
@@ -54,4 +59,4 @@ every pair, so the comparison counts pairs and not bytes.
 
 ## Related pages
 
-[Linear attention and state space models](linear-attention-and-state-space-models.md) · [Recurrent networks](recurrent-networks.md) · [Attention and attention sinks](attention-and-attention-sinks.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Hyperparameter tuning](hyperparameter-tuning.md)
+[What sequence models can compute](what-sequence-models-can-compute.md) · [Linear attention and state space models](linear-attention-and-state-space-models.md) · [Recurrent networks](recurrent-networks.md) · [Attention and attention sinks](attention-and-attention-sinks.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Hyperparameter tuning](hyperparameter-tuning.md)
