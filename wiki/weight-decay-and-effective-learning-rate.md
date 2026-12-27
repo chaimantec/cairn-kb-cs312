@@ -130,7 +130,11 @@ gave a much sharper model, 11.5 against 6.0 and 3.0 (Quiz 3 review, slide 36); s
 - Tuning weight decay is partly tuning the learning rate, so the two can be traded against each other (≈1:16:43).
 - A rising parameter norm is not a bug in the forward pass. It is a reason to check the effective learning rate; see [debugging training](debugging-training.md#which-anomalies-matter).
 - This account is about one-pass training. When data is repeated, large weight decay changes results in its own right, as the repeated-data case shows (Lecture 2, slide 11); see
-  [hyperparameter tuning](hyperparameter-tuning.md).
+  [hyperparameter tuning](hyperparameter-tuning.md). [Lecture 10](15-regularization-fine-tuning-limited-data.md) gives the details: on 200M
+  tokens the best weight decay is 0.8 to 3.2, "over 30 times higher than standard practice of 0.1", and only with it does loss keep falling
+  as models grow (Lecture 10, slides 37–39). Whether that is regularization or the effective-learning-rate effect above, Kotha does not
+  know; the generalization assignment asks it (Lecture 10, slide 45, ≈28:37–30:09). See
+  [pre-training with limited data](data-constrained-pretraining.md).
 
 ## Related pages
 

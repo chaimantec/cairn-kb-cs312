@@ -87,6 +87,13 @@ one of the limits of the [noisy quadratic model](noisy-quadratic-model.md#limits
 (Lecture 2, slide 34, ≈41:14). Hashimoto uses the pair to raise the question, and leaves the answer to your own measurement. See
 [component ablations](component-ablations.md).
 
+## Seeds and ensembles
+
+The same two seeds decide how much an ensemble gains. On 200M tokens, ensembles whose members differ only in data order get almost all
+of the benefit of varying both seeds (fitted asymptotes 3.34 and 3.32), and members that differ only in initialization a little less
+(3.38) (Lecture 10, slide 52, ≈34:48–35:34). Kotha links this to the course's first experiments, in which varying one seed gave almost
+all the run-to-run variance. See [pre-training with limited data](data-constrained-pretraining.md).
+
 ## Related pages
 
 [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [Debugging training](debugging-training.md) · [Component ablations](component-ablations.md) ·

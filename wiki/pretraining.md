@@ -8,7 +8,7 @@ gets a likelihood from the model, and training pushes that likelihood up for rea
 ## Where it sits
 
 Pre-training is one of several kinds of training. Fine-tuning uses a limited set of data curated for a task,
-and reinforcement learning trains on samples drawn from the model itself (Lecture 1, slide 33, ≈35:33). Training is
+and reinforcement learning trains on samples drawn from the model itself (Lecture 1, slide 33, ≈35:33). [Lecture 10](15-regularization-fine-tuning-limited-data.md) takes up the stage after pre-training; see [fine-tuning](fine-tuning.md). Training is
 in turn only one step of a deep learning project, between curating data and evaluating the model (Lecture 1, slide 32).
 
 ![Slide 32 — This class focuses on understanding training](../raw/images/01-intro-deep-learning-by-prediction/slide-32.png)
@@ -44,7 +44,7 @@ Three practical reasons make it suit a class in which students run hundreds of e
    runs are reproducible and easier to reason about (≈39:24).
 
 Language is the first modality because pre-training is most established there and the instructors know it best.
-Later in the course the data switches to something else, such as DNA, to see what carries over (≈39:24–40:11).
+Later in the course the data switches to something else, such as DNA, to see what carries over (≈39:24–40:11). It does in the generalization unit, whose assignment uses DNA with a fixed 30M tokens; see [pre-training with limited data](data-constrained-pretraining.md).
 
 ## The four parts
 

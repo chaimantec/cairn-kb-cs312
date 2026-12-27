@@ -7,7 +7,7 @@ Do models in flat regions of the loss generalize better? The idea is old, the ev
 *Sharpness* is the largest eigenvalue of the [Hessian](hessian-and-curvature.md).
 
 - **Speed.** Flat regions allow larger stable steps. This is well supported; see [edge of stability](edge-of-stability.md) and [adaptive step sizes](adaptive-step-sizes.md).
-- **Generalization.** Test loss is a slightly shifted copy of training loss, and a shift costs less in a wide minimum (Lecture 6, slide 60, ≈58:31–59:17). This matters when data is limited and gets repeated, so that training and validation loss part ways (Lecture 6, slide 59, ≈57:45). The course's own runs never repeat data.
+- **Generalization.** Test loss is a slightly shifted copy of training loss, and a shift costs less in a wide minimum (Lecture 6, slide 60, ≈58:31–59:17). This matters when data is limited and gets repeated, so that training and validation loss part ways (Lecture 6, slide 59, ≈57:45). The course's own runs never repeat data until the generalization unit; see [pre-training with limited data](data-constrained-pretraining.md).
 
 ![Lecture 6, slide 60 — Generalization](../raw/images/08-sharpness-edge-of-stability-flat-minima/slide-60.jpg)
 
@@ -56,6 +56,10 @@ rate had a similar effect: a worse base model, but mostly a better trade-off aft
 ![Lecture 6, slide 68 — Application: Sharpness Aware Pretraining](../raw/images/08-sharpness-edge-of-stability-flat-minima/slide-68.jpg)
 
 *Lecture 6, slide 68 — left, SAM (pink) keeps more of its pre-training accuracy than the baseline (blue); right, the highest pre-training learning rate (light orange) gives a worse base model but better fine-tuning. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pdf)*
+
+[Lecture 10](15-regularization-fine-tuning-limited-data.md) returns to this with Watts et al. 2026: the pre-training learning rate with
+the best pre-training loss is not the one that fine-tunes best; higher rates, ending in flatter regions, fine-tune better (Lecture 10,
+slide 106, ≈1:11:08–1:11:53). See [fine-tuning](fine-tuning.md).
 
 The practical lesson is that pre-training loss does not tell you everything about a model you intend to fine-tune. How to average fine-tuned models is on [weight averaging and basins](weight-averaging-and-basins.md).
 

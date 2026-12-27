@@ -127,6 +127,7 @@ printed slips, which slides were rendered and why) goes in
 | 12 Quiz 4 (Architecture 1) review | 26 of 41 pages | every answer slide with a chart, heatmap or diagram of its own; pasted question text, equations and a table are transcribed; slides 13, 16 and 36 repeat the figure before them, 19 is 20 without its ellipses, 34 shows two of 35's panels, and 2's figure is shown larger on 3 and 5 |
 | 13 Depth vs. width (course Lecture 9) | 32 of 51 pages | every slide with a chart or diagram of its own; equations and abstracts are transcribed; slides 25, 39 and 42 repeat other figures |
 | 14 Quiz 5 (Architecture 2) review | 25 of 43 pages | every answer slide with a chart or diagram of its own; pasted question text and tables are transcribed; slides 14-17 repeat 13's chart and 18 is 19 without the answer's additions |
+| 15 Limited data and fine-tuning (course Lecture 10) | 39 of 116 pages | every slide with a chart, diagram or photograph of its own, each build shown once at its last step; equations and tables (including slide 101's) are transcribed |
 
 ## Provenance
 

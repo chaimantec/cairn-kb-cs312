@@ -6,7 +6,7 @@ the loss. Source: [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-poi
 ## Two ways to combine models
 
 - An **ensemble** averages the models' *predictions*. With $k$ models it costs $k$ forward passes. It almost always helps, even when the models have
-  nothing to do with each other (Lecture 5, ≈14:00–14:46).
+  nothing to do with each other (Lecture 5, ≈14:00–14:46). With limited data, ensembles of independently trained models beat single larger models and reach a lower loss floor ([Lecture 10](15-regularization-fine-tuning-limited-data.md), slides 48–52); see [pre-training with limited data](data-constrained-pretraining.md).
 - A **soup**, or weight average, averages the *parameters*. The result is one model with the cost of one. It works only in some regimes.
 
 The difference makes weight averaging a **test**. If the average of two models beats both, the loss is convex between them, and they are said to share a *basin* (Lecture 5, slide 7, ≈4:44). If the average is

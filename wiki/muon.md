@@ -96,6 +96,12 @@ The common factor is that directions with small singular values get a large push
 
 *Lecture 4, slide 47 — left: different powers of the singular values give nearly the same loss. Right: random (Kaon) and reshaped (Freon) spectra train almost like Muon. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_04.pdf)*
 
+## Fine-tuning a Muon model
+
+A better pre-training loss does not guarantee a better model to fine-tune. In Li et al. 2026, Muon improves pre-training but, at
+pre-training budgets of 9.6B tokens and more, gives a worse trade-off between fine-tuning loss and forgetting than AdamW
+([Lecture 10](15-regularization-fine-tuning-limited-data.md), slide 107, ≈1:11:53). See [fine-tuning](fine-tuning.md).
+
 ## Related pages
 
-[Optimizers](optimizers.md) · [Momentum and preconditioning](momentum-and-preconditioning.md) · [µP and width scaling](mup-and-width-scaling.md) · [Hyperball](hyperball.md)
+[Optimizers](optimizers.md) · [Momentum and preconditioning](momentum-and-preconditioning.md) · [µP and width scaling](mup-and-width-scaling.md) · [Hyperball](hyperball.md) · [Fine-tuning](fine-tuning.md)

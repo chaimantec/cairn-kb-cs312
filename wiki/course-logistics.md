@@ -100,6 +100,9 @@ Assignment 4 (transformers against RNNs) and the next quiz on October 29 (Lectur
 Lecture 8 repeats those dates, with the assignment due at 1pm (Lecture 8, slide 2; not presented either). In that lecture Hashimoto says that the assignment includes a lot of RNN training, the GRU, and gated attention ([Lecture 8](11-time-mixing-lstms-attention-ssms.md), ≈7:46, ≈27:05 and ≈48:55).
 Lecture 9's reminders give Assignment 5 (capacity) as due on November 10 at 1pm, with a quiz in class that day, and ask students to put their rationales and citations in each subpart of a quiz question ([Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), slide 2; not presented in the recording).
 The last slide of the [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md) announces the Generalization assignment, released that night and due at the next quiz on Thursday, November 19, and after it "our (final) Exotic assignment, which is currently planned to be RL" (Quiz 5 review, slide 43; not presented in the recording).
+[Lecture 10](15-regularization-fine-tuning-limited-data.md) describes that Generalization assignment: it trains the course's 30M-parameter
+model on 30M tokens of DNA instead of 600M tokens of text, and asks how weight decay, learning rate and loss relate when data is repeated,
+whether Hyperball works there, and how dropout compares with ensembling (Lecture 10, slides 28, 45 and 53, ≈23:15, ≈29:23, ≈36:21).
 
 ## Compute
 

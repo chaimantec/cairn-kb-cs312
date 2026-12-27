@@ -86,6 +86,10 @@ learning rate removed, an instant return to the peak beats a gradual one, and fi
   turns down. With a constant rate it keeps growing (Quiz 1 review, slide 32). The mechanism is on
   [weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md), where Lecture 3 also shows the norm lagging
   behind a schedule (Lecture 3, slide 38).
+- **It decides how much fine-tuning data is worth.** Under one schedule decaying across pre-training and fine-tuning, the fine-tuning data
+  arrives at a learning rate near zero. A WSD schedule that decays over the fine-tuning data is better; with a released, already decayed
+  model one re-warms and decays again ([Lecture 10](15-regularization-fine-tuning-limited-data.md), slides 103–105, ≈1:08:02–1:10:22). See
+  [fine-tuning](fine-tuning.md#handing-over-the-learning-rate-schedule).
 - **It barely changes the train-loss jitter**, which is set by the batch size (Quiz 1 review, slide 10). See
   [training stochasticity](training-stochasticity.md).
 

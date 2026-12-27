@@ -35,6 +35,8 @@ Skipping this has produced wrong conclusions, not just imprecise ones:
 
 *Lecture 2, slide 11 — the same experiment with tuned regularization (purple): loss now keeps falling with model size. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*
 
+Lecture 10 presents this experiment in full, with the tuned weight decays (0.8 to 3.2) and its scaling law; see [pre-training with limited data](data-constrained-pretraining.md).
+
 ![Lecture 2, slide 12 — Case Study 3: AdamW alternatives](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-12.jpg)
 
 *Lecture 2, slide 12 — left, AdamW with a tuned learning rate (red) matches Mars (blue); right, AdamW and Lion each have their own best weight decay. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_02.pdf)*

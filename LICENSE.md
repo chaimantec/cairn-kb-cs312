@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7, 8 and 9 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27, and of Quiz 5, checked on 2026-12-28), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7, 8 and 9 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27, and of Quiz 5 and the deck of Lecture 10, checked on 2026-12-28), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -275,6 +275,39 @@ Deck: [lecture_09.pdf](https://deep-learning-alchemy.github.io/assets/slides/lec
 | 5, 6, 11, 14, 16, 27, 28, 30, 35, 41, 43, 49, 50 | No third-party image identified: these look like the course's own charts and diagrams, drawn after the papers cited on them. |
 
 Not rendered, but transcribed in the slide file: slides 4 and 9 (abstracts of Cybenko 1988 and Telgarsky 2016), 21 (equations of Dai et al. 2024) and 22 (an excerpt of Fedus et al. 2022).
+
+### Lecture 10 — Regularization & Fine-Tuning with Limited Data
+
+Deck: [lecture_10.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_10.pdf). Rendered: 39 slides, in
+`raw/images/15-regularization-fine-tuning-limited-data/`.
+
+| Slide | Third-party content (as identifiable from the slide or the lecture) |
+| --- | --- |
+| 3 | Training-loss curves at fixed compute, cited on the slide as Kaplan et al. (2020) and Hoffman et al. (2022). |
+| 4 | A chart from Sardana et al. (2025), with the Meta and Qwen logos. |
+| 9 | Charts from Villalobos et al. (2024) and Sevilla and Roldán (2024), both linked to Epoch AI. |
+| 11 | MNIST digits, a Penn Treebank parse tree, and two results tables of a paper whose rows read "Ours – AWD-LSTM-MoS". Not credited on the slide. |
+| 20 | A bias–variance schematic. Not credited. |
+| 24 | A ridge-regression chart, shown again on slide 35, which cites Nakkiran et al. (2021). |
+| 27, 32, 39, 44, 48, 51, 52, 58, 67, 72, 83, 89 | Charts of *Pre-training under infinite compute* (arXiv 2509.14786), linked on slide 27, by authors who include Suhas Kotha. |
+| 30 | Charts from Muennighoff et al. (2023) and, as cited on the slide, Kaplan et al. (2020) and Hoffman et al. (2022). |
+| 42 | Four charts from Bahri et al. (2021). |
+| 50 | A photograph of a car with labelled features, from Allen-Zhu and Li (2023). |
+| 53 | The dropout diagram of Hinton et al. (2012). |
+| 85 | A chart from Kim et al. (2026). |
+| 93 | An in-context learning diagram. Not credited on the slide; the talk names the GPT-3 paper (≈58:05). |
+| 94 | A diagram from Xie et al. (2021). |
+| 99 | A chart from "Scaling Laws for Transfer", cited on the slide as Kaplan et al. (2021) and linked to arXiv 2102.01293. |
+| 100 | Charts from Han et al. (2026) and Shen et al. (2026). |
+| 106 | Charts from Watts et al. (2026). |
+| 107 | Charts from Li et al. (2026). |
+| 108 | A forgetting schematic labelled "a", on a slide citing McCloskey and Cohen (1989). Its source is not given. |
+| 109, 110 | Figures from Marek et al. (2026). |
+| 113 | Figures from Recht et al. (2019) and Miller et al. (2021). |
+| 114 | A chart from Fang et al. (2022). |
+| 22, 45, 103–105 | No third-party image identified: the course's own charts and diagrams. |
+
+Not rendered, but transcribed in the slide file: slide 17 (a proposition and proof, not credited), slide 101 (a results table of Kim et al. 2025, with the Meta logo) and slide 7 (stock icons).
 
 ### Quiz 1 review — Basic Hyperparameter Tuning and Scaling Predictions
 

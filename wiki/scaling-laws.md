@@ -94,8 +94,17 @@ size up (slide 43, ≈26:16). Interventions can also bend a ladder: without QK n
 
 *Lecture 3, slide 30 — a law built on the noisy quadratic model follows the loss across batch sizes, where a Chinchilla-style law predicts flat lines. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_03.pdf)*
 
+## With limited data
+
+When the data is fixed and repeated, scaling laws change character ([Lecture 10](15-regularization-fine-tuning-limited-data.md)). On
+200M tokens, with weight decay tuned at each size, loss follows $0.05/N^{1.02} + 3.43$ in the parameter count $N$: an exponent near 1,
+against Chinchilla's 0.34, which is what theory predicts when one resource is finite (Lecture 10, slides 39–42, ≈26:19–27:52). Without
+the tuned weight decay there is no clean law at all: the loss stalls near 3.75 (Lecture 10, slide 32). In this regime the useful number
+is the law's **asymptote**, the best loss any amount of compute can buy, and recipes are compared by their asymptotes, which also
+follow laws in the number of tokens (Lecture 10, slides 43 and 72). See [pre-training with limited data](data-constrained-pretraining.md).
+
 ## Related pages
 
 [Depth versus width](depth-versus-width.md) · [Mixture of experts](mixture-of-experts.md) · [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Pre-training](pretraining.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [The d8 model organism](d8-model-organism.md) ·
 [µP and width scaling](mup-and-width-scaling.md), which derives how the learning rate should scale instead of fitting it ·
-[Noisy quadratic model](noisy-quadratic-model.md)
+[Noisy quadratic model](noisy-quadratic-model.md) · [Pre-training with limited data](data-constrained-pretraining.md)
