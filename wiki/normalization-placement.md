@@ -52,6 +52,11 @@ In a ResNet the order of the parts in the branch matters even when the main path
 The [d8 model](d8-model-organism.md) is pre-norm. Without its prenorms it diverges at the default learning rate, but trains at one three times lower, to 3.0766 against 2.9267 (Lecture 1; see [component ablations](component-ablations.md)). Pre-norm also makes most weights scale-invariant, which is why weight decay acts through the
 [effective learning rate](weight-decay-and-effective-learning-rate.md) (Lecture 3). Assignment 4 has students measure gradients and layer importance for both placements. An instructor warns that the results may differ from the papers, which also disagree with each other (≈58:05–58:52).
 
+## Where layer norm came from
+
+Layer norm was first proposed for recurrent networks, to control the size of what is added back into the state at each step (Lecture 8, slide 14, ≈20:07). For sequences it does not replace a gate. Pre-norm and post-norm treat every step alike, while a sequence model needs a control that depends on the data, so that an important input can be let in
+(Lecture 8, ≈22:24–23:09). See [recurrent networks](recurrent-networks.md).
+
 ## Related pages
 
 [Signal propagation](signal-propagation.md) · [Residual connections](residual-connections.md) · [Warmup and schedules](warmup-and-schedules.md) · [Component ablations](component-ablations.md) · [Debugging training](debugging-training.md)

@@ -7,13 +7,13 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 10 of the 18 recordings in the catalog.** **Lectures 1 to 7** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1") and Quiz 3 ("Optimization 2")** are here,
-> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 8–12, the
+> **Coverage: 11 of the 18 recordings in the catalog.** **Lectures 1 to 8** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1") and Quiz 3 ("Optimization 2")** are here,
+> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lectures 9–12, the
 > other three quiz reviews, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
-> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4, 5, 6 and 7 are the catalog's fourth, fifth, seventh, eighth and tenth videos**, and
-> their files start with `04-`, `05-`, `07-`, `08-` and `10-`. The third, sixth and ninth videos are the reviews of the first, second and third quizzes, and their files start with `03-`, `06-` and `09-`.
+> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4, 5, 6, 7 and 8 are the catalog's fourth, fifth, seventh, eighth, tenth and eleventh videos**, and
+> their files start with `04-`, `05-`, `07-`, `08-`, `10-` and `11-`. The third, sixth and ninth videos are the reviews of the first, second and third quizzes, and their files start with `03-`, `06-` and `09-`.
 > The ninth video's title calls its quiz "Quiz 2"; its slides, its paper and this knowledge base call it **Quiz 3** (Optimization 2).
 
 ## How to read this knowledge base
@@ -27,17 +27,17 @@ generalization, and a final unit in a different setting. The course website is
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
-- Loss values are specific to the model and run shown. Many results in Lectures 2 to 7 and the Quiz 1 review come from published papers
+- Loss values are specific to the model and run shown. Many results in Lectures 2 to 8 and the Quiz 1 review come from published papers
   with other models, not from the course's small default model. Values not printed on a
   chart were read by eye and are marked approximate.
 
 ### Images
 
-Lectures 1 to 7 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70 and 37 of 59. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36 and 27 of Quiz 3's 39.
+Lectures 1 to 8 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59 and 30 of 56. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36 and 27 of Quiz 3's 39.
 Each is shown under its `## Slide N` heading in the slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md),
 [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md), [Quiz 1](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md),
 [3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md),
-[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md)), and in wiki passages that cite it.
+[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md)), and in wiki passages that cite it.
 No other lecture or quiz review has any.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame. In Lecture 6, 24 slides are animations, and every image of them shows the last frame.
 
@@ -102,6 +102,10 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   the residual stream (pre-norm against post-norm), 10,000-layer networks and transformers without skips, hyper-connections, mHC and attention residuals, and the class's questions.
   ([transcript](raw/transcripts/10-signal-propagation-residual-connections.md),
   [slides](raw/slides/10-signal-propagation-residual-connections.md))
+- [Lecture 8 — Time Mixing: LSTMs, Attention & SSMs](wiki/11-time-mixing-lstms-attention-ssms.md): how information travels along a sequence. Why RNNs were hard to train, the LSTM as a residual connection in time,
+  the GRU, why attention replaced recurrence, attention sinks and their fixes, linear attention, Mamba-2 and the Gated DeltaNet, how much a fixed-size state can remember, hybrids such as Qwen3-Next, and the class's questions.
+  ([transcript](raw/transcripts/11-time-mixing-lstms-attention-ssms.md),
+  [slides](raw/slides/11-time-mixing-lstms-attention-ssms.md))
 
 ## Topic pages
 
@@ -171,6 +175,11 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   replacing the norm with a learnable scalar (SkipInit, ReZero, Fixup).
 - [Hyper-connections and attention residuals](wiki/hyper-connections-and-attention-residuals.md): several residual streams with learned mixing, why DeepSeek constrains it (mHC), and attention over
   all earlier layers, with results.
+- [Recurrent networks](wiki/recurrent-networks.md): the RNN, exploding and vanishing gradients in time, gradient clipping, the LSTM's gates and why the forget gate is essential, the GRU, and why these models were replaced.
+- [Attention and attention sinks](wiki/attention-and-attention-sinks.md): what attention computes, why it cannot do nothing, why language models stare at the first token, massive activations, StreamingLLM, and the repairs (sink logits,
+  sink tokens, sigmoid attention, gated attention).
+- [Linear attention and state space models](wiki/linear-attention-and-state-space-models.md): attention at linear cost, its recurrent form, RetNet, Mamba-2, DeltaNet and Gated DeltaNet compared, long-context retrieval results, and hybrids.
+- [Memory capacity of sequence models](wiki/sequence-memory-capacity.md): vector, matrix and KV-cache states, signal against interference, how many key–value pairs fit, copying and recall tests (MQAR), and how such tests mislead.
 
 **Experiments on the course's model**
 

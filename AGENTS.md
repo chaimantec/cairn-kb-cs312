@@ -119,6 +119,7 @@ printed slips, which slides were rendered and why) goes in
 | 8 Sharpness (course Lecture 6) | 37 of 70 pages | every slide with a chart or diagram of its own; 24 show the last frame of an animation; equations and tables are transcribed instead |
 | 9 Quiz 3 (Optimization 2) review | 27 of 39 pages | every answer slide with a chart, schedule or answer sketches of its own; pasted question text, tables, an abstract and a paper's paragraph are transcribed |
 | 10 Signal propagation (course Lecture 7) | 37 of 59 pages | every slide with a chart or diagram of its own; tables, equations and paper headings are transcribed; slides 12, 40 and 49 repeat other charts |
+| 11 Time mixing (course Lecture 8) | 30 of 56 pages | every slide with a chart or diagram of its own; tables, equations and abstracts are transcribed; slides 3 and 4 repeat Lecture 7 figures |
 
 ## Provenance
 
@@ -129,6 +130,7 @@ printed slips, which slides were rendered and why) goes in
 
 Built and updated by the `cairn-kb` skill. To add newly released lectures,
 append entries to `TODO.md` and re-run the skill — it only does unchecked work.
+The live GitHub math check is slow: split the `.md` files into about four lists and run `check_math.mjs <files> --github` on them in parallel.
 When a run is committed and pushed, move its `TODO.md` section verbatim to
 `BUILD_LOG.md`, so `TODO.md` keeps only open work. Add here only a lesson
 that applies to every lecture, stated in general form.

@@ -381,7 +381,7 @@ The loss is lower by about 0.015 to 0.03, roughly 1 to 1.5%, over the training b
 *Slide 56 — the loss gap to the baseline (grey, zero) at different training budgets; lower is better for mHC (blue). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_07.pdf)*
 
 **Attention residuals** go further. Each layer takes a weighted average of *all* earlier layers' outputs, as attention does over tokens, but in the depth direction (slides 57 and 58). The suggested start is a uniform average, which is not the identity at all, and it still works well in practice. Hashimoto ran out
-of time here and only announced the topic for the next lecture (≈1:17:35).
+of time here and only announced the topic for the next lecture (≈1:17:35); [Lecture 8](11-time-mixing-lstms-attention-ssms.md#left-over-from-lecture-7-attention-residuals) opens with it.
 
 ![Slide 57 — Last quick trick: attention residuals](../raw/images/10-signal-propagation-residual-connections/slide-57.jpg)
 
@@ -411,4 +411,4 @@ Assignment 4 has students measure these quantities on the d8 model. An instructo
 ## Related pages
 
 [Signal propagation](signal-propagation.md) · [Residual connections](residual-connections.md) · [Norm placement](normalization-placement.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) ·
-[µP and width scaling](mup-and-width-scaling.md) · [Component ablations](component-ablations.md) · [Course logistics](course-logistics.md)
+[Recurrent networks](recurrent-networks.md) · [µP and width scaling](mup-and-width-scaling.md) · [Component ablations](component-ablations.md) · [Course logistics](course-logistics.md)

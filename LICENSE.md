@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6 and 7 and the papers and answer slides of Quizzes 1 and 2, and the paper, solutions and answer slides of Quiz 3, checked on 2026-12-27), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7 and 8 and the papers and answer slides of Quizzes 1 and 2, and the paper, solutions and answer slides of Quiz 3, checked on 2026-12-27), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -221,6 +221,36 @@ Deck: [lecture_07.pdf](https://deep-learning-alchemy.github.io/assets/slides/lec
 | 56 | Scaling charts of the mHC paper, as the slide says, and a passage from the DeepSeek-V4 report. |
 | 57, 58 | Kimi Team, "Attention Residuals". |
 | 22, 25 | No third-party content identified: apparently the course's own charts. |
+
+### Lecture 8 — Time Mixing: LSTMs, Attention & SSMs
+
+Deck: [lecture_08.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_08.pdf). Rendered: 30 slides, in
+`raw/images/11-time-mixing-lstms-attention-ssms/`.
+
+| Slide | Third-party content (as credited on the slide unless noted) |
+| --- | --- |
+| 11, 12 | Pascanu, Mikolov and Bengio (2013), "On the difficulty of training Recurrent Neural Networks". |
+| 13, 14 | LSTM cell figure from Graves (2013). Slide 14 also repeats the transformer diagrams and the line chart of Lecture 7, slide 28. |
+| 15 | Graves (2013); Gu and Dao (2023), the Mamba paper. |
+| 17 | Graves (2013); Karpathy, Johnson and Fei-Fei (2015). |
+| 18 | Cho et al. (2014); Chung et al. (2014). |
+| 19 | Greff et al. (2015/17). |
+| 21 | Khandelwal et al. (2018); the slide also cites Miller and Hardt (2019). |
+| 22 | Bahdanau, Cho and Bengio, "Neural Machine Translation by Jointly Learning to Align and Translate". |
+| 23 | Kaplan et al. (2020). |
+| 28 | Clark, Khandelwal, Levy and Manning (2019). |
+| 29 | Voita et al. (2019). |
+| 30 | Olsson et al. (2022). |
+| 31, 32 | Xiao, Tian, Chen, Han and Lewis (2023), the StreamingLLM paper. |
+| 33 | Sun, Chen, Kolter and Liu (2024). |
+| 38 | Mamba-2 block diagrams, not credited on the slide, which refers to "the mamba 2 paper". |
+| 46 | Jelassi, Brandfonbrener, Kakade and Malach (2024). |
+| 48 | Collins, Sohl-Dickstein and Sussillo (2017). |
+| 51 | Arora et al. (2024), Figure 2. |
+| 52 | Okpekpe and Orvieto (2025), Figure 1. |
+| 54 | Qwen3-Next architecture and result charts, not credited on the slide beyond its title. |
+| 55 | Wang, Zhu et al., "A Systematic Analysis of Hybrid Linear Attention". |
+| 5, 8, 27, 40, 47, 50 | No third-party figure identified: apparently the course's own drawings and charts. Slide 50 takes its setup from a blog post by Wang (2026), and slide 40 cites the papers of the models it compares. |
 
 ### Quiz 1 review — Basic Hyperparameter Tuning and Scaling Predictions
 

@@ -1,6 +1,6 @@
 # Hyper-connections and attention residuals
 
-[Residual connections](residual-connections.md) work best when nothing is placed on the main path. These two recent designs break that rule and still improve on them, which is why Lecture 7 presents them as the exceptions to its own theory. Source: [Lecture 7](10-signal-propagation-residual-connections.md).
+[Residual connections](residual-connections.md) work best when nothing is placed on the main path. These two recent designs break that rule and still improve on them, which is why Lecture 7 presents them as the exceptions to its own theory. Source: [Lecture 7](10-signal-propagation-residual-connections.md) unless Lecture 8 is named.
 
 ## Hyper-connections: several streams
 
@@ -62,7 +62,12 @@ version with block size 4 gets 1.746. The size of the layers' outputs also stops
 
 *Slide 58 — output size (b) and gradient size (c) by block, for the baseline (blue) and attention residuals (red); right, the ablation table and the effect of block size. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_07.pdf)*
 
-Hashimoto ran out of time and only showed this topic briefly, promising to begin the next lecture with it (≈1:17:35–1:18:22). So this section rests on the slides.
+**What Hashimoto adds in [Lecture 8](11-time-mixing-lstms-attention-ssms.md)** (≈0:52–3:54), where he returns to the topic with the same two figures:
+
+- **The gain** is richer information flow. A layer can read straight from any earlier one, and is no longer limited to one shared stream (Lecture 8, ≈1:37).
+- **The risk** is the one that Lecture 7 found for every gate on the main path. If no layer reads from a module, that module gets no gradient and stays dead (Lecture 8, ≈1:37).
+- **The block version exists to save memory** during backpropagation, because fewer outputs have to be kept (Lecture 8, ≈2:23–3:08).
+- **It is in production:** he says that the large Kimi models use it (Lecture 8, ≈3:54).
 
 ## What they have in common
 
@@ -71,4 +76,4 @@ Neither design ignores [signal propagation](signal-propagation.md). Hyper-connec
 
 ## Related pages
 
-[Residual connections](residual-connections.md) · [Signal propagation](signal-propagation.md) · [Norm placement](normalization-placement.md)
+[Residual connections](residual-connections.md) · [Signal propagation](signal-propagation.md) · [Norm placement](normalization-placement.md) · [Attention and attention sinks](attention-and-attention-sinks.md)

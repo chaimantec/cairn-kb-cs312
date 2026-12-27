@@ -25,6 +25,7 @@ Skipping this has produced wrong conclusions, not just imprecise ones:
 | The Mars optimizer trains about twice as fast as AdamW | AdamW matches it once its learning rate goes from 6e-4 to 8e-3 | Lecture 2, slide 12, ≈13:17 |
 | Lion beats AdamW | Hashimoto says only at high weight decay (the slide plots AdamW only up to 0.2). At each one's best, AdamW is slightly ahead | Lecture 2, slide 12, ≈13:17 |
 | A transformer without prenorm cannot train | It trains at a learning rate three times lower | Lecture 1, slide 61, ≈1:05:33 |
+| Mamba cannot do a recall task (what a coarse sweep would report) | It can, in a narrow window of learning rates; see [learning-rate sweeps](learning-rate-sweeps.md#choosing-the-grid-and-knowing-when-to-stop) | Lecture 8, slide 52, ≈1:16:01 |
 
 ![Lecture 2, slide 9 — Doing the “obvious” thing (DP-SGD)](../raw/images/02-hyperparameter-tuning-scaling-laws-debugging/slide-9.jpg)
 

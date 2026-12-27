@@ -113,8 +113,13 @@ That does not mean you should train a shallow network. Pruning a trained network
 
 [Hyper-connections](hyper-connections-and-attention-residuals.md) carry several streams with learned mixing, and attention residuals let each layer average all earlier ones. Both do better than the plain skip in the results shown (Lecture 7, slides 49–58, ≈1:12:07–1:18:22).
 
+## The same idea along a sequence
+
+The LSTM of 1997 has a residual connection in time: a cell state passed from step to step by addition. It is older than the residual connection in depth (Lecture 8, slide 13, ≈17:01). There the clean path was not enough. The state grew until new inputs hardly counted, and a forget gate had to be added, exactly the kind of gate on the main path that
+hurts a ResNet. The reason is that a deep network can afford to ignore a layer, while a sequence model cannot afford to ignore an input (Lecture 8, slide 14, ≈18:34–20:53). See [recurrent networks](recurrent-networks.md).
+
 ## Related pages
 
 [Signal propagation](signal-propagation.md) · [Norm placement](normalization-placement.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) ·
-[Component ablations](component-ablations.md) · [Learning-rate sweeps](learning-rate-sweeps.md) ·
+[Recurrent networks](recurrent-networks.md) · [Component ablations](component-ablations.md) · [Learning-rate sweeps](learning-rate-sweeps.md) ·
 [Prediction as understanding](prediction-as-understanding.md)

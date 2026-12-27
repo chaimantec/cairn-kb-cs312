@@ -89,6 +89,8 @@ Lecture 3 places it in a family (slide 44, ≈1:11:23–1:12:54): weight normali
 normalizes weights column by column; gradient descent on other manifolds, such as matrices with $W^\top W = I$; and a similar method on the spectral sphere. Several groups
 arrived at such ideas at about the same time.
 
+In Lecture 8 a second instructor uses Hyperball to illustrate a general habit: when training settles into some state by itself, such as a constant weight norm, build that state in explicitly. [Attention sinks](attention-and-attention-sinks.md) are the other example (Lecture 8, ≈49:42–50:27).
+
 It is also an optimizer that would make no sense on a general convex problem. It exists because transformers contain layer norms, which makes it an example of
 [designing optimizer and architecture together](optimizers.md#why-not-use-the-optimal-algorithms-of-convex-theory) (Lecture 3, slide 48, ≈1:15:58).
 

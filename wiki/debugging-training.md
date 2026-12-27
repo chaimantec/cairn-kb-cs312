@@ -96,6 +96,7 @@ the updates.
 - **Control:** the smaller ladder runs stay below about 30.
 - **Localize:** 98.3% of layer-0 gates are nearly shut, and early layers add very little to the residual stream (Lecture 2, slide 55, ≈1:13:42).
 - **Does it matter?** Not at once, because later layers can amplify small signals through the layer norms. Continued growth could overflow.
+- **Why gate attention at all?** So that a layer can do nothing when it has nothing to read. Lecture 8 explains it under [attention sinks](attention-and-attention-sinks.md#the-cause-and-the-repairs).
 - **Intervene:** light weight decay on a run already in progress, and no architectural change (≈1:14:27).
 
 ## Habits

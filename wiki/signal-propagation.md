@@ -76,6 +76,13 @@ trains to a loss of 2.79 on WikiText-103, where it was stuck at about 7.5 before
 
 *Lecture 7, slide 46 — training loss of a normal transformer (blue) and of three skipless ones; e-spa (red) does best among them. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_07.pdf)*
 
+## Along time instead of depth
+
+A recurrent network is a deep network laid along a sequence, so the same product of Jacobians appears, with the same vanishing and exploding. It is worse, because every step uses the same weights and stretches the same directions (Lecture 8, slides 11 and 12, ≈13:53–16:15). The LSTM's answer is again a straight path. But two things differ:
+each step has an input that must not be lost, and nothing requires a sequence to be processed step by step. That is why [Lecture 8](11-time-mixing-lstms-attention-ssms.md) ends up with gates and [attention](attention-and-attention-sinks.md), and why careful initialization alone, which works in depth, did not help language models (Lecture 8, slide 16, ≈25:30). See [recurrent networks](recurrent-networks.md).
+
+Lecture 8 also widens the end-to-end Jacobian to one block for each pair of input and output positions, $M_{ts} = \partial y_t / \partial x_s$, which adds two questions to signal propagation: how inputs are mixed, and how many can be remembered (Lecture 8, slide 8, ≈8:32–10:49).
+
 ## How far to trust it
 
 - It is a theory of **initialization**. It says whether training can start, not how good the result is.
@@ -86,4 +93,4 @@ trains to a loss of 2.79 on WikiText-103, where it was stuck at about 7.5 before
 ## Related pages
 
 [Residual connections](residual-connections.md) · [Norm placement](normalization-placement.md) · [Hyper-connections and attention residuals](hyper-connections-and-attention-residuals.md) · [µP and width scaling](mup-and-width-scaling.md) ·
-[Debugging training](debugging-training.md)
+[Recurrent networks](recurrent-networks.md) · [Debugging training](debugging-training.md)

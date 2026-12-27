@@ -4,8 +4,8 @@ The learning rate sets the size of each optimization step, and sweeping it is th
 used experiment. This page covers what a sweep looks like on the
 [d8 model](d8-model-organism.md), how to choose the grid, and why comparing methods at a single learning rate
 misleads. Sources: [Lecture 1](01-intro-deep-learning-by-prediction.md),
-[Lecture 2](02-hyperparameter-tuning-scaling-laws-debugging.md) and
-[Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md); slide numbers are PDF pages.
+[Lecture 2](02-hyperparameter-tuning-scaling-laws-debugging.md),
+[Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md) and [Lecture 8](11-time-mixing-lstms-attention-ssms.md); slide numbers are PDF pages.
 Times without a lecture name refer to Lecture 1.
 
 ## The reference sweep
@@ -34,6 +34,13 @@ Asked how to tell when enough learning rates have been tried, Kotha gives a rule
 points spaced about **3x apart** give a reasonable curve (≈59:22). Runs are limited, so the real question is
 which experiment is most informative. With 30 runs left and an optimum already visible, more points on the
 same curve teach little, even though a surprise between points cannot be ruled out (≈1:00:08).
+
+**The spacing depends on the model.** Lecture 8 shows a case where a coarse grid gives a false negative. On a recall task (MQAR), Mamba with model dimension 512 reaches full accuracy at a learning rate of 0.0003, 0.92 at 0.0002, and zero at 0.0001 and 0.0005. A typical grid with steps of nearly 5x jumps over that window, while attention trains almost anywhere
+(Lecture 8, slide 52, ≈1:16:01–1:16:48).
+
+![Slide 52 — Pitfalls in probe based capacity measures](../raw/images/11-time-mixing-lstms-attention-ssms/slide-52.jpg)
+
+*Lecture 8, slide 52 — accuracy against learning rate: the dashed lines are a typical grid, and Mamba's peak (orange) falls between them. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_08.pdf)*
 
 ## Tune every method, not just the baseline
 
