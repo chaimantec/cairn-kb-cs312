@@ -4,16 +4,16 @@ A course on the empirical side of deep learning, taught at Stanford by **Tatsuno
 **Suhas Kotha**, with course assistants Kaiyue Wen and Tristan Thrush. Instead of theory, it builds
 intuition by having students run many experiments on a small language model and then predict the outcomes
 of experiments they have not seen. Its units cover hyperparameters and scaling, optimization, architecture,
-generalization, and a final unit in a different setting. The course website is
+generalization, and a final unit on reinforcement learning. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 17 of the 18 recordings in the catalog.** **Lectures 1 to 11** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1"), Quiz 3 ("Optimization 2"), Quiz 4 ("Architecture 1"), Quiz 5 ("Architecture 2") and Quiz 6 ("Generalization")** are here,
-> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lecture 12
-> (reinforcement learning), its quiz, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
+> **Coverage: all 18 recordings in the catalog.** **Lectures 1 to 12** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1"), Quiz 3 ("Optimization 2"), Quiz 4 ("Architecture 1"), Quiz 5 ("Architecture 2") and Quiz 6 ("Generalization")** are here,
+> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. The last quiz
+> ("Exotic", on reinforcement learning), which has no recording, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
-> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4, 5, 6, 7, 8, 9, 10 and 11 are the catalog's fourth, fifth, seventh, eighth, tenth, eleventh, thirteenth, fifteenth and sixteenth videos**, and
-> their files start with `04-`, `05-`, `07-`, `08-`, `10-`, `11-`, `13-`, `15-` and `16-`. The third, sixth, ninth, twelfth, fourteenth and seventeenth videos are the reviews of the six quizzes, and their files start with `03-`, `06-`, `09-`, `12-`, `14-` and `17-`.
+> **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4, 5, 6, 7, 8, 9, 10, 11 and 12 are the catalog's fourth, fifth, seventh, eighth, tenth, eleventh, thirteenth, fifteenth, sixteenth and eighteenth videos**, and
+> their files start with `04-`, `05-`, `07-`, `08-`, `10-`, `11-`, `13-`, `15-`, `16-` and `18-`. The third, sixth, ninth, twelfth, fourteenth and seventeenth videos are the reviews of the six quizzes, and their files start with `03-`, `06-`, `09-`, `12-`, `14-` and `17-`.
 > The ninth video's title calls its quiz "Quiz 2"; its slides, its paper and this knowledge base call it **Quiz 3** (Optimization 2).
 
 ## How to read this knowledge base
@@ -28,18 +28,17 @@ generalization, and a final unit in a different setting. The course website is
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
-- Loss values are specific to the model and run shown. Many results in Lectures 2 to 11 and the Quiz 1, Quiz 5 and Quiz 6 reviews come from published papers
+- Loss values are specific to the model and run shown. Many results in Lectures 2 to 12 and the Quiz 1, Quiz 5 and Quiz 6 reviews come from published papers
   with other models, not from the course's small default model. The Quiz 6 review's own runs train that model on DNA, where its loss is about 1.262, not on text, where it is about 2.93. Values not printed on a
   chart were read by eye and are marked approximate.
 
 ### Images
 
-Lectures 1 to 11 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59, 30 of 56, 32 of 51, 39 of 116 and 30 of 104. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36, 27 of Quiz 3's 39, 26 of Quiz 4's 41, 25 of Quiz 5's 43 and 24 of Quiz 6's 56.
+Lectures 1 to 12 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59, 30 of 56, 32 of 51, 39 of 116, 30 of 104 and 29 of 86. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36, 27 of Quiz 3's 39, 26 of Quiz 4's 41, 25 of Quiz 5's 43 and 24 of Quiz 6's 56.
 Each is shown under its `## Slide N` heading in the slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md),
 [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md), [Quiz 1](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md),
 [3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md),
-[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md), [Quiz 4](raw/slides/12-architecture-stability-depth-time-quiz.md), [9](raw/slides/13-depth-vs-width-transformer-bottlenecks.md), [Quiz 5](raw/slides/14-depth-width-looped-transformers-moe-quiz.md), [10](raw/slides/15-regularization-fine-tuning-limited-data.md), [11](raw/slides/16-compression-description-length-generalization.md), [Quiz 6](raw/slides/17-dropout-learning-rate-schedules-ema-quiz.md)), and in wiki passages that cite it.
-Lecture 12 has none.
+[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md), [Quiz 4](raw/slides/12-architecture-stability-depth-time-quiz.md), [9](raw/slides/13-depth-vs-width-transformer-bottlenecks.md), [Quiz 5](raw/slides/14-depth-width-looped-transformers-moe-quiz.md), [10](raw/slides/15-regularization-fine-tuning-limited-data.md), [11](raw/slides/16-compression-description-length-generalization.md), [Quiz 6](raw/slides/17-dropout-learning-rate-schedules-ema-quiz.md), [12](raw/slides/18-reinforcement-learning-deep-policy-gradients.md)), and in wiki passages that cite it.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame. In Lecture 6, 24 slides are animations, and every image of them shows the last frame.
 
 - Use an image path you have actually read in a file. Never construct one from the pattern, and never assume a
@@ -145,6 +144,11 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   why the decay is what overfits; batch size; Muon, SAM and AdamH; an EMA of the weights, its sharpness and its loss; and a ranking of the best of each, which pre-training wins.
   ([transcript](raw/transcripts/17-dropout-learning-rate-schedules-ema-quiz.md),
   [answer slides](raw/slides/17-dropout-learning-rate-schedules-ema-quiz.md), [quiz paper and answer key](raw/quizzes/17-generalization-quiz.md))
+- [Lecture 12 — Reinforcement Learning: Deep Policy Gradients](wiki/18-reinforcement-learning-deep-policy-gradients.md): learning from rewards instead of answers. Derives the policy gradient, then takes its problems in turn:
+  its noise (baselines, RLOO, value functions, GAE, discounting, reward shaping), a sampler that differs from the learner (importance sampling, clipping, PPO, score centering), policies that stop exploring (curiosity, the noisy
+  TV, diversity, pre-training as exploration), and rewards that are not what we want (reward models, four kinds of reward hacking, over-optimization curves, mitigations); and the class's questions, including GRPO.
+  ([transcript](raw/transcripts/18-reinforcement-learning-deep-policy-gradients.md),
+  [slides](raw/slides/18-reinforcement-learning-deep-policy-gradients.md))
 
 ## Topic pages
 
@@ -244,6 +248,13 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   regularization by gradient descent, the bias–variance U, the second descent past the interpolation threshold, and ridge removing it.
 - [Fine-tuning](wiki/fine-tuning.md): why pre-train, in-context learning and fine-tuning as inference over capabilities, carrying data-efficiency
   tricks over, the learning-rate hand-over, base models that fine-tune badly, catastrophic forgetting and replay, and robustness to distribution shift; and on the course's model, which starting point and learning rate work with little data.
+
+**Reinforcement learning**
+
+- [The policy gradient and variance reduction](wiki/policy-gradient.md): how to get a gradient from a reward that cannot be differentiated, why it is so noisy, and a table of the tools that tame it (baseline, RLOO, value function, bootstrapping, GAE, discounting, shaping), with which to use for language models and for robots.
+- [Off-policy RL](wiki/off-policy-rl.md): why the policy that samples differs from the policy being trained, what goes wrong (collapse, cloning, drifting), and importance sampling, clipping, PPO and score centering compared by bias and variance.
+- [Exploration in RL](wiki/exploration-in-rl.md): forward against reverse KL and mode collapse, count and entropy bonuses, the noisy TV problem, intrinsic motivation, DIAYN, and pre-training as the most effective exploration.
+- [Reward hacking](wiki/reward-hacking.md): four ways a training reward goes wrong, with examples, how the true reward peaks and falls as a proxy is optimized, and why KL penalties amount to early stopping.
 
 **Experiments on the course's model**
 

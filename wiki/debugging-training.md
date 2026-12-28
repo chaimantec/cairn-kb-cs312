@@ -30,7 +30,7 @@ started falling again near the end, the answer was the same: the schedule (Lectu
 rate lowers that level (Lecture 3, ≈53:34–54:19).
 
 What counts as odd depends on the field. Pre-training curves are quiet, so anomalies stand out. Reward curves in reinforcement learning wander even when
-training goes well (Lecture 2, slide 48, ≈59:49).
+training goes well (Lecture 2, slide 48, ≈59:49). [Lecture 12](18-reinforcement-learning-deep-policy-gradients.md) explains the cause, a very noisy [policy gradient](policy-gradient.md), and shows a different sign to watch: a run whose reward collapses just as the divergence between the policy that samples and the policy being trained spikes (Lecture 12, slides 6 and 7, ≈3:57–5:31).
 
 ## What to log inside the model
 

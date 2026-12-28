@@ -28,7 +28,7 @@ gives three examples (slide 35, ≈37:06–37:52).
   in its prompt.
 - **Alignment.** Fine-tuning to human preferences works well only when the pre-trained model is strong enough.
   In the chart shown, RLHF lowers zero-shot accuracy for small models and raises it for the largest.
-- **Reinforcement learning.** Better pre-trained models learn faster from RL; the slide's example is chess.
+- **Reinforcement learning.** Better pre-trained models learn faster from RL; the slide's example is chess. [Lecture 12](18-reinforcement-learning-deep-policy-gradients.md) suggests why: pre-training covers many possible actions, so it acts as [exploration](exploration-in-rl.md) (Lecture 12, slide 70, ≈1:05:56–1:06:42).
 
 ## Why study it at small scale
 

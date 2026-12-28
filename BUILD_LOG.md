@@ -28,6 +28,7 @@ every build follows, and each lesson in general form, are in
 | 9 Depth vs. Width & Transformer Bottlenecks (catalog position 13) | Run 12 (2026-12-27) |
 | 10 Regularization & Fine-Tuning with Limited Data (catalog position 15) | Run 14 (2026-12-28; model changed from Opus 5.6 to Opus 5.5 partway, no notice shown) |
 | 11 Compression, Description Length & Generalization (catalog position 16) | Run 15 (2026-12-28) |
+| 12 Reinforcement Learning: Deep Policy Gradients (catalog position 18) | Run 17 (2026-12-28) |
 | Quiz 1 (Basics) review (catalog position 3) | Run 4 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
 | Quiz 2 (Optimization 1) review (catalog position 6) | Run 5 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
 | Quiz 3 (Optimization 2) review (catalog position 9) | Run 8 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |

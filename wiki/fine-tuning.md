@@ -11,7 +11,7 @@ the target (Lecture 10, ≈57:19; slide 92). In "Scaling Laws for Transfer", pre
 data when Python is scarce, an advantage that vanishes as Python data grows (slide 99, ≈1:03:25–1:04:55). Better base models also
 *learn faster* from fine-tuning data: larger Qwen3 models improve more per doubling of synthetic data (Han et al. 2026), and better
 pre-trained chess models have steeper reinforcement-learning curves (Shen et al. 2026) (slide 100, ≈1:04:55–1:06:30). Lecture 1 gave
-other examples of the same pattern; see [pre-training](pretraining.md#why-imitating-data-is-worth-so-much).
+other examples of the same pattern; see [pre-training](pretraining.md#why-imitating-data-is-worth-so-much). Fine-tuning by reward instead of by example is the subject of [Lecture 12](18-reinforcement-learning-deep-policy-gradients.md); see [the policy gradient](policy-gradient.md).
 
 ![Lecture 10, slide 99 — Fine-tuning increases effective samples](../raw/images/15-regularization-fine-tuning-limited-data/slide-99.jpg)
 

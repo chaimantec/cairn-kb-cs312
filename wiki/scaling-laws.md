@@ -103,6 +103,10 @@ the tuned weight decay there is no clean law at all: the loss stalls near 3.75 (
 is the law's **asymptote**, the best loss any amount of compute can buy, and recipes are compared by their asymptotes, which also
 follow laws in the number of tokens (Lecture 10, slides 43 and 72). See [pre-training with limited data](data-constrained-pretraining.md).
 
+## A scaling law for reward hacking
+
+[Lecture 12](18-reinforcement-learning-deep-policy-gradients.md) shows one more kind of law. When a policy is optimized against a learned reward model, the true reward rises, peaks and falls along a smooth curve in the KL distance from the starting policy, and bigger reward models peak later and higher (Gao et al. 2022; Lecture 12, slide 82, ≈1:15:12–1:15:58). See [reward hacking](reward-hacking.md).
+
 ## Related pages
 
 [Depth versus width](depth-versus-width.md) · [Mixture of experts](mixture-of-experts.md) · [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) · [Pre-training](pretraining.md) · [Hyperparameter tuning](hyperparameter-tuning.md) · [The d8 model organism](d8-model-organism.md) ·

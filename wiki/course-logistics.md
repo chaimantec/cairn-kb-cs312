@@ -106,6 +106,7 @@ The last slide of the [Quiz 5 review](14-depth-width-looped-transformers-moe-qui
 model on 30M tokens of DNA instead of 600M tokens of text, and asks how weight decay, learning rate and loss relate when data is repeated,
 whether Hyperball works there, and how dropout compares with ensembling (Lecture 10, slides 28, 45 and 53, ≈23:15, ≈29:23, ≈36:21). [Lecture 11](16-compression-description-length-generalization.md) adds looping, mixtures of experts and learning-rate schedules, re-tested for data efficiency (Lecture 11, slides 61 and 78, ≈38:13, ≈54:23).
 The [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) announces reinforcement learning on control tasks as the next topic, "a complete domain shift", with its quiz on December 3 (Quiz 6 review, slide 56, ≈24:04).
+[Lecture 12](18-reinforcement-learning-deep-policy-gradients.md) opens that unit and says that the Thursday quiz is the last class, that there are no finals, and asks for course evaluations (Lecture 12, slide 2; only the new topic and the quiz format are mentioned in the recording, ≈0:05). The assignment trains a simulated humanoid to run, with a proxy reward for staying upright, GAE by default, PPO-style clipping, and rewards divided by their standard deviation (Lecture 12, slide 41, ≈37:11, ≈38:43, ≈40:20 and ≈46:33).
 
 ## Compute
 

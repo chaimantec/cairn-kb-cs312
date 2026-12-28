@@ -42,6 +42,8 @@ where the lower bound holds for every code $f$, and the upper bound is reached b
 **What this says about training.** The loss used all through the course is the cross-entropy between the data and the model. Minimizing it minimizes the expected number of bits needed to describe the data. The entropy is a floor that no model gets below, and the distance to it is the KL divergence
 (slides 20–23, ≈13:20–15:41). A fall in validation loss is, literally, better compression of unseen text.
 
+**The order of the arguments matters.** $KL(P \thinspace \Vert \thinspace Q)$ with the data first is the *forward* KL, which supervised training minimizes; it makes the model spread over everything the data does. Swapping the two gives the *reverse* KL, which reinforcement learning roughly minimizes and which lets a model collapse onto one mode ([Lecture 12](18-reinforcement-learning-deep-policy-gradients.md), slide 59, ≈57:24–58:09); see [exploration in RL](exploration-in-rl.md).
+
 ## The data processing inequality, and why augmentation seems to break it
 
 The **mutual information** $I(Y, X) = H(Y) - H(Y \mid X)$ measures how much knowing $X$ reduces the uncertainty about $Y$. It is zero when they are independent. Processing $X$ with a deterministic function cannot increase it (slide 86, ≈59:57–1:01:30):

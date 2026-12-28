@@ -34,7 +34,7 @@ reveals the answer key with a short explanation of each answer; only the keys of
 | Thu 11/12 | Lecture 10: Generalization | [15](https://www.youtube.com/watch?v=cCh44Igvlro) | [slides](https://deep-learning-alchemy.github.io/assets/slides/lecture_10.pdf) | [wiki](wiki/15-regularization-fine-tuning-limited-data.md), [slide text](raw/slides/15-regularization-fine-tuning-limited-data.md), [transcript](raw/transcripts/15-regularization-fine-tuning-limited-data.md) |
 | Tue 11/17 | Lecture 11: Generalization | [16](https://www.youtube.com/watch?v=OonbF37KGXA) | [slides](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf) | [wiki](wiki/16-compression-description-length-generalization.md), [slide text](raw/slides/16-compression-description-length-generalization.md), [transcript](raw/transcripts/16-compression-description-length-generalization.md) |
 | Thu 11/19 | Quiz: Generalization | [17](https://www.youtube.com/watch?v=PNyhoHuoVSo) | [quiz](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_prediction_quiz.pdf), [answer slides](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_answer_slides.pdf), [interactive quiz](https://deep-learning-alchemy.github.io/quiz-generalization.html) | [wiki](wiki/17-dropout-learning-rate-schedules-ema-quiz.md), [answer slides](raw/slides/17-dropout-learning-rate-schedules-ema-quiz.md), [quiz paper and answer key](raw/quizzes/17-generalization-quiz.md), [transcript](raw/transcripts/17-dropout-learning-rate-schedules-ema-quiz.md) |
-| Tue 12/1 | Lecture 12: Exotic (the video's title: reinforcement learning, deep policy gradients) | [18](https://www.youtube.com/watch?v=k-8TGrhPOWY) | [slides](https://deep-learning-alchemy.github.io/assets/slides/lecture_12.pdf) | link only |
+| Tue 12/1 | Lecture 12: Exotic (the video's title: reinforcement learning, deep policy gradients) | [18](https://www.youtube.com/watch?v=k-8TGrhPOWY) | [slides](https://deep-learning-alchemy.github.io/assets/slides/lecture_12.pdf) | [wiki](wiki/18-reinforcement-learning-deep-policy-gradients.md), [slide text](raw/slides/18-reinforcement-learning-deep-policy-gradients.md), [transcript](raw/transcripts/18-reinforcement-learning-deep-policy-gradients.md) |
 | Thu 12/3 | Quiz: Exotic | none in the catalog | [answer slides](https://deep-learning-alchemy.github.io/assets/quizzes/reinforcement_learning_answer_slides.pdf) | link only |
 
 ## Assignments
@@ -53,7 +53,7 @@ All link only.
 
 ## Readings the schedule lists
 
-All link only, as the site gives them. Lectures 1 and 11 have none.
+All link only, as the site gives them. Lectures 1, 11 and 12 have none.
 
 | Session | Readings |
 | --- | --- |

@@ -131,6 +131,7 @@ printed slips, which slides were rendered and why) goes in
 | 15 Limited data and fine-tuning (course Lecture 10) | 39 of 116 pages | every slide with a chart, diagram or photograph of its own, each build shown once at its last step; equations and tables (including slide 101's) are transcribed |
 | 16 Compression (course Lecture 11) | 30 of 104 pages | every slide with a chart or diagram of its own; equations and tables are transcribed; slides 45, 51, 56, 59, 67, 78 and 83 repeat figures of other recordings, and 6 and 87 are photographs of a person |
 | 17 Quiz 6 (Generalization) review | 24 of 56 pages | every answer slide with a chart or diagram of its own; pasted question text and tables are transcribed; slides 26, 30 and 47 repeat charts, 3 is 4 without the answer's box, 5 repeats half of a Lecture 11 figure, and 49-54 build 55 |
+| 18 Reinforcement learning (course Lecture 12) | 29 of 86 pages | every slide with a chart or diagram of its own; equations, a table and pasted paper excerpts are transcribed; slide 4 is 5 without highlights, 10 is a collage, 59 and 70 repeat other charts, and 18 and 81 are decorative |
 
 ## Provenance
 

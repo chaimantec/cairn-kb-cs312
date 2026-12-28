@@ -373,7 +373,7 @@ The single EMA model at 256 epochs, 1.2529, is also about as good as the ten-mod
 
 ## What comes next
 
-The next unit leaves pre-training for [reinforcement learning](https://deep-learning-alchemy.github.io/assets/slides/lecture_12.pdf) "in the context of control tasks", with a quiz on December 3 (slide 56, ≈24:04). This knowledge base does not cover it yet.
+The next unit leaves pre-training for [reinforcement learning](18-reinforcement-learning-deep-policy-gradients.md) "in the context of control tasks", with a quiz on December 3 (slide 56, ≈24:04). Lecture 12 introduces it; the quiz itself has no recording in the catalog, and this knowledge base does not cover it.
 
 ## All answers at a glance
 

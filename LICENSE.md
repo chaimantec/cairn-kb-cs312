@@ -337,6 +337,34 @@ Deck: [lecture_11.pdf](https://deep-learning-alchemy.github.io/assets/slides/lec
 
 Not rendered, but transcribed or described in the slide file: slide 6 (a screenshot of a Simons Institute video), slide 48 (a paragraph of Van Camp and Hinton 1993), slide 68 (values from Jiang et al. 2019) and slide 79 (two tables from the SAM paper).
 
+### Lecture 12 — Reinforcement Learning: Deep Policy Gradients
+
+Deck: [lecture_12.pdf](https://deep-learning-alchemy.github.io/assets/slides/lecture_12.pdf). Rendered: 29 slides, in
+`raw/images/18-reinforcement-learning-deep-policy-gradients/`.
+
+| Slide | Third-party content (as identifiable from the slide or the lecture) |
+| --- | --- |
+| 6 | Figure 1 of Ilyas et al. (2018), arXiv 1811.02553, and Figure 1 of Haarnoja et al. (2018), arXiv 1801.01290. |
+| 7 | Charts from Yao et al. (2025), a web page linked on the slide, and Figure 16 of a Thinking Machines blog post (2025). |
+| 8 | A chart from Cui et al. (2025), arXiv 2505.22617. The forward/reverse KL chart is not credited. |
+| 9 | Charts from Pan et al. (2022), arXiv 2201.03544, and Gao et al. (2022), arXiv 2210.10760. |
+| 15, 21, 36 | A Markov-decision-process diagram, policy-gradient sketches and a network diagram. Not credited on the slides. |
+| 37 | Algorithm 1 and a chart from Cobbe et al. (2020), arXiv 2009.04416. |
+| 44 | Figure 1 of a paper on overlapping RL systems. Not credited on the slide. |
+| 56 | Figure 1 of the score centering paper, which the deck cites on slide 53 as Marek and Ryabinin (2026), arXiv 2609.20807. |
+| 61 | An image of a maze and Figure 6, on a slide citing Schmidhuber (1991) and Burda (2018), arXiv 1808.04355. |
+| 63, 64 | A diagram and Figure 5 of Pathak et al. (2017), arXiv 1705.05363. |
+| 68, 69 | A diagram, Algorithm 1 and Figure 2 of the "Diversity is all you need" paper, not linked on the slides. |
+| 76 | An RLHF pipeline diagram. Not credited on the slide. |
+| 78 | Figure 7 of Ilyas et al. (2018), arXiv 1811.02553, and a table from the course's assignment. |
+| 79 | A chart and an example from Singhal et al. (2024), arXiv 2310.03716. |
+| 80 | A screenshot of a boat-racing game and two flowcharts. Not credited on the slide. |
+| 82, 83 | Figures 2 and 9 and a chart from Gao et al. (2022), arXiv 2210.10760. |
+| 84 | A diagram titled "Working of GANs", on a slide citing Goodfellow et al., arXiv 1406.2661. Its source is not given. |
+| 3, 5, 34, 35, 38, 39, 40 | No third-party image identified: the course's own diagrams. |
+
+Not rendered, but transcribed or described in the slide file: slide 18 (a cartoon still), slide 50 (excerpts from Yu et al. 2025, Mistral 2025, MAI 2026 and Zheng et al. 2025), slide 55 (equations from the score centering paper), slide 67 (equations from the "Diversity is all you need" paper) and slide 81 (an illustration, not credited).
+
 ### Quiz 1 review — Basic Hyperparameter Tuning and Scaling Predictions
 
 Deck: [basics_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/basics_answer_slides.pdf). Rendered: 29 slides, in
