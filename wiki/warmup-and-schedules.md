@@ -4,7 +4,7 @@ A learning-rate *schedule* says how the learning rate changes over a run. The co
 [d8 model](d8-model-organism.md), warms up linearly from zero to the peak over the first 1% of steps and then decays linearly to zero.
 This page collects what the course has measured about warmup and decay. Sources: the
 [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) (its answer slides are cited as "Quiz 1 review, slide N"),
-[Lecture 2](02-hyperparameter-tuning-scaling-laws-debugging.md), [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), the [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) and
+[Lecture 2](02-hyperparameter-tuning-scaling-laws-debugging.md), [Lecture 3](04-noisy-quadratic-model-momentum-weight-decay.md), the [Quiz 3 review](09-optimization-loss-landscapes-quiz.md), the [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) and
 [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md); slide numbers are PDF pages.
 
 ## The schedules in the course code
@@ -78,6 +78,24 @@ learning rate removed, an instant return to the peak beats a gradual one, and fi
 
 **The alternative to decaying** is to average the weights along the run (Lecture 5, slides 41 and 46, ≈39:27–40:13, ≈45:35); see [the river valley](river-valley.md#the-theory-behind-it).
 
+## When data is repeated, decay is what overfits
+
+The numbers above are for one pass over fresh text. The [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) compares schedules on a fixed set of 30M DNA tokens, repeated for 16 to 256 epochs, and the order changes.
+
+**At one fixed peak** (0.003, the rate tuned for linear decay), linear decay is best at 16 and 32 epochs, 50% WSD at 64, 20% at 128, and 10% or 20% at 256. Linear decay overfits badly in long runs: its loss goes from about 1.261 at 32 epochs to 1.380 at 256 (Quiz 6 review, slide 25).
+
+**With the peak tuned for each schedule**, a WSD that decays over only the last 5% is best or tied at every length. The less a schedule decays, the lower its best peak: 0.0003 for a constant rate, 0.0003 to 0.001 for 5% WSD, 0.003 to 0.01 for linear decay (Quiz 6 review, slides 28 and 29).
+This also bears out the confounder noted above for Quiz 1, that WSD should be judged at a peak of its own.
+
+**A constant rate hardly overfits at all.** Tuned, its loss is about 1.2632 at 32 epochs and 1.2627 at 256. Kotha concludes that "the overfitting is not actually coming from the training, but it's coming from decaying the learning rate" (Quiz 6 review, ≈12:31). A high rate holds [sharpness](edge-of-stability.md) down, and a decay releases it.
+A short decay reaches the bottom of the valley before the sharpness has risen much (Quiz 6 review, ≈13:19).
+
+![Quiz 6 review, slide 28 — Problem 4 - Learning rate schedules](../raw/images/17-dropout-learning-rate-schedules-ema-quiz/slide-28.jpg)
+
+*Quiz 6 review, slide 28 — loss against epochs with the peak tuned for each point: 5% WSD (orange) is lowest or tied everywhere, linear decay (blue) is worst in the longest runs. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_answer_slides.pdf)*
+
+**Better than any of these schedules** is a constant rate with a moving average of the weights; see [weight averaging and basins](weight-averaging-and-basins.md#averaging-along-one-run-is-a-different-effect).
+
 ## Schedules and the rest of the model
 
 - **Constant learning rate scales badly.** In Assignment 1's ladders it costs about 0.13 at d4 and about 0.24 at d16, a gap that grows
@@ -96,5 +114,5 @@ learning rate removed, an instant return to the peak beats a gradual one, and fi
 ## Related pages
 
 [Norm placement](normalization-placement.md), on why early post-norm transformers needed warmup (Lecture 7) · [Hyperparameter tuning](hyperparameter-tuning.md) · [Learning-rate sweeps](learning-rate-sweeps.md) ·
-[Debugging training](debugging-training.md) · [The d8 model organism](d8-model-organism.md) ·
+[Pre-training with limited data](data-constrained-pretraining.md) · [Debugging training](debugging-training.md) · [The d8 model organism](d8-model-organism.md) ·
 [Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [The river valley](river-valley.md)

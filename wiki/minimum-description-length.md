@@ -57,4 +57,4 @@ Quantization is the same idea at work: a model that survives being stored in INT
 ## Related pages
 
 [Lecture 11](16-compression-description-length-generalization.md) · [Kolmogorov complexity and Solomonoff induction](kolmogorov-complexity-and-solomonoff-induction.md) · [Information theory and compression](information-theory-and-compression.md) · [Bias, variance and double descent](bias-variance-and-double-descent.md) · [Flat minima and SAM](flat-minima-and-sam.md) ·
-[Pre-training with limited data](data-constrained-pretraining.md) · [Depth versus width](depth-versus-width.md) · [Mixture of experts](mixture-of-experts.md)
+[Pre-training with limited data](data-constrained-pretraining.md) · [Depth versus width](depth-versus-width.md) · [Mixture of experts](mixture-of-experts.md) · [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md)

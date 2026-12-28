@@ -7,13 +7,13 @@ of experiments they have not seen. Its units cover hyperparameters and scaling, 
 generalization, and a final unit in a different setting. The course website is
 <https://deep-learning-alchemy.github.io/>.
 
-> **Coverage: 16 of the 18 recordings in the catalog.** **Lectures 1 to 11** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1"), Quiz 3 ("Optimization 2"), Quiz 4 ("Architecture 1") and Quiz 5 ("Architecture 2")** are here,
-> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lecture 12, the
-> last quiz review, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
+> **Coverage: 17 of the 18 recordings in the catalog.** **Lectures 1 to 11** and the **reviews of Quiz 1 ("Basics"), Quiz 2 ("Optimization 1"), Quiz 3 ("Optimization 2"), Quiz 4 ("Architecture 1"), Quiz 5 ("Architecture 2") and Quiz 6 ("Generalization")** are here,
+> each with its transcript, its slides as text, slide images and a wiki page, plus the topic pages built from them. Lecture 12
+> (reinforcement learning), its quiz, the assignments and the LLMs 101 handout are **not** covered. [sources.md](sources.md) links to
 > their official materials. If a question is about one of those, say that this knowledge base does not hold it.
 
 > **Numbering.** The catalog counts quiz reviews as recordings, so the course's **Lectures 3, 4, 5, 6, 7, 8, 9, 10 and 11 are the catalog's fourth, fifth, seventh, eighth, tenth, eleventh, thirteenth, fifteenth and sixteenth videos**, and
-> their files start with `04-`, `05-`, `07-`, `08-`, `10-`, `11-`, `13-`, `15-` and `16-`. The third, sixth, ninth, twelfth and fourteenth videos are the reviews of the first five quizzes, and their files start with `03-`, `06-`, `09-`, `12-` and `14-`.
+> their files start with `04-`, `05-`, `07-`, `08-`, `10-`, `11-`, `13-`, `15-` and `16-`. The third, sixth, ninth, twelfth, fourteenth and seventeenth videos are the reviews of the six quizzes, and their files start with `03-`, `06-`, `09-`, `12-`, `14-` and `17-`.
 > The ninth video's title calls its quiz "Quiz 2"; its slides, its paper and this knowledge base call it **Quiz 3** (Optimization 2).
 
 ## How to read this knowledge base
@@ -23,23 +23,23 @@ generalization, and a final unit in a different setting. The course website is
 - The **slide file** in `raw/slides/` has the full text of every slide, with figures described in prose. Prefer
   it for exact numbers, equations and code. The decks print no slide numbers, except those of Lectures 10 and 11, which match the pages; either way slide N is PDF page N.
 - For the quiz reviews, the **quiz paper** itself is in `raw/quizzes/` as text, and its answer slides are the slide file. For Quiz 3
-  the course also published typeset **solutions** with tables of measured values, and for Quizzes 4 and 5 the site's interactive quiz
+  the course also published typeset **solutions** with tables of measured values, and for Quizzes 4, 5 and 6 the site's interactive quiz
   page gives an **answer key** with a short explanation of each answer; each is in the same quiz file.
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
-- Loss values are specific to the model and run shown. Many results in Lectures 2 to 11 and the Quiz 1 and Quiz 5 reviews come from published papers
-  with other models, not from the course's small default model. Values not printed on a
+- Loss values are specific to the model and run shown. Many results in Lectures 2 to 11 and the Quiz 1, Quiz 5 and Quiz 6 reviews come from published papers
+  with other models, not from the course's small default model. The Quiz 6 review's own runs train that model on DNA, where its loss is about 1.262, not on text, where it is about 2.93. Values not printed on a
   chart were read by eye and are marked approximate.
 
 ### Images
 
-Lectures 1 to 11 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59, 30 of 56, 32 of 51, 39 of 116 and 30 of 104. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36, 27 of Quiz 3's 39, 26 of Quiz 4's 41 and 25 of Quiz 5's 43.
+Lectures 1 to 11 have images: 22 of 64 slides, 38 of 57, 30 of 50, 16 of 49, 38 of 65, 37 of 70, 37 of 59, 30 of 56, 32 of 51, 39 of 116 and 30 of 104. So do the quiz reviews: 29 of Quiz 1's 52 answer slides, 23 of Quiz 2's 36, 27 of Quiz 3's 39, 26 of Quiz 4's 41, 25 of Quiz 5's 43 and 24 of Quiz 6's 56.
 Each is shown under its `## Slide N` heading in the slide file ([1](raw/slides/01-intro-deep-learning-by-prediction.md),
 [2](raw/slides/02-hyperparameter-tuning-scaling-laws-debugging.md), [Quiz 1](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md),
 [3](raw/slides/04-noisy-quadratic-model-momentum-weight-decay.md), [4](raw/slides/05-mup-muon-scaling-optimizers.md),
-[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md), [Quiz 4](raw/slides/12-architecture-stability-depth-time-quiz.md), [9](raw/slides/13-depth-vs-width-transformer-bottlenecks.md), [Quiz 5](raw/slides/14-depth-width-looped-transformers-moe-quiz.md), [10](raw/slides/15-regularization-fine-tuning-limited-data.md), [11](raw/slides/16-compression-description-length-generalization.md)), and in wiki passages that cite it.
-No other lecture or quiz review has any.
+[Quiz 2](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [5](raw/slides/07-loss-landscapes-basins-river-valleys-saddle-points.md), [6](raw/slides/08-sharpness-edge-of-stability-flat-minima.md), [Quiz 3](raw/slides/09-optimization-loss-landscapes-quiz.md), [7](raw/slides/10-signal-propagation-residual-connections.md), [8](raw/slides/11-time-mixing-lstms-attention-ssms.md), [Quiz 4](raw/slides/12-architecture-stability-depth-time-quiz.md), [9](raw/slides/13-depth-vs-width-transformer-bottlenecks.md), [Quiz 5](raw/slides/14-depth-width-looped-transformers-moe-quiz.md), [10](raw/slides/15-regularization-fine-tuning-limited-data.md), [11](raw/slides/16-compression-description-length-generalization.md), [Quiz 6](raw/slides/17-dropout-learning-rate-schedules-ema-quiz.md)), and in wiki passages that cite it.
+Lecture 12 has none.
 In Lecture 3, eleven images show a later frame of an animation (the last one, except on slide 12), where the course's PDF shows only the first frame. In Lecture 6, 24 slides are animations, and every image of them shows the last frame.
 
 - Use an image path you have actually read in a file. Never construct one from the pattern, and never assume a
@@ -139,6 +139,12 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   (batch size, learning rate, SAM); for data, less filtering and more augmentation, mixup, invariances and what contrastive learning learns; and the class's questions.
   ([transcript](raw/transcripts/16-compression-description-length-generalization.md),
   [slides](raw/slides/16-compression-description-length-generalization.md))
+- [Quiz 6 review — Dropout, Learning Rate Schedules & EMA Predictions](wiki/17-dropout-learning-rate-schedules-ema-quiz.md): the seven questions of the Generalization quiz,
+  each with its measured answer and the reasoning behind it, on the course's model trained repeatedly on 30M tokens of DNA: more experts (worse) and attention residuals (better);
+  dropout, stochastic depth and ensembles, which give the same benefit; fine-tuning from related DNA, web text, noise or scratch; learning-rate schedules from 16 to 256 epochs, and
+  why the decay is what overfits; batch size; Muon, SAM and AdamH; an EMA of the weights, its sharpness and its loss; and a ranking of the best of each, which pre-training wins.
+  ([transcript](raw/transcripts/17-dropout-learning-rate-schedules-ema-quiz.md),
+  [answer slides](raw/slides/17-dropout-learning-rate-schedules-ema-quiz.md), [quiz paper and answer key](raw/quizzes/17-generalization-quiz.md))
 
 ## Topic pages
 
@@ -164,7 +170,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 - [Training stochasticity](wiki/training-stochasticity.md): sources of randomness, why training behaves like a chaotic system, and how to
   tell whether two results really differ (standard errors, paired comparisons).
 - [Warmup and learning-rate schedules](wiki/warmup-and-schedules.md): what skipping warmup costs, the best warmup and how it moves the best
-  learning rate, how long a warmup-stable-decay schedule needs to decay, why loss curves follow the schedule, and rewarming and horizon-free schedules.
+  learning rate, how long a warmup-stable-decay schedule needs to decay, why loss curves follow the schedule, rewarming and horizon-free schedules, and why decay is what overfits when data is repeated.
 - [Debugging training](wiki/debugging-training.md): a procedure, how to read loss curves, which internal statistics to log, which anomalies
   matter, and the Marin attention-gate example.
 
@@ -187,7 +193,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 **Loss landscapes**
 
 - [Weight averaging, ensembling and basins](wiki/weight-averaging-and-basins.md): when averaging two models' weights gives a better one, a table of where it works and fails, model soups,
-  task vectors, neuron matching, and how much shared training is needed, measured on the course's model.
+  task vectors, neuron matching, how much shared training is needed, measured on the course's model, and why an EMA beats every schedule when data is repeated.
 - [The river valley](wiki/river-valley.md): evidence that training oscillates, hidden progress, why loss drops when the learning rate decays, rewarming, averaging iterates, estimating
   the loss at many token budgets from one run, and on the course's model the transients and lasting costs that changes of learning rate leave.
 - [Edge of stability](wiki/edge-of-stability.md): progressive sharpening, why sharpness settles near 2 divided by the learning rate, self-stabilization, gradient flow against the central flow, and a table of
@@ -214,7 +220,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 - [Linear attention and state space models](wiki/linear-attention-and-state-space-models.md): attention at linear cost, its recurrent form, RetNet, Mamba-2, DeltaNet and Gated DeltaNet compared, long-context retrieval results, and hybrids.
 - [Memory capacity of sequence models](wiki/sequence-memory-capacity.md): vector, matrix and KV-cache states, signal against interference, how many key–value pairs fit, copying and recall tests (MQAR), and how such tests mislead.
 - [Depth versus width](wiki/depth-versus-width.md): should a network be deep or wide? The exponential advantage of depth in theory, the wide range of shapes that work equally well in language and vision models, seven shapes measured on the course's model (much deeper costs little, much wider costs a lot), the cost of looping shared layers, and practical advice.
-- [Mixture of experts](wiki/mixture-of-experts.md): more parameters at the same compute: how routing works, why training the router is hard, the load-balancing loss, and what more experts gain; on the course's model, frozen against learned and random routing, four balancing fixes, load and router confidence layer by layer, and experts against shared layers at fixed memory; and why experts may suffer when data is repeated.
+- [Mixture of experts](wiki/mixture-of-experts.md): more parameters at the same compute: how routing works, why training the router is hard, the load-balancing loss, and what more experts gain; on the course's model, frozen against learned and random routing, four balancing fixes, load and router confidence layer by layer, and experts against shared layers at fixed memory; and why experts suffer when data is repeated.
 - [Rank bottlenecks](wiki/rank-bottlenecks.md): the softmax bottleneck at the output, its effect on gradients and loss, the low rank of attention scores, and why the first matters more than the second; and three remedies for the first (Sigsoftmax, mixture of softmaxes, CPLM) measured on the course's model.
 
 **Expressivity**
@@ -233,11 +239,11 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 - [Data filtering and augmentation](wiki/data-filtering-and-augmentation.md): when to stop filtering, with losses by model size and filter; augmentation, mixup and AutoAugment;
   invariances in the data or in the architecture; and contrastive learning as a low-rank picture of the augmentation.
 - [Pre-training with limited data](wiki/data-constrained-pretraining.md): repeating data, regularized parameter scaling and its exponent-1 law, ensembles
-  (tuning for the ensemble, one seed is enough), composing recipes, how the gains scale with data, distillation and self-distillation, dropout, and how looping, experts, vocabulary, batch size and filtering change when data repeats.
+  (tuning for the ensemble, one seed is enough), composing recipes, how the gains scale with data, distillation and self-distillation, dropout, how looping, experts, vocabulary, batch size and filtering change when data repeats, and a table of what helps the course's model on DNA.
 - [Bias, variance and double descent](wiki/bias-variance-and-double-descent.md): the statistician's view in linear regression: implicit
   regularization by gradient descent, the bias–variance U, the second descent past the interpolation threshold, and ridge removing it.
 - [Fine-tuning](wiki/fine-tuning.md): why pre-train, in-context learning and fine-tuning as inference over capabilities, carrying data-efficiency
-  tricks over, the learning-rate hand-over, base models that fine-tune badly, catastrophic forgetting and replay, and robustness to distribution shift.
+  tricks over, the learning-rate hand-over, base models that fine-tune badly, catastrophic forgetting and replay, and robustness to distribution shift; and on the course's model, which starting point and learning rate work with little data.
 
 **Experiments on the course's model**
 

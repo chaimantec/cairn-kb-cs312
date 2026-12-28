@@ -469,4 +469,4 @@ So the augmentation function really does add information. It says which data poi
 [Information theory and compression](information-theory-and-compression.md) · [Kolmogorov complexity and Solomonoff induction](kolmogorov-complexity-and-solomonoff-induction.md) ·
 [Minimum description length](minimum-description-length.md) · [Data filtering and augmentation](data-filtering-and-augmentation.md) · [Pre-training with limited data](data-constrained-pretraining.md) ·
 [Flat minima and SAM](flat-minima-and-sam.md) · [Mixture of experts](mixture-of-experts.md) · [Depth versus width](depth-versus-width.md) ·
-[Lecture 10](15-regularization-fine-tuning-limited-data.md), the session before
+[Lecture 10](15-regularization-fine-tuning-limited-data.md), the session before · [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), the session after, which tests this material

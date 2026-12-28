@@ -93,6 +93,7 @@ printed slips, which slides were rendered and why) goes in
   empty, look at the image embedded in the PDF. Describe the full figure in the slide file, render it in place, and say so in both.
 - **Check eye-read values against printed ones first.** An answer key's measured values, or a table of the same runs' means and maxima,
   checks a chart reading by arithmetic; spend the render audit on what nothing printed constrains.
+  Where the embedded chart is a clean raster, measure the markers' pixel positions against the axis ticks with a script instead of reading by eye.
 - **Check each axis by its tick spacing, not by its numbers.** Accuracy and loss axes in paper figures are often stretched or logarithmic although
   the labels look evenly stepped, and values interpolated as if linear come out wrong.
 - Record a printed slip under its slide, and write the corrected form in `wiki/`, saying so.
@@ -129,6 +130,7 @@ printed slips, which slides were rendered and why) goes in
 | 14 Quiz 5 (Architecture 2) review | 25 of 43 pages | every answer slide with a chart or diagram of its own; pasted question text and tables are transcribed; slides 14-17 repeat 13's chart and 18 is 19 without the answer's additions |
 | 15 Limited data and fine-tuning (course Lecture 10) | 39 of 116 pages | every slide with a chart, diagram or photograph of its own, each build shown once at its last step; equations and tables (including slide 101's) are transcribed |
 | 16 Compression (course Lecture 11) | 30 of 104 pages | every slide with a chart or diagram of its own; equations and tables are transcribed; slides 45, 51, 56, 59, 67, 78 and 83 repeat figures of other recordings, and 6 and 87 are photographs of a person |
+| 17 Quiz 6 (Generalization) review | 24 of 56 pages | every answer slide with a chart or diagram of its own; pasted question text and tables are transcribed; slides 26, 30 and 47 repeat charts, 3 is 4 without the answer's box, 5 repeats half of a Lecture 11 figure, and 49-54 build 55 |
 
 ## Provenance
 
@@ -140,6 +142,7 @@ printed slips, which slides were rendered and why) goes in
 Built and updated by the `cairn-kb` skill. To add newly released lectures,
 append entries to `TODO.md` and re-run the skill — it only does unchecked work.
 The live GitHub math check is slow: split the `.md` files into about four lists and run `check_math.mjs <files> --github` on them in parallel.
+`verify_kb.py` repeats that check serially when it finds `gh`; run it with `gh` off its PATH (and the real `python3`, not a pyenv shim) beside the four lists, and it does the rest in a second.
 When a run is committed and pushed, move its `TODO.md` section verbatim to
 `BUILD_LOG.md`, so `TODO.md` keeps only open work. Add here only a lesson
 that applies to every lecture, stated in general form.

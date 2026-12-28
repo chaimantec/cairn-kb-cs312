@@ -1,7 +1,7 @@
 # Weight averaging, ensembling and basins
 
 When can you add up the weights of two trained networks, divide by two, and get a *better* network? The answer says something about the shape of
-the loss. Source: [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md); slide numbers are PDF pages. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) adds measurements on the course's model, always labelled "Quiz 3 review"; other slides and times are Lecture 5's.
+the loss. Source: [Lecture 5](07-loss-landscapes-basins-river-valleys-saddle-points.md); slide numbers are PDF pages. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) adds measurements on the course's model, always labelled "Quiz 3 review", and the [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) measurements with repeated data, labelled "Quiz 6 review"; other slides and times are Lecture 5's.
 
 ## Two ways to combine models
 
@@ -68,6 +68,16 @@ about 1.85, a little better than the two ends at 2.1. But ensembling the same tw
 
 Averaging the iterates of a *single* run (Polyak averaging or EMA) also helps, and the [river valley](river-valley.md) explains why: it cancels oscillation. That is not the same thing as averaging across a basin. In the WiSE-FT paper an EMA
 improved a fine-tune, and averaging that EMA model with the starting point improved it much more again (Lecture 5, slide 47, ≈46:21–47:55).
+
+**With repeated data, it beats every schedule.** The [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) trains the course's model on 30M DNA tokens for up to 256 epochs. A constant rate with an EMA (decay 0.99 per update) reaches 1.2554 at 32 epochs and 1.2529 at 256, below all six tuned [learning-rate schedules](warmup-and-schedules.md) at every length
+(Quiz 6 review, slide 46). Without the EMA the same runs end at 1.2632 and 1.2627 (slide 43). The reason offered is that an EMA finds the bottom of the region the run is already in, whereas lowering the rate also lets the run move into a sharper one. The measured sharpness agrees: 6,832 for the EMA, 15,467 for the raw weights and 100,962 for linear decay (Quiz 6 review, slides 40 and 41).
+In one pass over fresh text, where nothing can overfit, decay did better than an EMA (Quiz 3 review, slide 19).
+
+![Quiz 6 review, slide 46 — Problem 6 - EMA](../raw/images/17-dropout-learning-rate-schedules-ema-quiz/slide-46.jpg)
+
+*Quiz 6 review, slide 46 — a constant rate with an EMA (dashed black, measured at 32 and 256 epochs) below six tuned schedules. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_answer_slides.pdf)*
+
+**Dropout as an average of weights.** Turning dropout off at evaluation can be read as averaging the weights of all the random masks at once, which works because masks trained together share a basin (Quiz 6 review, slide 14, ≈4:42). Averaging the *predictions* of five masks instead gains only 0.0002 (Quiz 6 review, slide 13).
 
 ## On the course's model
 

@@ -20,7 +20,7 @@ video, whose link is in each transcript's header.
 **No licence exists, and none is granted here.** The lectures and decks are the work of Tatsunori Hashimoto, Suhas
 Kotha and the CS312 course staff (Stanford University, Fall 2026), published at
 <https://deep-learning-alchemy.github.io/> and on YouTube. That includes the quiz papers and answer slides. The site says that "All recordings and class materials
-will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7, 8 and 9 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27, and of Quiz 5 and the decks of Lectures 10 and 11, checked on 2026-12-28), and publicly
+will be made public". As checked on 2026-12-26, neither the site nor the decks of Lectures 1, 2 and 3 state a licence (nor do the decks of Lectures 4, 5, 6, 7, 8 and 9 and the papers and answer slides of Quizzes 1 and 2, the paper, solutions and answer slides of Quiz 3, and the paper, answer slides and interactive quiz page of Quiz 4, checked on 2026-12-27, and of Quizzes 5 and 6 and the decks of Lectures 10 and 11, checked on 2026-12-28), and publicly
 available is not the same as licensed.
 
 The images in `raw/images/` and the material described in `raw/slides/` are reproduced for study and commentary,
@@ -412,3 +412,21 @@ key of the site's [interactive quiz page](https://deep-learning-alchemy.github.i
 | 3–6, 9, 10, 12, 13, 19, 20, 22, 26, 27, 29, 30, 32–34, 36, 38–40, 42 | No third-party content identified: the course's own charts, from Assignment 5 and the quiz's key runs, and figures from its own quiz paper. |
 
 Not rendered, but transcribed in the slide file: slide 23 (a results table of Fan et al. 2024, arXiv 2402.13089).
+
+### Quiz 6 review — Dropout, Learning Rate Schedules & EMA Predictions
+
+Deck: [generalization_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_answer_slides.pdf).
+Rendered: 24 slides, in `raw/images/17-dropout-learning-rate-schedules-ema-quiz/`. The quiz paper,
+[generalization_prediction_quiz.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_prediction_quiz.pdf), and the answer
+key of the site's [interactive quiz page](https://deep-learning-alchemy.github.io/quiz-generalization.html) are transcribed as text in
+`raw/quizzes/` and not rendered.
+
+| Slide | Third-party content (as identifiable from the slide or the review) |
+| --- | --- |
+| 11 | A chart of loss against the number of networks, from Lakshminarayanan et al. (2016), linked on the slide (arXiv 1612.01474). |
+| 14 | A drawing of a unit under dropout at training and test time, not credited on the slide; it does not appear to be the course's own. |
+| 33 | A chart of loss against batch size for four optimizers, not credited on the slide; it resembles the chart of Marek et al. (2025) on Lecture 3's slide 27. |
+| 45 | Right: the validation chart of Hägele et al. (2024), not credited on this slide but cited on Lecture 5's slide 44. Left: the course's own. |
+| 4, 7, 10, 13, 16, 17, 19, 20, 22, 25, 28, 31, 32, 35–37, 40, 43, 46, 55 | No third-party content identified: the course's own charts, from Assignment 6 and the quiz's key runs, and figures from its own quiz paper. |
+
+Not rendered, but described in the slide file: slide 5 (the left half of a figure of Jha et al. 2026, shown on Lecture 11's slide 60).

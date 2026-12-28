@@ -64,6 +64,9 @@ Repeating it makes the value bounce around 1. In exchange it is fast:
 
 *Lecture 4, slide 43 — Muon's loss-against-compute line lies below AdamW's (left); Moonlight models trained with it on the MMLU frontier (right). [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_04.pdf)*
 
+**With repeated data, on the course's model**, Muon reaches 1.2602 on 30M DNA tokens for 32 epochs, against 1.2618 for AdamW, ahead of SAM and AdamH ([Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), slides 35 and 55). The gain is smaller than that of light dropout, 0.0016 against 0.0024. Kotha's reason to expect it is that Muon
+hardly touches sharpness or description length, so an advantage in compute-limited training should carry over (Quiz 6 review, ≈17:06–17:54).
+
 ## What large runs add
 
 Slide 44 of Lecture 4 (≈1:00:25–1:01:13) lists the patches from "Muon is Scalable for LLM Training":

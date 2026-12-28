@@ -81,6 +81,8 @@ depth, he thinks one could be added, or a QK-norm on the router's queries and ke
 
 *Quiz 4 review, slide 30 — the learned routing of every read over all earlier outputs; the Final row, outlined in red, leans towards the last few sources. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/stability_answer_slides.pdf)*
 
+**When data is repeated they still help.** In the [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), attention residuals lower the loss of the course's model on 30M repeated DNA tokens from 1.2618 to 1.2602, in all three seeds (slide 7 of that review). They hardly add parameters or compute, and such changes "generally transfer" from the compute-limited to the data-limited setting (slide 8 of that review).
+
 ## What they have in common
 
 Neither design ignores [signal propagation](signal-propagation.md). Hyper-connections start at the identity and are kept near it, and mHC builds the stability into the matrices. Attention residuals are the harder case for the theory. They are the lecture's reason for calling closeness to the identity a rule of thumb and not a law

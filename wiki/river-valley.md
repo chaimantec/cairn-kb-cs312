@@ -89,6 +89,8 @@ The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) measures these idea
   and then behind once the real cooldown comes (Quiz 3 review, slides 10–11). Raising a rate that was too low late in a run is worse than leaving it alone (Quiz 3 review, slide 13).
 - **Averaging against decaying.** At a constant rate an EMA of the weights closes about 73% of the gap to linear decay, and still prefers the lowest peak rate tried. Under a decay, the EMA stays ahead of the raw weights until the
   rate is below about a tenth of its peak (Quiz 3 review, slides 15, 16 and 19).
+  With repeated data the order reverses, and the EMA beats every decaying schedule, because a decay also lets the run into sharper regions, where it overfits ([Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), slides 40 and 46); see
+  [weight averaging and basins](weight-averaging-and-basins.md#averaging-along-one-run-is-a-different-effect).
 
 ## What the picture leaves open
 

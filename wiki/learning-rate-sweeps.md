@@ -69,6 +69,8 @@ router, each swept over seven rates, had their best runs at .003, .0045, .006 an
 still improving at .009, where the other three had already turned up. At the baseline's .003 alone it would still have come first,
 but by about 0.006 instead of 0.025 (Quiz 5 review, slide 27, values at .003 read from the chart; see [mixture of experts](mixture-of-experts.md#on-the-courses-model)).
 
+Schedules need their own sweeps too. In the [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), the best peak for a constant rate is 0.0003 and for linear decay 0.003 to 0.01, and at the shared rate of 0.003 the ranking of the schedules is quite different from the tuned one (Quiz 6 review, slides 25, 28 and 29; see [warmup and schedules](warmup-and-schedules.md#when-data-is-repeated-decay-is-what-overfits)).
+
 A second reason to use more than one rate is to see whether a conclusion is robust. In the
 [residual-connection](residual-connections.md) experiments, the ranking of two noise levels flips between
 0.003 and 0.03 (≈57:48).

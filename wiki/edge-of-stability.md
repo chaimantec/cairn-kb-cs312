@@ -69,6 +69,8 @@ The picture is less clean for cross-entropy loss, minibatches, full optimizers s
 sequences are memorized, sharpness falls off the edge, later with more data (Quiz 3 review, slides 26 and 28). Deeper networks reach the edge sooner: depth 16 at update 225, depth 8 at 375, depth 4 at 575 (Quiz 3 review,
 slide 30), as the original paper also reports. And weight decay moves sharpness at nearly fixed loss; see [flat minima and SAM](flat-minima-and-sam.md#the-evidence).
 
+The learning rate's hold on sharpness also shows in full AdamW training. After 32 epochs on DNA with a peak rate of 0.003, the Adam-preconditioned sharpness is 15,467 at a constant rate and 100,962 after a linear decay to zero ([Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), slide 40).
+
 ## Related pages
 
 [Adaptive step sizes and RMSProp](adaptive-step-sizes.md) · [Flat minima and SAM](flat-minima-and-sam.md) · [The Hessian and curvature](hessian-and-curvature.md) · [The river valley](river-valley.md) ·

@@ -83,6 +83,9 @@ over three seeds, against −0.96 for AdamW (Quiz 2 review, slide 31). The slide
 width multiplier, where AdamW needed one over the multiplier. Reusing width 512's best learning rate at width 1024 costs 0.033 to 0.050,
 against 0.127 for AdamW (Quiz 2 review, slide 32). So the transfer is better than AdamW's but not as good as µP's.
 
+**When data is repeated**, it falls short of tuned AdamW. On the generalization assignment's DNA data, raising AdamW's weight decay from 0.1 to 3.2 takes the loss from 1.4057 to 1.2627. Hyperball, with no weight decay and its rate tuned to about 0.047, reaches 1.2665, most of that gain but not all ([Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), slide 36).
+On the quiz's coarser grid of rates it ends at 1.2718, behind both Muon and SAM (Quiz 6 review, slide 35).
+
 ## Relatives
 
 Lecture 3 places it in a family (slide 44, ≈1:11:23–1:12:54): weight normalization, which reparametrizes a weight into direction and magnitude; nGPT, which

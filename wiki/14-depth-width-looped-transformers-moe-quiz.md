@@ -476,7 +476,7 @@ Exotic assignment, which is currently planned to be RL" (slide 43).
 
 ## Related pages
 
-[Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), the lecture this quiz follows · [Lecture 10](15-regularization-fine-tuning-limited-data.md), the next lecture · [Quiz 4 review](12-architecture-stability-depth-time-quiz.md) ·
+[Lecture 9](13-depth-vs-width-transformer-bottlenecks.md), the lecture this quiz follows · [Lecture 10](15-regularization-fine-tuning-limited-data.md), the next lecture · [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), the next quiz · [Quiz 4 review](12-architecture-stability-depth-time-quiz.md) ·
 [Depth versus width](depth-versus-width.md) · [Mixture of experts](mixture-of-experts.md) · [Rank bottlenecks](rank-bottlenecks.md) ·
 [Scaling laws](scaling-laws.md) · [Learning-rate sweeps](learning-rate-sweeps.md) · [Training stochasticity](training-stochasticity.md) ·
 [The d8 model organism](d8-model-organism.md) · [Course logistics](course-logistics.md)

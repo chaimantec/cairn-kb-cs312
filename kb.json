@@ -9,10 +9,10 @@
     "courseUrl": "https://deep-learning-alchemy.github.io/"
   },
   "coverage": {
-    "lecturesCovered": 16,
+    "lecturesCovered": 17,
     "lecturesTotal": 18,
-    "transcripts": 16,
-    "wikiLecturePages": 16,
+    "transcripts": 17,
+    "wikiLecturePages": 17,
     "wikiTopicPages": 45,
     "byLecture": {
       "1": "Deep Learning by Prediction: Intro: transcript, slides, wiki page, 22 images",
@@ -30,9 +30,10 @@
       "13": "Course Lecture 9, Depth vs. Width & Transformer Bottlenecks: transcript, slides, wiki page, 32 images",
       "14": "Quiz 5 (Architecture 2) review: transcript, answer slides, quiz paper and the site's interactive answer key, wiki page, 25 images",
       "15": "Course Lecture 10, Regularization & Fine-Tuning with Limited Data: transcript, slides, wiki page, 39 images",
-      "16": "Course Lecture 11, Compression, Description Length & Generalization: transcript, slides, wiki page, 30 images"
+      "16": "Course Lecture 11, Compression, Description Length & Generalization: transcript, slides, wiki page, 30 images",
+      "17": "Quiz 6 (Generalization) review: transcript, answer slides, quiz paper and the site's interactive answer key, wiki page, 24 images"
     },
-    "note": "lecturesTotal is the 18 recordings in the Cairn catalog on 2026-12-26: 12 lectures and 6 quiz reviews. byLecture keys are catalog positions; positions 3, 6, 9, 12 and 14 are the Quiz 1, 2, 3, 4 and 5 reviews (the ninth video's title calls its quiz 'Quiz 2'), and the course's Lectures 3, 4, 5, 6, 7, 8, 9, 10 and 11 are positions 4, 5, 7, 8, 10, 11, 13, 15 and 16. Lectures 1 to 11 and the Quiz 1, 2, 3, 4 and 5 reviews are covered."
+    "note": "lecturesTotal is the 18 recordings in the Cairn catalog on 2026-12-26: 12 lectures and 6 quiz reviews. byLecture keys are catalog positions; positions 3, 6, 9, 12, 14 and 17 are the Quiz 1, 2, 3, 4, 5 and 6 reviews (the ninth video's title calls its quiz 'Quiz 2'), and the course's Lectures 3, 4, 5, 6, 7, 8, 9, 10 and 11 are positions 4, 5, 7, 8, 10, 11, 13, 15 and 16. Lectures 1 to 11 and the Quiz 1, 2, 3, 4, 5 and 6 reviews are covered."
   },
   "materials": {
     "primary": "slides",
@@ -44,18 +45,19 @@
     "method": "page-images",
     "figuresAudited": false,
     "figureAudit": {
-      "decksAudited": 12,
-      "decksTotal": 16,
+      "decksAudited": 13,
+      "decksTotal": 17,
       "unaudited": [
         3,
         6,
-        9
+        9,
+        17
       ],
-      "note": "false means NOT ALL decks were audited, not that none were. Lecture decks 1-9 were transcribed by Claude Sonnet 5.6, and Claude Opus 5.6 compared all 64 slides of Lecture 1, all 57 of Lecture 2, all 50 of Lecture 3, all 49 of Lecture 4, all 65 of Lecture 5, all 70 of Lecture 6, all 59 of Lecture 7, all 56 of Lecture 8 and all 51 of Lecture 9 with page renders on 2026-12-27, correcting 2, 13, 10, 2, 7, 1, 0, 0 and 1 slide descriptions. The Quiz 1 answer slides (catalog position 3) were read by Claude Opus 5.6 from 1400px renders and full-resolution embedded images and written up by Claude Opus 5.5; no separate audit pass was run. The Quiz 2 answer slides (catalog position 6) were read by Claude Opus 5.6 from 1400px renders and most charts at full resolution, the rest by Claude Opus 5.5, which wrote them up; no separate audit pass was run. The Quiz 3 answer slides (catalog position 9) were rendered and viewed by Claude Opus 5.6, four charts at full resolution, and written up by Claude Opus 5.5 with exact values taken from the official solutions where printed; no separate audit pass was run. The Quiz 4 answer slides (catalog position 12) were transcribed by Claude Sonnet 5.6 from 1400px renders and the embedded images at native resolution; Claude Opus 5.5 compared every chart, heatmap and diagram page with the renders, on contact sheets at half width, and summed every row of the three heatmaps (each to 100% within rounding), correcting nothing. No higher-zoom pass was run on that deck. The Quiz 5 answer slides (catalog position 14) were transcribed by Claude Sonnet 5.6 from 1400px renders and the embedded images at native resolution; Claude Opus 5.5 checked every printed value against the quiz page's answer key, the eye-read curves of two charts against a table of their means and maxima, and 20 chart and diagram pages against the renders, correcting nothing. Lecture 10's deck (catalog position 15) was transcribed by Claude Sonnet 5.6 from 1400px renders and native-resolution crops; Claude Opus 5.6 compared 60 chart and diagram pages with the renders on contact sheets, Claude Opus 5.5 checked eye-read values against the fits printed on the slides, and a Claude Sonnet 5.6 audit compared 15 chart and table pages with 600 dpi crops, correcting five descriptions (slides 45, 100, 106, 110 and 114). Lecture 11's deck (catalog position 16) was transcribed by Claude Sonnet 5.6 from 1400px renders and zoomed crops; Claude Opus 5.6 compared 78 pages, including every chart and table, with the renders on contact sheets, and a Claude Sonnet 5.6 audit compared 14 chart and table pages with 600 dpi crops, correcting three descriptions (slides 60, 64 and 93)."
+      "note": "false means NOT ALL decks were audited, not that none were. Lecture decks 1-9 were transcribed by Claude Sonnet 5.6, and Claude Opus 5.6 compared all 64 slides of Lecture 1, all 57 of Lecture 2, all 50 of Lecture 3, all 49 of Lecture 4, all 65 of Lecture 5, all 70 of Lecture 6, all 59 of Lecture 7, all 56 of Lecture 8 and all 51 of Lecture 9 with page renders on 2026-12-27, correcting 2, 13, 10, 2, 7, 1, 0, 0 and 1 slide descriptions. The Quiz 1 answer slides (catalog position 3) were read by Claude Opus 5.6 from 1400px renders and full-resolution embedded images and written up by Claude Opus 5.5; no separate audit pass was run. The Quiz 2 answer slides (catalog position 6) were read by Claude Opus 5.6 from 1400px renders and most charts at full resolution, the rest by Claude Opus 5.5, which wrote them up; no separate audit pass was run. The Quiz 3 answer slides (catalog position 9) were rendered and viewed by Claude Opus 5.6, four charts at full resolution, and written up by Claude Opus 5.5 with exact values taken from the official solutions where printed; no separate audit pass was run. The Quiz 4 answer slides (catalog position 12) were transcribed by Claude Sonnet 5.6 from 1400px renders and the embedded images at native resolution; Claude Opus 5.5 compared every chart, heatmap and diagram page with the renders, on contact sheets at half width, and summed every row of the three heatmaps (each to 100% within rounding), correcting nothing. No higher-zoom pass was run on that deck. The Quiz 5 answer slides (catalog position 14) were transcribed by Claude Sonnet 5.6 from 1400px renders and the embedded images at native resolution; Claude Opus 5.5 checked every printed value against the quiz page's answer key, the eye-read curves of two charts against a table of their means and maxima, and 20 chart and diagram pages against the renders, correcting nothing. Lecture 10's deck (catalog position 15) was transcribed by Claude Sonnet 5.6 from 1400px renders and native-resolution crops; Claude Opus 5.6 compared 60 chart and diagram pages with the renders on contact sheets, Claude Opus 5.5 checked eye-read values against the fits printed on the slides, and a Claude Sonnet 5.6 audit compared 15 chart and table pages with 600 dpi crops, correcting five descriptions (slides 45, 100, 106, 110 and 114). Lecture 11's deck (catalog position 16) was transcribed by Claude Sonnet 5.6 from 1400px renders and zoomed crops; Claude Opus 5.6 compared 78 pages, including every chart and table, with the renders on contact sheets, and a Claude Sonnet 5.6 audit compared 14 chart and table pages with 600 dpi crops, correcting three descriptions (slides 60, 64 and 93). The Quiz 6 answer slides (catalog position 17) were transcribed by Claude Opus 5.6 from the embedded figures at native resolution, with unprinted chart values measured from marker positions; seven of those were checked against losses printed in the answer key (all within 0.0001) and the curves of two charts against their printed fits; no separate audit pass was run."
     },
     "images": {
-      "lecturesWithImages": 16,
-      "files": 479,
+      "lecturesWithImages": 17,
+      "files": 503,
       "byLecture": {
         "1": 22,
         "2": 38,
@@ -72,16 +74,17 @@
         "13": 32,
         "14": 25,
         "15": 39,
-        "16": 30
+        "16": 30,
+        "17": 24
       },
       "format": "1400px whole-slide renders (JPEG, PNG where smaller)",
       "discovery": "inline in wiki/ and raw/slides/; no index file",
-      "note": "Keys are catalog positions; 3, 6, 9, 12 and 14 are the Quiz 1, 2, 3, 4 and 5 reviews' answer slides. Slides whose text, equations or tables are transcribed exactly are not rendered. Lecture 2 slide 9 and eleven animated slides of Lecture 3 and 24 of Lecture 6 show the complete figure, part of which the PDF page hides; LICENSE.md lists them."
+      "note": "Keys are catalog positions; 3, 6, 9, 12, 14 and 17 are the Quiz 1, 2, 3, 4, 5 and 6 reviews' answer slides. Slides whose text, equations or tables are transcribed exactly are not rendered. Lecture 2 slide 9 and eleven animated slides of Lecture 3 and 24 of Lecture 6 show the complete figure, part of which the PDF page hides; LICENSE.md lists them."
     },
     "quizzes": {
       "available": 6,
-      "transcribed": 5,
-      "note": "Quiz 1 (Basics), Quiz 2 (Optimization 1, 'Hyperparameter Scaling'), Quiz 3 (Optimization 2), Quiz 4 (Architecture 1, 'Stability') and Quiz 5 (Architecture 2, 'Capacity'): each quiz paper from its text layer (raw/quizzes/) and its answer slides from page images (raw/slides/03-..., 06-..., 09-..., 12-... and 14-...); for Quiz 3 also the official solutions, from their text layer, and for Quizzes 4 and 5 the answer key and explanations of the site's interactive quiz page. The site's interactive pages for Quizzes 1 to 3 have answer keys too, not yet transcribed. The other quiz papers and answer slides are linked in sources.md."
+      "transcribed": 6,
+      "note": "Quiz 1 (Basics), Quiz 2 (Optimization 1, 'Hyperparameter Scaling'), Quiz 3 (Optimization 2), Quiz 4 (Architecture 1, 'Stability'), Quiz 5 (Architecture 2, 'Capacity') and Quiz 6 (Generalization): each quiz paper from its text layer (raw/quizzes/) and its answer slides from page images (raw/slides/03-..., 06-..., 09-..., 12-..., 14-... and 17-...); for Quiz 3 also the official solutions, from their text layer, and for Quizzes 4, 5 and 6 the answer key and explanations of the site's interactive quiz page. The site's interactive pages for Quizzes 1 to 3 have answer keys too, not yet transcribed. The last quiz (Exotic, reinforcement learning) has only answer slides on the site, linked in sources.md."
     }
   },
   "provenance": {
@@ -91,17 +94,17 @@
       "claude-sonnet-5-6"
     ],
     "caveats": [
-      "Covers 16 of 18 recordings: Lectures 1 to 11 and the Quiz 1, 2, 3, 4 and 5 reviews. No other quiz review and no assignment is covered.",
+      "Covers 17 of 18 recordings: Lectures 1 to 11 and the reviews of Quizzes 1 to 6. Lecture 12 and the assignments are not covered.",
       "The course's Lectures 3, 4, 5, 6, 7, 8, 9, 10 and 11 are catalog positions 4, 5, 7, 8, 10, 11, 13, 15 and 16, so their files start with 04, 05, 07, 08, 10, 11, 13, 15 and 16.",
       "The decks print no slide numbers, except those of Lectures 10 and 11, which equal the PDF pages; slide N means PDF page N.",
       "The captions carry no speaker labels, so some speakers are inferred from the words or marked as unclear.",
-      "Chart values that are not printed on a slide were read by eye and are approximate.",
+      "Chart values that are not printed on a slide were read by eye, or for Quiz 6 mostly measured from the image, and are approximate.",
       "Many results in Lectures 2 to 11 are from third-party papers as shown on the slides; the papers themselves were not read.",
       "Safeguard flag, Quiz 1 review (catalog position 3), 2026-12-27: Claude Opus 5.6's safeguards flagged the build session with the category [frontier_llm], and Claude Opus 5.5 answered from then on. Opus 5.6 fetched the transcript and read every page of the answer slides and the quiz paper; Opus 5.5 wrote the slide file, the quiz file, the transcript edit, the wiki page, the warmup-and-schedules topic page and the edits to other pages. That deck had no separate figure audit. See BUILD_LOG.md, run 4.",
       "Safeguard flag, Quiz 2 review (catalog position 6), 2026-12-27: Claude Opus 5.6's safeguards flagged the build session with the category [frontier_llm], and Claude Opus 5.5 answered from then on. Opus 5.6 checked the catalog, downloaded the quiz paper and answer slides, fetched the transcript, rendered and viewed all 36 answer slides and most of their charts at full resolution; Opus 5.5 viewed the remaining three charts and wrote the slide file, the quiz file, the transcript edit, the wiki page and the edits to other pages. That deck had no separate figure audit. See BUILD_LOG.md, run 5.",
       "Safeguard flag, Quiz 3 review (catalog position 9), 2026-12-27: Claude Opus 5.6's safeguards flagged the build session with the category [frontier_llm], and Claude Opus 5.5 answered from then on. Opus 5.6 checked the catalog, downloaded the answer slides, quiz paper and solutions, fetched the transcript, rendered and viewed all 39 answer slides (four charts at full resolution) and extracted the paper's and solutions' text; Opus 5.5 wrote the slide file, the quiz file, the transcript edit, the wiki page and the edits to other pages. That deck had no separate figure audit. See BUILD_LOG.md, run 8.",
       "Safety-classifier stop, Quiz 4 review (catalog position 12), 2026-12-27: a safety classifier stopped Claude Opus 5.6 as it began writing this run's pages, without giving a category, and the user asked for the run to be redone with Claude Opus 5.5. Opus 5.6 had checked the catalog, downloaded the answer slides and quiz paper, saved the captions, viewed the 41 answer slides and read the paper's text layer; it wrote no file. Claude Sonnet 5.6 transcribed the answer slides and described the paper's figures; Opus 5.5 checked them and wrote the quiz file, the transcript edit, the wiki page and the edits to other pages. See BUILD_LOG.md, run 11.",
-      "The quiz files for Quizzes 1, 2 and 3 do not yet include the answer keys and explanations that the course site's interactive quiz pages carry; those of Quizzes 4 and 5 do.",
+      "The quiz files for Quizzes 1, 2 and 3 do not yet include the answer keys and explanations that the course site's interactive quiz pages carry; those of Quizzes 4, 5 and 6 do.",
       "Safety-classifier stop, Quiz 5 review (catalog position 14), 2026-12-28: a safety classifier stopped Claude Opus 5.6 before it wrote any page, without giving a category; the user switched the session to Claude Opus 5.5 and asked for a retry. Opus 5.6 had checked the catalog, downloaded the answer slides and quiz paper, saved the captions, read the paper, the captions and the quiz page's answer key, and started a Claude Sonnet 5.6 agent on the answer slides. Opus 5.5 checked that transcription and wrote the quiz file, the transcript edit, the wiki page and the edits to other pages. See BUILD_LOG.md, run 13.",
       "Model change, Lecture 10 (catalog position 15), 2026-12-28: the session's model changed from Claude Opus 5.6 to Claude Opus 5.5 partway through the run; no notice text was shown in the session, and the change appears only in the model identity the session reports. Opus 5.6 checked the catalog, downloaded and rendered the deck, wrote the transcript edit, rendered the slide images and started the Claude Sonnet 5.6 slide transcription; Opus 5.5 checked that transcription and wrote the slide file's header, the wiki page, three new topic pages and the edits to other pages. See BUILD_LOG.md, run 14."
     ]

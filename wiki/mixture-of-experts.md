@@ -84,6 +84,9 @@ All of the above is one-pass training. [Lecture 11](16-compression-description-l
 In Jha et al. (2026), with compute and active parameters matched, sparser models win when data is seen a few times, but overfit sooner: at 32 repetitions the sparsest model measured has a loss near 7.0, against about 5.3 for the dense one. With dropout of 0.4, sparser models stay ahead at every repetition rate (Lecture 11, slide 60). Kotha doubts how much that
 second result means, because dropout seems to hurt the dense model too (Lecture 11, ≈38:13).
 
+**On the course's model** the [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) finds the same direction. With 30M tokens of DNA repeated 32 times and all hyperparameters left at the dense model's values, the loss rises with every added expert, from 1.262 with one (the dense model) to about 1.270 with eight (Quiz 6 review, slide 4).
+A recipe with more regularization might do better, but "at least a naive recipe doesn't benefit" (Quiz 6 review, ≈1:38).
+
 ![Lecture 11, slide 60 — Mixture of Experts](../raw/images/16-compression-description-length-generalization/slide-60.jpg)
 
 *Lecture 11, slide 60 — loss against how often the data is repeated: without dropout (left) the sparser models (green) blow up at 32 repetitions; with it (right) they do not. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf)*

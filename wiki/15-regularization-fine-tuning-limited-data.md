@@ -619,4 +619,4 @@ can usually be mitigated; and pre-training can improve out-of-distribution perfo
 [Pre-training with limited data](data-constrained-pretraining.md) · [Bias, variance and double descent](bias-variance-and-double-descent.md) · [Fine-tuning](fine-tuning.md) ·
 [Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) · [Scaling laws](scaling-laws.md) · [Training stochasticity](training-stochasticity.md) ·
 [Warmup and learning-rate schedules](warmup-and-schedules.md) · [Flat minima and SAM](flat-minima-and-sam.md) · [Weight averaging and basins](weight-averaging-and-basins.md) ·
-[Pre-training](pretraining.md) · [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md), the session before
+[Pre-training](pretraining.md) · [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md), the session before · [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), which tests this material

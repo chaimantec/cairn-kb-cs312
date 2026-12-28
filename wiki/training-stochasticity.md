@@ -59,6 +59,8 @@ The [Quiz 1 review](03-basic-hyperparameter-tuning-scaling-quiz.md) measured the
   seeds (slides 47 and 50, ≈28:35–29:22). Summers and Dineen (2021) found one flipped bit of one initial parameter enough for all the variance;
   here the effect is about a third as large at a matched learning rate (slide 51).
 
+**The scale depends on the setting.** On the generalization assignment's DNA data, loss differences between methods are much smaller, and the quiz takes 0.001 as the run-to-run standard deviation and as its tie rule, averaging three to five seeds per answer ([Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), slide 2; quiz paper, page 2). The same baseline comes out between 1.2618 and 1.2623 depending on the seeds (Quiz 6 review, slides 7, 17 and 50).
+
 ## Randomness without random numbers
 
 Full-batch gradient descent samples nothing, yet at a high learning rate its loss spikes irregularly (Lecture 2, slide 41, ≈48:11–48:58; shown again in

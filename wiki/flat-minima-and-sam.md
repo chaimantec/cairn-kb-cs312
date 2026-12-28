@@ -1,6 +1,6 @@
 # Flat minima, generalization and sharpness-aware minimization
 
-Do models in flat regions of the loss generalize better? The idea is old, the evidence is mixed, and it has still led to a useful optimizer. Source: [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), slides 58–70, ≈56:58–1:10:52; slide numbers are PDF pages. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) adds measurements on the course's model, always labelled "Quiz 3 review", and Lecture 11 is named where it is the source; other slides and times are Lecture 6's.
+Do models in flat regions of the loss generalize better? The idea is old, the evidence is mixed, and it has still led to a useful optimizer. Source: [Lecture 6](08-sharpness-edge-of-stability-flat-minima.md), slides 58–70, ≈56:58–1:10:52; slide numbers are PDF pages. The [Quiz 3 review](09-optimization-loss-landscapes-quiz.md) adds measurements on the course's model, always labelled "Quiz 3 review", the [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) adds some with repeated data, labelled "Quiz 6 review", and Lecture 11 is named where it is the source; other slides and times are Lecture 6's.
 
 ## Three reasons to want low sharpness
 
@@ -42,6 +42,13 @@ Weight decay on the head but not the gains pushes the model along that symmetry:
 **Indirectly**: a high learning rate, since sharpness settles near $2/\eta$, or a small batch (Lecture 6, slide 64, ≈1:01:36–1:02:23). Small batches do generalize better in the studies [Lecture 11](16-compression-description-length-generalization.md) shows. In Keskar et al. (2016), large batches nearly catch up on training accuracy but stay about 3 to 4 points behind on test accuracy (Lecture 11, slide 76, ≈51:59–52:45).
 In one-pass language-model training, loss is lowest at batch size 1 for all four optimizers tested. With repeated data there is an optimum, 64 sequences in one study, though Adam's $\beta_2$ has to be re-tuned with the batch size (Lecture 11, slide 77, ≈52:45–53:32). Learning-rate schedules that do not decay are a further way to stay flat, left to the assignment (Lecture 11, slide 78).
 
+The [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) gives the assignment's outcome, on the course's model with 30M DNA tokens repeated up to 256 times. Small batches do best: 16 and 64 tie, and the loss rises from 256 on (Quiz 6 review, slide 32). A [constant or barely decaying rate](warmup-and-schedules.md#when-data-is-repeated-decay-is-what-overfits) avoids the overfitting that linear decay brings (slides 25 and 28).
+And averaging the weights of a constant-rate run is flatter still, with the lowest loss; at 32 epochs the sharpness is 6,832 for the average, 15,467 for the raw weights and 100,962 for linear decay (slides 40 and 43).
+
+![Quiz 6 review, slide 40 — Problem 6 - EMA](../raw/images/17-dropout-learning-rate-schedules-ema-quiz/slide-40.jpg)
+
+*Quiz 6 review, slide 40 — Adam-preconditioned sharpness on a logarithmic axis: averaging the weights (left) is flattest, linear decay (right) by far the sharpest. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_answer_slides.pdf)*
+
 ![Lecture 11, slide 76 — Batch size empirics](../raw/images/16-compression-description-length-generalization/slide-76.jpg)
 
 *Lecture 11, slide 76 — small (blue) against large (red) batches: training accuracy (dashed) converges, test accuracy (solid) does not. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_11.pdf)*
@@ -58,6 +65,9 @@ SGD (Lecture 6, slide 66, ≈1:03:08–1:03:56).
 ![Lecture 6, slide 67 — Sharpness Aware Minimization](../raw/images/08-sharpness-edge-of-stability-flat-minima/slide-67.jpg)
 
 *Lecture 6, slide 67 — error against neighbourhood size ρ for perturbation batches of 1 to 256: the smallest batches reach the lowest error. [Deck](https://deep-learning-alchemy.github.io/assets/slides/lecture_06.pdf)*
+
+**On the course's model SAM gains nothing reliable.** With repeated DNA data and a radius of 0.05, SAM ends at 1.2637 where AdamW is at about 1.262 (Quiz 6 review, slide 35). In the assignment's paired runs its mean gain of about 0.0005 over the fixed baseline has an interval that includes zero (Quiz 6 review, slide 37). "So this is a sad story for SAM, at least in our setting" (Quiz 6 review, ≈17:06).
+So in this setting low sharpness went with low loss when it came from the schedule or from averaging, and not when SAM asked for it directly.
 
 ## Flat pre-training helps fine-tuning
 

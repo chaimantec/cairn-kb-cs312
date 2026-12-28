@@ -2,10 +2,10 @@
 
 What should you do when the data is fixed and compute is not? Until the generalization unit, the course trained on unlimited fresh
 data, where every sample is new, training loss equals test loss and overfitting cannot happen. This page collects what
-[Lecture 10](15-regularization-fine-tuning-limited-data.md) shows about the opposite regime, with one section from [Lecture 11](16-compression-description-length-generalization.md). Slide numbers and times are Lecture 10's unless Lecture 11 is named,
+[Lecture 10](15-regularization-fine-tuning-limited-data.md) shows about the opposite regime, with one section from [Lecture 11](16-compression-description-length-generalization.md) and one from the [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md). Slide numbers and times are Lecture 10's unless another source is named,
 and slide N is PDF page N. The results are from *Pre-training under infinite compute*, of which Suhas Kotha is an author, and its follow-ups, on
 language models of 150M to 1.4B parameters trained on about 200M tokens of DCLM text, not on the course's
-[d8 model](d8-model-organism.md). Its numbers are specific to that setting.
+[d8 model](d8-model-organism.md), except in the section on that model. Its numbers are specific to that setting.
 
 ## Why it matters
 
@@ -94,7 +94,7 @@ real to three parts synthetic (slide 78, ≈42:42–43:28, ≈49:38).
 ## Dropout
 
 Dropout zeroes a random fraction of activations at each step, an old attempt to get an ensemble's benefit from one run (slide 53,
-≈35:34–36:21). The assignment compares it with ensembling, and the composition test above tells whether the two are the same benefit.
+≈35:34–36:21). The assignment compares it with ensembling, and the composition test above tells whether the two are the same benefit. On the course's model they are: see [below](#on-the-courses-model).
 
 ## Architecture, optimizer and data, revisited
 
@@ -118,6 +118,37 @@ Dropout zeroes a random fraction of activations at each step, an old attempt to 
 
 These are single studies, some of them weak by Kotha's own account (Lecture 11, ≈38:13–39:45), and the assignment re-tests looping, experts and learning-rate schedules on the course's setting (Lecture 11, slides 61 and 78).
 
+## On the course's model
+
+The [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) measures many of these choices on the [d8 model](d8-model-organism.md), trained on 30,000 DNA sequences (30M tokens) for 32 epochs unless stated, with weight decay 3.2. The slide numbers in this section are that review's. The default reaches about 1.262, and gaps up to 0.001 count as ties.
+
+| Change | Loss | Verdict | Slide |
+| --- | --- | --- | --- |
+| Pre-train on related DNA, then fine-tune | 1.2295 | by far the largest gain | 55 |
+| Constant rate with an EMA of the weights, 256 epochs | 1.2529 | best without outside data | 43, 55 |
+| 5% WSD schedule at its best rate, 128 epochs | 1.2565 | large gain | 28, 55 |
+| Attention dropout 0.05 | 1.2594 | gain | 17, 55 |
+| Attention residuals | 1.2602 | gain | 7 |
+| Muon | 1.2602 | gain | 35 |
+| Stochastic depth, up to 0.05 | 1.2605 | gain, but not on top of dropout | 17 |
+| SAM; AdamH (Hyperball) | 1.2637; 1.2718 | slightly worse; worse | 35 |
+| More experts per MLP | up to about 1.270 | worse with each expert | 4 |
+| Batch 256 and above | 1.270 to 1.390 | worse; 16 ties with 64 | 32 |
+| Linear decay for 256 epochs at rate 0.003 | 1.3800 | overfits badly | 43 |
+
+![Quiz 6 review, slide 55 — Problem 7 - Everything](../raw/images/17-dropout-learning-rate-schedules-ema-quiz/slide-55.jpg)
+
+*Quiz 6 review, slide 55 — six packages ranked by loss: pre-training on related data is far ahead, and the choice of schedule or averaging matters more than dropout or the optimizer. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_answer_slides.pdf)*
+
+**Dropout, stochastic depth and ensembling are one benefit.** Dropout gains 0.0028 for a single model and only 0.0005 for a ten-model ensemble, and stochastic depth adds nothing to either dropout or a five-model ensemble (slides 10 and 16). So dropout acts as a weaker, cheaper ensemble (≈3:56 of the review).
+
+![Quiz 6 review, slide 10 — Problem 2 - Stochastic regularization](../raw/images/17-dropout-learning-rate-schedules-ema-quiz/slide-10.jpg)
+
+*Quiz 6 review, slide 10 — dropout (purple) helps a single model, but its lead fades as ensemble members are added. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_answer_slides.pdf)*
+
+**What transfers from compute-limited training?** The rule offered is that changes which leave description length and runtime alone, such as attention residuals or Muon, "generally transfer", while adding capacity without regularization does not (slides 8 and 38).
+The results are single changes at one model size; the review does not combine them.
+
 ## Does lower loss mean a better model?
 
 In this setting, the recipes' order on validation loss largely matches their order on average error over ARC Easy, PiQA and SciQ
@@ -132,6 +163,6 @@ members do a little better on benchmarks than their losses suggest (≈54:13–5
 
 ## Related pages
 
-[Lecture 11](16-compression-description-length-generalization.md) · [Minimum description length](minimum-description-length.md) · [Data filtering and augmentation](data-filtering-and-augmentation.md) · [Lecture 10](15-regularization-fine-tuning-limited-data.md) · [Bias, variance and double descent](bias-variance-and-double-descent.md), the statistics behind it ·
+[Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) · [Lecture 11](16-compression-description-length-generalization.md) · [Minimum description length](minimum-description-length.md) · [Data filtering and augmentation](data-filtering-and-augmentation.md) · [Lecture 10](15-regularization-fine-tuning-limited-data.md) · [Bias, variance and double descent](bias-variance-and-double-descent.md), the statistics behind it ·
 [Fine-tuning](fine-tuning.md) · [Scaling laws](scaling-laws.md) · [Weight decay and the effective learning rate](weight-decay-and-effective-learning-rate.md) ·
 [Training stochasticity](training-stochasticity.md) · [Weight averaging and basins](weight-averaging-and-basins.md) · [Hyperparameter tuning](hyperparameter-tuning.md)

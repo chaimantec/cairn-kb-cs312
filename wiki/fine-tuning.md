@@ -2,7 +2,7 @@
 
 Pre-training is named for what it precedes: training on a target task with less data. This page collects what the course says about
 that second stage. Source: the second part of [Lecture 10](15-regularization-fine-tuning-limited-data.md), slides 91–116,
-≈56:32–1:16:30; slide N is PDF page N. Its results come from papers shown on the slides, with other models than the course's.
+≈56:32–1:16:30; slide N is PDF page N. Its results come from papers shown on the slides, with other models than the course's. The measurements on the course's own model are from the [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md), and their citations name it.
 
 ## Why pre-train at all
 
@@ -67,6 +67,19 @@ The base model with the lowest pre-training loss is not always the one that fine
   107); see [Muon](muon.md).
 
 Predicting which base model fine-tunes best is an open question.
+
+## On the course's model: what to start from, and how fast
+
+The [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) fine-tunes the [d8 model](d8-model-organism.md) on DNA from four starting points: related DNA, web text (DCLM), random nucleotides with the right frequencies ("noise"), and scratch.
+
+- **Relevant pre-training wins, at a small learning rate.** With 3,000 sequences the best rate is 1e-5 for related DNA, 1e-4 for DCLM, 1e-3 for noise and 1e-2 for scratch (Quiz 6 review, slide 19). A large rate destroys useful features; without useful features, a large rate is needed to overwrite what is there (≈7:04). With all 30,000 sequences, related DNA reaches 1.2295, ahead of every other method in the quiz (slide 55).
+- **Irrelevant pre-training helps only when there is almost no data.** At 30 sequences noise is best (1.40, against 1.68 for scratch and 2.42 for DCLM), because it at least outputs the right tokens at the right frequencies. At 30,000, scratch is best (1.2636, against 1.2649 for DCLM and 1.2676 for noise) (slides 22 and 23).
+
+The lesson drawn: "Lower pre-training loss doesn’t imply lower fine-tuning loss when unmatched" (Quiz 6 review, slide 23).
+
+![Quiz 6 review, slide 19 — Problem 3 - Fine-tuning](../raw/images/17-dropout-learning-rate-schedules-ema-quiz/slide-19.jpg)
+
+*Quiz 6 review, slide 19 — the best learning rate (red ring) for each starting point: smallest for related DNA, largest for scratch. [Deck](https://deep-learning-alchemy.github.io/assets/quizzes/generalization_answer_slides.pdf)*
 
 ## Catastrophic forgetting
 

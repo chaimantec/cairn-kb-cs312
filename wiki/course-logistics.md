@@ -84,6 +84,8 @@ yours is selected for a quiz, and more if it tricks many classmates (≈19:26).
 - **The fifth quiz** (Architecture 2, titled "Capacity" on the paper: six questions, 90 points, 40 minutes;
   [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md)). The format is that of the fourth, with "The final answer submission is now four pages instead of the usual
   two", and again an interactive version on the site with its answer key (quiz paper, page 1; quiz page).
+- **The sixth quiz** (Generalization: seven questions, 100 points, 40 minutes; [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md)). The format is that of the fifth, except that the last question, a ranking of the best choice from each of the others, allows no rationales. Answers are averages over several seeds, since the loss
+  differences on DNA are small (quiz paper, pages 1 and 8; Quiz 6 review, slide 2).
 
 To prepare, run a broad range of experiments, understand them well enough to cite, and come to tutorials (≈22:30).
 
@@ -103,6 +105,7 @@ The last slide of the [Quiz 5 review](14-depth-width-looped-transformers-moe-qui
 [Lecture 10](15-regularization-fine-tuning-limited-data.md) describes that Generalization assignment: it trains the course's 30M-parameter
 model on 30M tokens of DNA instead of 600M tokens of text, and asks how weight decay, learning rate and loss relate when data is repeated,
 whether Hyperball works there, and how dropout compares with ensembling (Lecture 10, slides 28, 45 and 53, ≈23:15, ≈29:23, ≈36:21). [Lecture 11](16-compression-description-length-generalization.md) adds looping, mixtures of experts and learning-rate schedules, re-tested for data efficiency (Lecture 11, slides 61 and 78, ≈38:13, ≈54:23).
+The [Quiz 6 review](17-dropout-learning-rate-schedules-ema-quiz.md) announces reinforcement learning on control tasks as the next topic, "a complete domain shift", with its quiz on December 3 (Quiz 6 review, slide 56, ≈24:04).
 
 ## Compute
 
