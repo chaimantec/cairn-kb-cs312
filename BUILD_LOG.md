@@ -29,9 +29,9 @@ every build follows, and each lesson in general form, are in
 | 10 Regularization & Fine-Tuning with Limited Data (catalog position 15) | Run 14 (2026-12-28; model changed from Opus 5.6 to Opus 5.5 partway, no notice shown) |
 | 11 Compression, Description Length & Generalization (catalog position 16) | Run 15 (2026-12-28) |
 | 12 Reinforcement Learning: Deep Policy Gradients (catalog position 18) | Run 17 (2026-12-28) |
-| Quiz 1 (Basics) review (catalog position 3) | Run 4 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
-| Quiz 2 (Optimization 1) review (catalog position 6) | Run 5 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
-| Quiz 3 (Optimization 2) review (catalog position 9) | Run 8 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`) |
+| Quiz 1 (Basics) review (catalog position 3) | Run 4 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`), run 18 (2026-12-28; answer key) |
+| Quiz 2 (Optimization 1) review (catalog position 6) | Run 5 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`), run 18 (2026-12-28; answer key) |
+| Quiz 3 (Optimization 2) review (catalog position 9) | Run 8 (2026-12-27; Opus 5.6 safeguard flag, `[frontier_llm]`), run 18 (2026-12-28; answer key) |
 | Quiz 4 (Architecture 1) review (catalog position 12) | Run 11 (2026-12-27; Opus 5.6 stopped by a safety classifier, redone by Opus 5.5) |
 | Quiz 5 (Architecture 2) review (catalog position 14) | Run 13 (2026-12-28; Opus 5.6 stopped by a safety classifier, finished by Opus 5.5) |
 | Quiz 6 (Generalization) review (catalog position 17) | Run 16 (2026-12-28) |
@@ -862,4 +862,29 @@ Same settings as runs 1-16 (public repo, `chaimantec <nantapon@chaimantec.com>`,
 - **Images.** 29 rendered (2.7 MB). The slide file's `images:` header says why each other slide is not rendered. All 29 are on the lecture page, placed by hand.
 - **Quotes and links.** `check_quotes.py`: 151 citations and 23 quotations on the five new pages match. `check_links.py`: 2,810 relative links, none broken. `check_math.mjs --github` on the changed files, four shards: no errors.
 - **New topic pages:** the policy gradient and variance reduction; off-policy RL; exploration in RL; reward hacking. Passages added to pre-training, debugging training, fine-tuning, information theory, scaling laws, course logistics and the Quiz 6 page. `SEE_ALSO.md` gained CS224R.
+- **Lesson.** None new in general form.
+
+## Run 18 — answer keys of Quizzes 1, 2 and 3 (catalog positions 3, 6 and 9, 2026-12-28)
+
+No new recording: the YouTube playlist holds the catalog's 18 videos, and a search found no recording of the seventh quiz (Exotic). This run did the
+one open line left by run 11.
+
+- [x] Quiz files 03, 06 and 09: add the answer key and explanations from the site's interactive quiz pages (`quiz-basics.js`,
+  `quiz-hyperparameter-scaling.js`, `quiz-optimization-2.js`), found in run 11. Those runs read only the PDFs.
+- [x] wiki/03, 06, 09 and course logistics, INDEX.md, sources.md, LICENSE.md, kb.json
+- [x] verify_kb.py clean, review section read
+- [x] Commit and push
+
+### Record
+
+- **Model.** Claude Opus 5.6 for the whole run, without subagents. No safeguard flag or model change.
+- **May the keys be published?** The user asked before any file was edited. The three scripts are served without a login, the site says that "All recordings and class materials will be
+  made public", its honor code section covers collaboration and AI tools and does not mention sharing answers, and the quizzes were held on 9/29, 10/8 and 10/20. Stanford's full
+  Honor Code was not read. The user decided to go ahead. The site states no licence (LICENSE.md, layer 2).
+- **Quizzes 1 and 2.** The key and explanation follow each question. Every keyed option was compared with the correct options a script extracted from the page's own data. Every answer agrees with the answer slides.
+- **Quiz 1, two sets of measurements.** The key's values differ slightly from the answer slides' (seed standard deviation 0.002915 against 0.002807; mean peak train gap 0.095 against 0.088; final gap 0.57 against
+  0.44 standard deviations). No source explains it. The slide values stay in the text, and the wiki page lists the key's values under its answer table.
+- **Quiz 2, Q3.** The key's "about 0.008" is the trendline's prediction; the measured optimum is 0.00877 (slide 19). Noted in the quiz file.
+- **Quiz 3.** The key's full-credit and half-credit options equal the table from the solutions' answer sheet, and a script found every number of its explanations in the solution to the same question. The explanations
+  shorten the solutions, so they are not repeated; a closing section of the quiz file says so.
 - **Lesson.** None new in general form.

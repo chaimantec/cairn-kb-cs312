@@ -79,7 +79,7 @@ yours is selected for a quiz, and more if it tricks many classmates (≈19:26).
   typeset solutions with the measured values (quiz paper, page 1). The slides call it "Quiz 3"; the video's title calls it "Quiz 2".
 - **The fourth quiz** (Architecture 1, titled "Stability" on the paper: six questions, 100 points, 40 minutes;
   [Quiz 4 review](12-architecture-stability-depth-time-quiz.md)). The format is that of the third, and each question is labelled Easy,
-  Medium or Hard. The course site also has an interactive version of it, which grades the choices in the browser without sending them to the
+  Medium or Hard. The course site also has an interactive version of it, as it does of the first three and the two after it, which grades the choices in the browser without sending them to the
   staff, and then reveals the answer key with a short explanation of each answer (quiz page; quiz paper, page 1).
 - **The fifth quiz** (Architecture 2, titled "Capacity" on the paper: six questions, 90 points, 40 minutes;
   [Quiz 5 review](14-depth-width-looped-transformers-moe-quiz.md)). The format is that of the fourth, with "The final answer submission is now four pages instead of the usual

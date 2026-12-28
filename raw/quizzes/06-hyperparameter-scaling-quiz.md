@@ -1,18 +1,25 @@
 ---
-title: "Outcome Prediction Quiz: Hyperparameter Scaling (Quiz 2, Optimization 1) — question paper"
+title: "Outcome Prediction Quiz: Hyperparameter Scaling (Quiz 2, Optimization 1) — question paper and the site's answer key"
 catalog_position: 6
 pages: 14
 source_pdf: https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_prediction_quiz.pdf
-method: "transcribed from the PDF's text layer, which is clean typeset text apart from a diagonal watermark ('DO NOT ANSWER HERE', split into letters) on the question pages; the reference chart on page 4 is described in prose; the appendix code is reduced to the runs it launches, and the answer sheet (pages S1-S2) is summarized"
-transcribed_by: "Claude Opus 5.5, from the text layer extracted by Claude Opus 5.6 in the same session, before Claude Opus 5.6's safeguards flagged this session with the category [frontier_llm], and Claude Opus 5.5 answered from then on (see BUILD_LOG.md, run 5)"
+answer_key: https://deep-learning-alchemy.github.io/quiz-hyperparameter-scaling.html (the interactive form; its answer key and explanations are in the page's script, quiz-hyperparameter-scaling.js, and are shown when a learner submits)
+method: "transcribed from the PDF's text layer, which is clean typeset text apart from a diagonal watermark ('DO NOT ANSWER HERE', split into letters) on the question pages; the reference chart on page 4 is described in prose; the appendix code is reduced to the runs it launches, and the answer sheet (pages S1-S2) is summarized; the answer key and explanations copied from the quiz page's script"
+transcribed_by: "Claude Opus 5.5, from the text layer extracted by Claude Opus 5.6 in the same session, before Claude Opus 5.6's safeguards flagged this session with the category [frontier_llm], and Claude Opus 5.5 answered from then on (see BUILD_LOG.md, run 5). The answer key was added by Claude Opus 5.6 on 2026-12-28 (run 18)."
 ---
 
-# Outcome Prediction Quiz: Hyperparameter Scaling — question paper
+# Outcome Prediction Quiz: Hyperparameter Scaling — question paper and the site's answer key
 
 The second of the course's outcome-prediction quizzes, on the Optimization 1 unit (Thursday, October 8, 2026; the course site calls it
 "Quiz: Optimization 1", and the answer slides "Quiz 2 solutions"). The answers, with the experiments behind them, are in the
 [answer slides](../slides/06-optimization-hyperparameter-invariants-quiz.md) and the review discussed on the
 [wiki page](../../wiki/06-optimization-hyperparameter-invariants-quiz.md). Page numbers below are the paper's own.
+
+The site also publishes an interactive version of this quiz
+([quiz-hyperparameter-scaling.html](https://deep-learning-alchemy.github.io/quiz-hyperparameter-scaling.html)), which grades a learner's choices in the browser and then
+reveals the answer key with a short explanation for each question. That key and those explanations are transcribed below after each
+question, under "Answer key (quiz page)". Its answers and measured values agree with the answer slides'. It gives half credit for an
+option next to the correct one in the rows that ask for an interval, and none in Q1(b), Q2(a), Q4(a) and Q7(a).
 
 Every page carries the running head "Not graded: answer on the answer sheet" and a diagonal watermark. Both are left out below.
 
@@ -74,6 +81,13 @@ with the same prescription and seed. Which interval contains $\rho$? For each of
 over base LRs {.003, .01, .03}. Which prescription attains the lowest of these three losses? 1. A. Standard µP · 2. B. Depth-µP ·
 3. C. CompleteP · 4. All three within .005
 
+### Answer key (quiz page)
+
+**(a) A: 2, [10, 100); B: 2, [10, 100); C: 1, (0, 10). (b) 3, CompleteP.**
+
+"The measured RMS ratios are about 32.2, 28.6, and 1.56. CompleteP performs best after five updates because it targets full alignment in
+the shared-block setting."
+
 ## Q2 — Predicting loss under joint LR and WD changes (Medium, 20 points)
 
 *From the assignment (reference only).* Recall the experiments that swept learning rate and weight decay jointly. We keep the token budget
@@ -104,6 +118,12 @@ Let $L_A, \ldots, L_F$ denote the losses of configurations A–F.
 (b) (10 points) Which interval contains configuration C's excess loss, $L_C - 2.8354$? 1. [0, .005) · 2. [.005, .015) · 3. [.015, .025) ·
 4. [.025, ∞)
 
+### Answer key (quiz page)
+
+**(a) 1, $L_A \lt L_B \lt L_F \lt L_E \lt L_D \lt L_C$; (b) 4, [.025, ∞).**
+
+"Configuration C's measured excess loss is about 0.032."
+
 ## Q3 — Extrapolating Hyperball's optimal LR (Easy, 20 points)
 
 *From the assignment (reference only).* Recall our study of Hyperball. We ran scaling ladders, with Hyperball for every linear-layer weight
@@ -119,6 +139,13 @@ four budgets. A dotted vertical line at 2.4576 is labelled "Predict here".
 
 **Which interval contains the fitted optimum at 2.4576B tokens?** (20 points) 1. [.0075, ∞) · 2. [.0055, .0075) · 3. [.004, .0055) ·
 4. (0, .004)
+
+### Answer key (quiz page)
+
+**1, [.0075, ∞).**
+
+"Extending the Hyperball trend gives a fitted optimum of about 0.008." (This is the trendline's prediction. The optimum the staff then
+measured is 0.00877, on the answer slides, slide 19.)
 
 ## Q4 — Batch size and momentum (Easy, 20 points)
 
@@ -140,6 +167,12 @@ $L_A \lt L_C \lt L_B$ · Option 4: $L_B \lt L_C \lt L_A$. Choose one option for 
 
 (b) **Cost of removing momentum** (5 points per batch size). Which interval contains $L_A - L_B$? For each of B = 8 and B = 256:
 (−∞, .01) · [.01, .06) · [.06, .15) · [.15, ∞)
+
+### Answer key (quiz page)
+
+**(a) B = 8: 1, $L_C \lt L_B \lt L_A$; B = 256: 4, $L_B \lt L_C \lt L_A$. (b) B = 8: 2, [.01, .06); B = 256: 4, [.15, ∞).**
+
+"The costs of removing momentum are about 0.0276 and 0.2503, giving options 2 and 4."
 
 ## Q5 — Does learning-rate transfer survive changing the readout? (Medium, 20 points)
 
@@ -168,6 +201,12 @@ $\eta^\star(1024)/\eta^\star(512)$? 1. (0, .5) · 2. [.5, .8) · 3. [.8, 1.25) �
 (b) (10 points) At width 1024, which interval contains almost-µP's transfer penalty for the transferred peak LR .003? 1. [.15, ∞) ·
 2. [.06, .15) · 3. [.01, .06) · 4. [0, .01)
 
+### Answer key (quiz page)
+
+**(a) 3, [.8, 1.25); (b) 3, [.01, .06).**
+
+"Almost-µP's optimum ratio is about 0.869, and its measured transfer penalty is about 0.0175."
+
 ## Q6 — Hyperball across widths (Hard, 20 points)
 
 *From the assignment (reference only).*
@@ -188,6 +227,12 @@ $n \in \lbrace 128, 256, 512, 1024 \rbrace$ and peak LRs $\eta \in \lbrace .006,
 
 (b) (10 points) At width 1024, which interval contains the transfer penalty of width 512's best sampled LR? 1. [0, .005) · 2. [.005, .02) ·
 3. [.02, .08) · 4. [.08, ∞)
+
+### Answer key (quiz page)
+
+**(a) 2, [−.75, −.25); (b) 3, [.02, .08).**
+
+"The fitted exponent is about −0.561 for seed 42, and the measured transfer penalty at width 1024 is about 0.033."
 
 ## Q7 — Scaling LR and WD to batch size 512 (Medium, 20 points)
 
@@ -211,6 +256,12 @@ Let $L_A, \ldots, L_E$ denote the losses of recipes A–E.
 
 (b) (10 points) Which interval contains $L_A - \min(L_A, \ldots, L_E)$, the cost of keeping the batch-64 pair? 1. [0, .02) · 2. [.02, .05) ·
 3. [.05, .15) · 4. [.15, ∞)
+
+### Answer key (quiz page)
+
+**(a) D (WD ×8); (b) 3, [.05, .15).**
+
+"Scaling weight decay by 8 gives the lowest loss; the measured cost of keeping the batch-64 pair is about 0.106 at seed 42."
 
 ## Pages 9–12 — Appendix: the quiz code
 

@@ -4,8 +4,9 @@ Suhas Kotha (named in the video's title), Stanford CS312, Fall 2026 (Tuesday, Se
 [video](https://www.youtube.com/watch?v=GaUI0MqNx-Q) (31 min) ·
 [answer slides (PDF)](https://deep-learning-alchemy.github.io/assets/quizzes/basics_answer_slides.pdf) ·
 [quiz paper (PDF)](https://deep-learning-alchemy.github.io/assets/quizzes/basics_prediction_quiz.pdf) ·
+[interactive quiz with answer key](https://deep-learning-alchemy.github.io/quiz-basics.html) ·
 [slide-by-slide text](../raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md) ·
-[quiz paper as text](../raw/quizzes/03-basics-quiz.md) ·
+[quiz paper and answer key as text](../raw/quizzes/03-basics-quiz.md) ·
 [transcript](../raw/transcripts/03-basic-hyperparameter-tuning-scaling-quiz.md)
 
 **What this session establishes.** The first outcome-prediction quiz, "Basics", asked eight questions about changes to the course's
@@ -19,7 +20,9 @@ updates", which the slides warn "will likely be flawed" (slide 4).
 This is the third recording in the catalog. It comes between the course's Lectures 2 and 3, and it is not a lecture: its slides are
 the quiz's answer slides, a separate PDF from the lecture decks. The deck prints no slide numbers, so "slide N" means PDF page N.
 Timestamps (≈M:SS) point into the video and the [transcript](../raw/transcripts/03-basic-hyperparameter-tuning-scaling-quiz.md).
-The questions are quoted from the quiz paper, transcribed in [the quiz file](../raw/quizzes/03-basics-quiz.md).
+The questions are quoted from the quiz paper, transcribed in [the quiz file](../raw/quizzes/03-basics-quiz.md). The course site also has
+an **interactive version** of the quiz, which reveals an answer key with a short explanation for each question; it is cited as "answer
+key", and is in the same file.
 
 > **Provenance flag.** Claude Opus 5.6 read every page of the answer slides and the quiz paper for this build. Its safeguards then
 > flagged the session, with the category `[frontier_llm]`, and Claude Opus 5.5 wrote this page, the slide file and the edited
@@ -479,6 +482,13 @@ for more concurrency on Modal, to work together, and, if on the waitlist, to ema
 | Q7(b) $L(d9) - L(d4)$: eight epochs / no QK norm | −0.25 to 0 / above +0.5 | −0.22950 / +0.57245 |
 | Q8(a) peak train gap at lr 0.009 | $2 \times 10^{-2}$ to $2 \times 10^{-1}$ | 0.08817 |
 | Q8(b) final validation gap at lr 0.003 | $0.2\sigma$ to $5\sigma$ | 0.001230, about $0.44\sigma$ |
+
+**The site's answer key gives the same answers with slightly different measurements.** The values above are the answer slides'. The key
+has 0.002915 for Q1(a) and 0.0399 for Q1(b); jitters of 0.0769, 0.0404 and 0.0198 at batches 16, 64 and 256 for Q2; +0.097, +0.111 and
++0.094 at three matched seeds for Q3; gaps to linear of 0.085, 0.051, 0.030 and 0.009 at decay fractions of 2%, 5%, 10% and 20% for Q4;
+2.9165, 2.9745 and 2.9563 for Q5; +0.244, +0.058 and +0.122 for Q7(a), and −0.226 and +0.608 for Q7(b); and 0.095 and $0.57\sigma$ for Q8
+(answer key). Neither source explains the differences. They leave every answer in the same bin, but the last
+digits of these numbers should not be relied on.
 
 ## Related pages
 

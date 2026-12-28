@@ -8,6 +8,3 @@ to [`BUILD_LOG.md`](BUILD_LOG.md): nothing ticked stays here.
 ## Not started
 
 All 18 recordings in the catalog are built. Start a new section here when a run begins; `sources.md` has each session's materials.
-
-- [ ] Quiz files 03, 06 and 09: add the answer key and explanations from the site's interactive quiz pages (`quiz-basics.js`,
-  `quiz-hyperparameter-scaling.js`, `quiz-optimization-2.js`), found in run 11. Those runs read only the PDFs.

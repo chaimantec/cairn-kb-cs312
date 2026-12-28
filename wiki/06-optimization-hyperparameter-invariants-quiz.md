@@ -4,8 +4,9 @@ Tatsunori Hashimoto (named in the video's title), Stanford CS312, Fall 2026 (Thu
 [video](https://www.youtube.com/watch?v=hpkd9OYyrXU) (21 min) ·
 [answer slides (PDF)](https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_answer_slides.pdf) ·
 [quiz paper (PDF)](https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_prediction_quiz.pdf) ·
+[interactive quiz with answer key](https://deep-learning-alchemy.github.io/quiz-hyperparameter-scaling.html) ·
 [slide-by-slide text](../raw/slides/06-optimization-hyperparameter-invariants-quiz.md) ·
-[quiz paper as text](../raw/quizzes/06-hyperparameter-scaling-quiz.md) ·
+[quiz paper and answer key as text](../raw/quizzes/06-hyperparameter-scaling-quiz.md) ·
 [transcript](../raw/transcripts/06-optimization-hyperparameter-invariants-quiz.md)
 
 **What this session establishes.** The second outcome-prediction quiz, on the Optimization 1 unit, asked seven questions that build on
@@ -21,7 +22,8 @@ slides are the quiz's answer slides (titled "Quiz 2 solutions"), a separate PDF 
 "Outcome Prediction Quiz: Hyperparameter Scaling", and the course site lists it as "Quiz: Optimization 1". The deck prints no slide
 numbers, so "slide N" means PDF page N. Timestamps (≈M:SS) point into the video and the
 [transcript](../raw/transcripts/06-optimization-hyperparameter-invariants-quiz.md). The questions are quoted from the quiz paper,
-transcribed in [the quiz file](../raw/quizzes/06-hyperparameter-scaling-quiz.md).
+transcribed in [the quiz file](../raw/quizzes/06-hyperparameter-scaling-quiz.md). The course site also has an **interactive version** of
+the quiz, whose answer key, with a short explanation for each question, is in the same file and agrees with the answers below.
 
 > **Provenance flag.** Claude Opus 5.6 fetched the materials for this build, rendered every page of the answer slides and viewed all of
 > them, with most of their charts at full resolution. Its safeguards then flagged the session, with the category `[frontier_llm]`, and

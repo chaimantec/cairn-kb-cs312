@@ -1,16 +1,24 @@
 ---
-title: "Outcome Prediction Quiz: Basics (Quiz 1) — question paper"
+title: "Outcome Prediction Quiz: Basics (Quiz 1) — question paper and the site's answer key"
 catalog_position: 3
 pages: 16
 source_pdf: https://deep-learning-alchemy.github.io/assets/quizzes/basics_prediction_quiz.pdf
-method: "transcribed from the PDF's text layer, which is clean typeset text; the code diffs are reduced to the lines they add, and the answer sheet (pages 15-16) and the blank page 14 are summarized"
+answer_key: https://deep-learning-alchemy.github.io/quiz-basics.html (the interactive form; its answer key and explanations are in the page's script, quiz-basics.js, and are shown when a learner submits)
+method: "transcribed from the PDF's text layer, which is clean typeset text; the code diffs are reduced to the lines they add, and the answer sheet (pages 15-16) and the blank page 14 are summarized; the answer key and explanations copied from the quiz page's script"
+transcribed_by: "Claude Opus 5.5 (the paper, 2026-12-27; see BUILD_LOG.md, run 4); Claude Opus 5.6 (the answer key, 2026-12-28; run 18)"
 ---
 
-# Outcome Prediction Quiz: Basics — question paper
+# Outcome Prediction Quiz: Basics — question paper and the site's answer key
 
 The first of the course's outcome-prediction quizzes (Tuesday, September 29, 2026). The answers, with the experiments behind them, are
 in the [answer slides](../slides/03-basic-hyperparameter-tuning-scaling-quiz.md) and the review discussed on the
 [wiki page](../../wiki/03-basic-hyperparameter-tuning-scaling-quiz.md). Page numbers below are the PDF's.
+
+The site also publishes an interactive version of this quiz ([quiz-basics.html](https://deep-learning-alchemy.github.io/quiz-basics.html)), which grades a learner's
+choices in the browser and then reveals the answer key with a short explanation for each question. That key and those explanations are
+transcribed below after each question, under "Answer key (quiz page)". **Its answers agree with the answer slides on every question, but
+several of its measured values differ a little from theirs** (for example a seed standard deviation of 0.002915 in Q1, where slide 6 has
+0.002807). Neither source explains the difference; quote a value with the source it came from.
 
 Each question is a diff to the student repository (`deep-learning-alchemy/assignments`, branch `a1_release`, commit `baafc3f`). The
 diffs are reduced here to the runs they launch; the full code is in the PDF.
@@ -56,6 +64,12 @@ computed over the final 2000 optimizer steps. The average jitter of the ten runs
 *Scoring:* 5 points per part, for the listed value closest in ratio ($\vert \log(\text{measured}/\text{option}) \vert$ smallest) to
 the key runs' value. Part (b) only: 2 points for an adjacent option.
 
+### Answer key (quiz page)
+
+**(a) 0.003; (b) 0.04.**
+
+"Across seeds 4–13, the final-loss sample SD is 0.002915 and mean late-training jitter is 0.0399."
+
 ## Q2 — Loss-curve microstructure (Easy, 10 points)
 
 Using the late-training jitter defined in the first question, we rerun the standard recipe on the same 600,000 sequences at two other
@@ -73,6 +87,12 @@ For each batch size (16 and 256), check the option closest to the ratio of its j
 *Scoring:* 5 points per run. The correct option is the listed ratio closest (in log ratio) to the key runs' measured jitter ratio. 2
 points for answers that are off-by-one.
 
+### Answer key (quiz page)
+
+**Batch 16: ×2; batch 256: ×1/2.**
+
+"Measured jitters are 0.0769, 0.0404, and 0.0198 for batches 16, 64, and 256, respectively."
+
 ## Q3 — Skipping warmup (Easy, 10 points)
 
 Starting from the standard recipe, we remove the learning-rate warmup entirely and keep everything else unchanged:
@@ -86,6 +106,12 @@ Let $\Delta = L_{\text{no warmup}} - L_{\text{standard}}$ be the difference in f
 $\Delta \lt 0.01$ · $0.01 \le \Delta \lt 0.04$ · $0.04 \le \Delta \lt 0.15$ · $0.15 \le \Delta \lt 0.5$ · $\Delta \ge 0.5$, or the run diverges
 
 *Scoring:* 10 points for the interval containing the key runs' $\Delta$; 2 points for an adjacent interval.
+
+### Answer key (quiz page)
+
+**$0.04 \le \Delta \lt 0.15$.**
+
+"Matched-seed differences are approximately +0.097, +0.111, and +0.094."
 
 ## Q4 — Trimming the decay phase (Medium, 10 points)
 
@@ -104,6 +130,12 @@ X = 2% · X = 5% · X = 10% · X = 20% · X = 50% · none of these
 *Scoring:* the correct option is the smallest listed X with loss(wsdX) − loss(linear) less than 0.02, both losses from the key runs;
 3 points for an adjacent option.
 
+### Answer key (quiz page)
+
+**X = 20%.**
+
+"The measured gaps to linear are 0.085, 0.051, 0.030, and 0.009 for X = 2%, 5%, 10%, and 20%."
+
 ## Q5 — Peak learning rate and warmup (Medium, 15 points)
 
 We change the peak learning rate and warmup fraction together:
@@ -118,6 +150,12 @@ loss: below 2.94 · 2.94–3.05 · 3.05–3.6 · 3.6 or more, or NaN
 
 *Scoring:* 5 points per row; check the one bin containing the key run's final validation loss (bins are exhaustive; a boundary value
 belongs to the lower bin); 2 points per row for an adjacent bin.
+
+### Answer key (quiz page)
+
+**lr 0.009, 5% warmup: below 2.94; lr 0.027, 5%: 2.94–3.05; lr 0.027, 20%: 2.94–3.05.**
+
+"The measured losses are approximately 2.9165, 2.9745, and 2.9563."
 
 ## Q6 — Norm trajectories under schedule and weight decay (Medium, 10 points)
 
@@ -155,6 +193,12 @@ the median of the first 10%).
 *Scoring:* (a) 1.5 points per row, the option containing $W(\text{end}) / \max_t W(t)$; (b) 1 point per run, checked iff the
 measured ratio is at least 2.
 
+### Answer key (quiz page)
+
+**(a) Linear, wd 0.1: 3–15% below peak; the other three runs: at their peak (within 3%). (b) No run is checked.**
+
+"Only linear schedule with wd 0.1 finishes 3–15% below its peak; the other three finish at their peaks. No run's gradient norm doubles."
+
 ## Q7 — Extrapolating your scaling ladders (Hard, 15 points)
 
 In Problem 2(a) you trained d4–d9 ladders for four recipes: the baseline (lr 0.003, linear decay), constant lr, dropout 0.2, and lr
@@ -189,6 +233,12 @@ below 0 · 0–0.08 · 0.08–0.18 · 0.18–0.4 · 0.4 or more, or diverges
 *Scoring:* 3 points per row (five rows), for the interval containing the key runs' difference (bins exhaustive; a boundary value
 belongs to the lower interval; a non-finite loss counts as the last interval); 1.5 points per row for an adjacent interval.
 
+### Answer key (quiz page)
+
+**(a) Constant lr: 0.18–0.4; dropout 0.2: 0–0.08; lr 0.03: 0.08–0.18. (b) 8 epochs: −0.25 to 0; no QK-norm: above +0.5.**
+
+"Measured d16 gaps are about +0.244, +0.058, and +0.122; intervention differences are −0.226 and +0.608."
+
 ## Q8 — One flipped token (Hard, 15 points)
 
 With full determinism enabled by the patch below, two runs that differ in exactly one token of one training sequence (one token of
@@ -215,6 +265,12 @@ is: less than $0.2\sigma$ · between $0.2\sigma$ and $5\sigma$ · more than $5\s
 
 *Scoring:* (a) 7.5 points, (b) 7.5 points; in each part the intervals are exhaustive and non-overlapping (boundaries belong to the
 left interval), and the correct option is the interval containing the measured five-seed average.
+
+### Answer key (quiz page)
+
+**(a) $2 \times 10^{-2}$ to $2 \times 10^{-1}$; (b) between $0.2\sigma$ and $5\sigma$.**
+
+The measured means are 0.095 for the peak $\vert \Delta \text{train loss} \vert$ and $0.57\sigma$ for the final $\vert \Delta \text{val} \vert$.
 
 ## Pages 9–13 — Appendix: scoring code
 

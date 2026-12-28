@@ -369,8 +369,8 @@ Not rendered, but transcribed or described in the slide file: slide 18 (a cartoo
 
 Deck: [basics_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/basics_answer_slides.pdf). Rendered: 29 slides, in
 `raw/images/03-basic-hyperparameter-tuning-scaling-quiz/`. The quiz paper,
-[basics_prediction_quiz.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/basics_prediction_quiz.pdf), is transcribed as text in
-`raw/quizzes/` and not rendered.
+[basics_prediction_quiz.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/basics_prediction_quiz.pdf), and the answer key of the
+site's [interactive quiz page](https://deep-learning-alchemy.github.io/quiz-basics.html) are transcribed as text in `raw/quizzes/` and not rendered.
 
 | Slide | Third-party content (as identifiable from the slide or the review) |
 | --- | --- |
@@ -386,7 +386,8 @@ Deck: [basics_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/
 Deck: [hyperparameter_scaling_answer_slides.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_answer_slides.pdf).
 Rendered: 23 slides, in `raw/images/06-optimization-hyperparameter-invariants-quiz/`. The quiz paper,
 [hyperparameter_scaling_prediction_quiz.pdf](https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_prediction_quiz.pdf),
-is transcribed as text in `raw/quizzes/` and not rendered.
+and the answer key of the site's [interactive quiz page](https://deep-learning-alchemy.github.io/quiz-hyperparameter-scaling.html) are transcribed as text in
+`raw/quizzes/` and not rendered.
 
 | Slide | Third-party content (as identifiable from the slide or the review) |
 | --- | --- |

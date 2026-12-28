@@ -4,7 +4,7 @@ lecture: "Quiz 1 (Basics) review"
 catalog_position: 3
 slides: 52
 source_pdf: https://deep-learning-alchemy.github.io/assets/quizzes/basics_answer_slides.pdf
-quiz_paper: https://deep-learning-alchemy.github.io/assets/quizzes/basics_prediction_quiz.pdf (its text is in ../quizzes/03-basics-quiz.md)
+quiz_paper: https://deep-learning-alchemy.github.io/assets/quizzes/basics_prediction_quiz.pdf (its text, and the site's interactive answer key, are in ../quizzes/03-basics-quiz.md)
 numbering: "the deck prints no slide numbers; slide N = PDF page N (1-52)"
 provenance: "Read and transcribed from page renders at 1400px and from the full-resolution images embedded in the PDF. Claude Opus 5.6 rendered and viewed every page; its safeguards then flagged the session (category frontier_llm), and Claude Opus 5.5 continued the same session, with those page images in its context, and wrote this file. No separate figure audit was run. Values not printed on a chart are read by eye and approximate."
 images: "29 slides are rendered and shown under their headings (6-11, 13, 14, 18, 20-24, 27-30, 35-39, 42, 43, 45, 48-50). Not rendered: the title and text-only slides (1-5, 12, 15, 16, 19, 25, 31, 40, 46, 52); the tables of slides 26, 41, 44, 47 and 51, transcribed exactly below; slide 17, a crop of slide 18's figure; and slides 32-34, crops of slide 36's figure."

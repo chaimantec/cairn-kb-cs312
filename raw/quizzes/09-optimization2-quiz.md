@@ -4,8 +4,9 @@ catalog_position: 9
 pages: "question paper 16 (questions 1-10, appendix 11-14, answer sheet S1-S2); solutions 24 (the same questions with a solution after each, appendix 19-22, marked answer sheet S1-S2)"
 source_pdf: https://deep-learning-alchemy.github.io/assets/quizzes/optimization2_prediction_quiz.pdf
 solutions_pdf: https://deep-learning-alchemy.github.io/assets/quizzes/optimization2_solutions.pdf
+answer_key: https://deep-learning-alchemy.github.io/quiz-optimization-2.html (the interactive form; its key matches the solutions, see the last section)
 method: "transcribed from the two PDFs' text layers, which are clean typeset text apart from a diagonal 'DO NOT ANSWER HERE' watermark on the paper's question pages; the schedule figures and answer sketches are described in prose; the appendix diffs are reduced to the runs they launch"
-transcribed_by: "Claude Opus 5.5, from the text layers extracted and the pages viewed by Claude Opus 5.6 in the same session, before Claude Opus 5.6's safeguards flagged this session with the category [frontier_llm], and Claude Opus 5.5 answered from then on (see BUILD_LOG.md, run 8)"
+transcribed_by: "Claude Opus 5.5, from the text layers extracted and the pages viewed by Claude Opus 5.6 in the same session, before Claude Opus 5.6's safeguards flagged this session with the category [frontier_llm], and Claude Opus 5.5 answered from then on (see BUILD_LOG.md, run 8). The quiz page's key was compared with the solutions by Claude Opus 5.6 on 2026-12-28 (run 18)."
 ---
 
 # Outcome Prediction Quiz: Optimization 2 — question paper and official solutions
@@ -442,3 +443,10 @@ The solutions' copy marks the key ("✓ full credit; ½ adjacent option in an or
 | Q6(a) | 1 | 2 |
 | Q6(b) | 2 | |
 | Q7 | 4 | 3 |
+
+## The interactive quiz page's answer key
+
+The site also publishes an interactive version of this quiz ([quiz-optimization-2.html](https://deep-learning-alchemy.github.io/quiz-optimization-2.html)), which grades a
+learner's choices in the browser and then reveals an answer key with explanations. Its full-credit and half-credit options are exactly
+those of the table above. Its explanations are a shortened form of the solutions transcribed after each question and contain no measured
+value that is not there, so they are not repeated here.

@@ -23,8 +23,9 @@ generalization, and a final unit on reinforcement learning. The course website i
 - The **slide file** in `raw/slides/` has the full text of every slide, with figures described in prose. Prefer
   it for exact numbers, equations and code. The decks print no slide numbers, except those of Lectures 10 and 11, which match the pages; either way slide N is PDF page N.
 - For the quiz reviews, the **quiz paper** itself is in `raw/quizzes/` as text, and its answer slides are the slide file. For Quiz 3
-  the course also published typeset **solutions** with tables of measured values, and for Quizzes 4, 5 and 6 the site's interactive quiz
-  page gives an **answer key** with a short explanation of each answer; each is in the same quiz file.
+  the course also published typeset **solutions** with tables of measured values, and for the other five the site's interactive quiz
+  page gives an **answer key** with a short explanation of each answer; each is in the same quiz file, after its question. For Quiz 1 the key's
+  measured values differ slightly from the answer slides', so say which source a number is from.
 - The **transcript** in `raw/transcripts/` is lightly copy-edited from the video's captions. The captions do not
   label speakers, so names appear only where the words make the speaker clear.
 - On topic pages, a time or slide belongs to the lecture named with it, or to the page's single source lecture.
@@ -63,7 +64,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   noise (about 0.003), train-loss jitter and batch size, skipping warmup, how long a WSD decay needs, warmup and the best learning rate,
   parameter and gradient norms, extrapolating scaling ladders, and the effect of changing one training token.
   ([transcript](raw/transcripts/03-basic-hyperparameter-tuning-scaling-quiz.md),
-  [answer slides](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md), [quiz paper](raw/quizzes/03-basics-quiz.md))
+  [answer slides](raw/slides/03-basic-hyperparameter-tuning-scaling-quiz.md), [quiz paper and answer key](raw/quizzes/03-basics-quiz.md))
 - [Lecture 3 — The Noisy Quadratic Model, Momentum & Weight Decay](wiki/04-noisy-quadratic-model-momentum-weight-decay.md): AdamW and why deep
   learning's optimizers differ from classical ones, a toy model that predicts when batch size, momentum and preconditioning help, why weight
   norms grow, how weight decay controls the effective learning rate, the Hyperball optimizer, and the class's questions.
@@ -79,7 +80,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
   layers under µP, depth-µP and CompleteP; the learning-rate-times-weight-decay product and a quadratic rule for being off it; extrapolating
   Hyperball's best learning rate; momentum at batch 8 and 256; "almost-µP" and the readout; Hyperball across widths; and scaling learning rate
   or weight decay to batch 512. ([transcript](raw/transcripts/06-optimization-hyperparameter-invariants-quiz.md),
-  [answer slides](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [quiz paper](raw/quizzes/06-hyperparameter-scaling-quiz.md))
+  [answer slides](raw/slides/06-optimization-hyperparameter-invariants-quiz.md), [quiz paper and answer key](raw/quizzes/06-hyperparameter-scaling-quiz.md))
 - [Lecture 5 — Loss Landscapes: Basins, River Valleys & Saddle Points](wiki/07-loss-landscapes-basins-river-valleys-saddle-points.md): three mental models of the loss.
   When two models' weights can be averaged (fine-tunes yes, separate pre-training runs no), why training at a high learning rate oscillates and hides its progress until the rate
   drops, and why bad local minima and saddle points are not a practical worry. Also a tutorial on the Hessian, Newton's method and Gauss–Newton, and the class's questions.
@@ -267,7 +268,7 @@ In Lecture 3, eleven images show a later frame of an animation (the last one, ex
 
 - [`raw/transcripts/`](raw/transcripts/): copy-edited transcripts with `[MM:SS]` marks that match the video.
 - [`raw/slides/`](raw/slides/): slide decks as text, one heading per slide.
-- [`raw/quizzes/`](raw/quizzes/): quiz papers as text, with every question and its scoring rule.
+- [`raw/quizzes/`](raw/quizzes/): quiz papers as text, with every question, its scoring rule and its answer key or solution.
 - [sources.md](sources.md): every deck, handout, assignment, quiz and reading on the course site, with its URL.
 - [SEE_ALSO.md](SEE_ALSO.md): other courses' knowledge bases that cover the background this course assumes.
 - [LICENSE.md](LICENSE.md): who owns what, and the source of each reproduced image.

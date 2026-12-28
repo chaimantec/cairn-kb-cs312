@@ -4,7 +4,7 @@ lecture: "Quiz 2 (Optimization 1, \"Hyperparameter Scaling\") review"
 catalog_position: 6
 slides: 36
 source_pdf: https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_answer_slides.pdf
-quiz_paper: https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_prediction_quiz.pdf (its text is in ../quizzes/06-hyperparameter-scaling-quiz.md)
+quiz_paper: https://deep-learning-alchemy.github.io/assets/quizzes/hyperparameter_scaling_prediction_quiz.pdf (its text, and the site's interactive answer key, are in ../quizzes/06-hyperparameter-scaling-quiz.md)
 numbering: "the deck prints no slide numbers (slide_number_map.py finds none, and none is visible on the pages); slide N = PDF page N (1-36)"
 provenance: "Claude Opus 5.6 rendered every page at 1400px, extracted the embedded images and viewed all 36 pages and most charts at full resolution. Its safeguards then flagged the session with the category [frontier_llm], and Claude Opus 5.5 continued the same session (see BUILD_LOG.md, run 5): it viewed the remaining three charts (slides 12, 26 and 27) at full resolution and wrote this file. No separate figure audit was run. Values not printed on a chart are read by eye and approximate."
 images: "23 slides are rendered and shown under their headings (5, 6, 9, 10, 12, 13, 15-19, 21, 22, 24, 26-28, 30-32, 34-36). Not rendered: the title, instruction and blank slides (1-3); the slides that only reproduce a question from the paper (4, 8, 11, 14, 20, 23, 25, 29, 33), whose text is below and in the quiz file; and slide 7, a table transcribed exactly below."

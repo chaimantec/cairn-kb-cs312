@@ -5,6 +5,7 @@ Tatsunori Hashimoto (named in the video's title), Stanford CS312, Fall 2026 (Tue
 [answer slides (PDF)](https://deep-learning-alchemy.github.io/assets/quizzes/optimization2_answer_slides.pdf) ·
 [quiz paper (PDF)](https://deep-learning-alchemy.github.io/assets/quizzes/optimization2_prediction_quiz.pdf) ·
 [official solutions (PDF)](https://deep-learning-alchemy.github.io/assets/quizzes/optimization2_solutions.pdf) ·
+[interactive quiz with answer key](https://deep-learning-alchemy.github.io/quiz-optimization-2.html) ·
 [slide-by-slide text](../raw/slides/09-optimization-loss-landscapes-quiz.md) ·
 [quiz paper and solutions as text](../raw/quizzes/09-optimization2-quiz.md) ·
 [transcript](../raw/transcripts/09-optimization-loss-landscapes-quiz.md)
@@ -24,7 +25,8 @@ after [Quiz 1](03-basic-hyperparameter-tuning-scaling-quiz.md) (Basics) and [Qui
 (Optimization 1). The deck prints no slide numbers, so "slide N" means PDF page N. Timestamps (≈M:SS) point into the video and the
 [transcript](../raw/transcripts/09-optimization-loss-landscapes-quiz.md). The course also published typeset **official solutions** with
 tables of measured values; they are cited as "solutions" with the question number, and transcribed with the questions in
-[the quiz file](../raw/quizzes/09-optimization2-quiz.md).
+[the quiz file](../raw/quizzes/09-optimization2-quiz.md). The site's **interactive version** of the quiz reveals the same key, with a
+shortened form of the solutions.
 
 > **Provenance flag.** Claude Opus 5.6 fetched the materials for this build, rendered every page of the answer slides and viewed all
 > 39, with four of the charts at full resolution. Its safeguards then flagged the session, with the category `[frontier_llm]`, and
